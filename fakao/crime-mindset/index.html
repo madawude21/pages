@@ -3,283 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>犯罪形态像素闯关 · 法考小游戏</title>
+<title>法考大冒险 · 犯罪形态 PK 复习</title>
 <style>
   :root {
-    color-scheme: light;
-    --sky: #bfe8ff;
-    --sky-2: #e8f7ff;
-    --ink: #24303a;
-    --sub: #5e7180;
-    --panel: #fffdf7;
-    --line: #2d3a42;
-    --gold: #f4b942;
-    --gold-dark: #b87917;
-    --green: #35a76f;
-    --green-dark: #1f7d50;
-    --red: #e35d56;
-    --red-dark: #a93631;
-    --blue: #55a9d8;
-    --wood: #b97a45;
-    --grass: #6fc76b;
-    --shadow: rgba(31, 55, 67, .22);
+    color-scheme: dark;
+    --navy: #101d38;
+    --navy-2: #1b2b4a;
+    --navy-3: #243759;
+    --gold: #f5c84b;
+    --gold-dark: #c99b22;
+    --cream: #fff7e6;
+    --paper: #ffffff;
+    --ink: #253044;
+    --sub: #66758c;
+    --line: #e7e0d2;
+    --pink: #ff719a;
+    --blue: #eaf2ff;
+    --green: #2f9f6d;
+    --red: #e45d57;
+    --shadow: rgba(0, 0, 0, .25);
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; padding: 22px 14px 34px;
-    background:
-      linear-gradient(180deg, var(--sky) 0%, var(--sky-2) 58%, #dff3e3 100%);
+    margin: 0; min-height: 100vh; background: var(--navy);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    color: var(--ink);
+    color: #fff;
   }
-  .wrap { width: 100%; max-width: 720px; margin: 0 auto; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .crumb { font-size: 13px; color: var(--sub); text-decoration: none; background: rgba(255,255,255,.7); border: 2px solid var(--line); border-radius: 12px; padding: 7px 11px; }
-  .timer { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 7px 12px; box-shadow: 0 3px 0 var(--line); }
-
-  .card {
-    position: relative; background: var(--panel); border: 3px solid var(--line); border-radius: 22px;
-    padding: 24px 20px; box-shadow: 0 14px 0 rgba(45,58,66,.16), 0 22px 38px var(--shadow);
-    overflow: hidden;
+  .app { width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 14px 110px; }
+  .header {
+    background: linear-gradient(135deg, var(--navy-2), var(--navy-3));
+    border-radius: 22px; padding: 18px; display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 12px 28px var(--shadow); margin-bottom: 16px;
   }
-  .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: repeating-linear-gradient(90deg, var(--gold) 0 18px, #ffd978 18px 36px); opacity: .9; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .08em; color: var(--gold-dark); background: #fff2d2; border: 2px solid var(--line); border-radius: 999px; padding: 6px 12px; margin: 8px 0 16px; }
-  h1 { margin: 0 0 12px; font-size: 29px; line-height: 1.22; letter-spacing: .01em; }
-  .lead { margin: 0 0 18px; color: var(--sub); font-size: 15px; line-height: 1.8; }
+  .avatar { width: 54px; height: 54px; border-radius: 18px; background: var(--gold); display: grid; place-items: center; font-size: 28px; color: var(--navy); flex: none; }
+  .header-main { flex: 1; min-width: 0; }
+  .header-main h1 { margin: 0 0 5px; font-size: 22px; letter-spacing: .02em; }
+  .header-main p { margin: 0; color: #d7c79a; font-size: 14px; }
+  .heart-pill { background: #25375a; border-radius: 999px; padding: 8px 12px; font-weight: 700; white-space: nowrap; }
+  .record-btn { border: 0; border-radius: 999px; background: var(--gold); color: var(--navy); font-weight: 800; padding: 10px 14px; cursor: pointer; white-space: nowrap; }
 
-  .stage { position: relative; min-height: 190px; border: 3px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #aee3ff 0%, #dff5ff 62%, #86cf78 63%, #62b95f 100%); overflow: hidden; margin: 18px 0; }
-  .cloud { position: absolute; width: 74px; height: 24px; background: #fff; border: 2px solid var(--line); border-radius: 8px; opacity: .9; }
-  .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border: 2px solid var(--line); border-radius: 8px; }
-  .cloud::before { width: 28px; height: 24px; left: 12px; top: -14px; }
-  .cloud::after { width: 24px; height: 20px; right: 12px; top: -10px; }
-  .cloud.one { left: 28px; top: 28px; }
-  .cloud.two { right: 36px; top: 54px; transform: scale(.8); }
-  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 42px; background: repeating-linear-gradient(90deg, var(--wood) 0 34px, #a66837 34px 68px); border-top: 6px solid var(--grass); }
-  .pixel-hero { position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(8, 14px); grid-auto-rows: 14px; gap: 0; filter: drop-shadow(0 6px 0 rgba(45,58,66,.18)); }
-  .pixel-hero i { width: 14px; height: 14px; background: transparent; }
-  .pixel-hero .H { background: #5a3827; }
-  .pixel-hero .S { background: #f2c29b; }
-  .pixel-hero .E { background: #24303a; }
-  .pixel-hero .T { background: var(--blue); }
-  .pixel-hero .L { background: #4b6b87; }
-  .stage-label { position: absolute; left: 16px; top: 16px; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 var(--line); }
-  .stage-tag { position: absolute; right: 16px; bottom: 54px; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; color: var(--gold-dark); font-weight: 700; font-size: 14px; }
+  .view { display: grid; gap: 16px; }
+  .card { background: var(--navy-2); border: 1px solid #2c3f63; border-radius: 22px; padding: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+  .cream { background: var(--cream); color: var(--ink); }
+  .card h2 { margin: 0 0 10px; font-size: 21px; line-height: 1.35; }
+  .card p { margin: 0; line-height: 1.75; color: inherit; }
+  .muted { color: var(--sub); }
 
-  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
-  .mind { border: 3px solid var(--line); border-radius: 16px; padding: 14px 12px; background: #fff; box-shadow: 0 5px 0 rgba(45,58,66,.18); }
-  .mind .block { width: 28px; height: 28px; border: 2px solid var(--line); border-radius: 7px; margin-bottom: 10px; background: var(--gold); }
-  .mind:nth-child(2) .block { background: var(--blue); }
-  .mind:nth-child(3) .block { background: var(--green); }
-  .mind:nth-child(4) .block { background: #ef8b6a; }
-  .mind h3 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
-  .mind p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--sub); }
-  .mind .tagline { display: block; margin-top: 8px; font-size: 12px; color: var(--ink); }
-  .note { background: #eef7ff; border: 2px solid var(--line); color: #355f76; border-radius: 14px; padding: 13px 15px; font-size: 14px; line-height: 1.7; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-  button { font: inherit; border: 3px solid var(--line); cursor: pointer; border-radius: 15px; padding: 13px 18px; color: var(--ink); background: #fff; box-shadow: 0 5px 0 var(--line); transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
-  button:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--line); }
-  button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--line); }
-  .primary { background: var(--gold); color: #2b2108; font-weight: 700; }
-  .secondary { background: #f3efe6; }
-  .hidden { display: none !important; }
+  .welcome { background: linear-gradient(135deg, #fff0b8, #ffe18a); color: var(--ink); }
+  .welcome-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .dark-tag { display: inline-flex; background: var(--navy); color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700; }
+  .big-heart { font-size: 42px; line-height: 1; }
+  .welcome h2 { font-size: 25px; margin: 14px 0 8px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-size: 13px; color: var(--ink); }
+  .players-input { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+  .field small { display: block; color: var(--sub); margin-bottom: 6px; }
+  .field input { width: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-weight: 800; color: var(--ink); }
 
-  .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-  .hud-item { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; box-shadow: 0 4px 0 rgba(45,58,66,.16); }
-  .hud-item small { display: block; color: var(--sub); font-size: 12px; margin-bottom: 4px; }
-  .hud-item b { font-size: 16px; }
-  .map { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 12px 0 16px; }
-  .map i { height: 22px; border: 2px solid var(--line); border-radius: 7px; background: #eee6d8; }
-  .map i.done { background: var(--green); }
-  .map i.current { background: var(--gold); animation: pulse 1s infinite alternate; }
-  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+  .mode-card { display: grid; gap: 10px; }
+  .mode-card .icon { font-size: 34px; }
+  .mode-card .desc { color: #c9d3e3; font-size: 14px; line-height: 1.7; }
+  .mode-card.pink { background: var(--pink); color: #fff; }
+  .mode-card.pink .desc { color: #fff; }
+  .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn { border: 0; border-radius: 16px; padding: 12px 16px; font: inherit; font-weight: 800; cursor: pointer; }
+  .btn.navy { background: var(--navy); color: #fff; }
+  .btn.gold { background: var(--gold); color: var(--navy); }
+  .btn.white { background: #fff; color: var(--navy); }
+  .btn.ghost { background: #2c3f63; color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
 
-  .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 14px; color: var(--sub); }
-  .bar { height: 12px; border: 3px solid var(--line); border-radius: 999px; background: #eee3d2; overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--green); transition: width .25s ease; }
-  .scenario { font-size: 17px; line-height: 1.8; margin: 14px 0 18px; }
+  .achievement-wall { background: #fff; color: var(--ink); border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .achievement-wall h3 { margin: 0 0 12px; }
+  .ach-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ach { border-radius: 999px; padding: 9px 12px; font-size: 13px; }
+  .ach.on { background: #fff1bd; color: var(--navy); border: 1px solid #e6c766; }
+  .ach.off { background: #f1f3f6; color: #9aa4b2; }
+  .ach-tip { margin-top: 12px; font-size: 13px; color: var(--sub); line-height: 1.7; }
+
+  .k-card { border-radius: 20px; padding: 18px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .tag { border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 700; }
+  .tag.dark { background: var(--navy); color: #fff; }
+  .tag.light { background: #fff1c9; color: #7a5b12; }
+  .stars { color: var(--gold-dark); letter-spacing: 2px; }
+  .k-card h3 { margin: 0 0 10px; font-size: 20px; color: var(--ink); }
+  .ask { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; line-height: 1.7; color: var(--ink); margin: 10px 0; }
+  .plain { color: #5d6a7c; line-height: 1.75; }
+  .detail { display: none; margin-top: 10px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; line-height: 1.75; color: var(--ink); }
+  .k-card.flip .detail { display: block; }
+  .flip-link { color: var(--gold-dark); font-weight: 800; text-decoration: none; }
+  .kc-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .kc-actions button { border: 0; border-radius: 14px; padding: 11px 8px; font: inherit; font-weight: 700; cursor: pointer; background: #2c3f63; color: #fff; }
+  .kc-actions button.active { background: var(--gold); color: var(--navy); }
+
+  .hud { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .hud-row2 { display: flex; gap: 10px; margin-bottom: 14px; }
+  .pill { background: #25375a; border-radius: 999px; padding: 9px 13px; font-size: 14px; font-weight: 700; }
+  .pill.gold { background: var(--gold); color: var(--navy); }
+  .pill.player-pink { background: var(--pink); color: #fff; }
+  .pill.player-blue { background: var(--blue); color: var(--navy); }
+  .progress { height: 10px; background: #25375a; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 999px; }
+
+  .quiz-card { border-radius: 22px; padding: 20px; }
+  .scene { font-size: 18px; line-height: 1.85; color: var(--ink); margin: 4px 0 18px; }
   .options { display: grid; gap: 12px; }
-  .option { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 12px; text-align: left; background: #fffdf9; border: 3px solid var(--line); border-radius: 16px; padding: 14px; color: var(--ink); line-height: 1.6; box-shadow: 0 5px 0 rgba(45,58,66,.18); }
-  .option .key { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--line); border-radius: 9px; background: #f3efe6; font-weight: 800; }
-  .option.correct { background: var(--green); color: #fff; }
-  .option.correct .key { background: #fff; color: var(--green-dark); }
-  .option.wrong { background: var(--red); color: #fff; }
-  .option.wrong .key { background: #fff; color: var(--red-dark); }
+  .option { width: 100%; text-align: left; border: 2px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); padding: 15px; font: inherit; line-height: 1.6; cursor: pointer; }
+  .option b { margin-right: 10px; }
+  .option.correct { background: #e6f5ec; border-color: #9bd8b8; color: var(--green); }
+  .option.wrong { background: #fdeceb; border-color: #e8aaa7; color: var(--red); }
   .option:disabled { cursor: default; }
-  .feedback { margin-top: 16px; border: 3px solid var(--line); border-radius: 15px; padding: 15px; font-size: 14px; line-height: 1.75; background: #fff; box-shadow: 0 5px 0 rgba(45,58,66,.16); }
-  .feedback.good { background: #e8f7ee; border-color: var(--green-dark); color: #1f6b48; }
-  .feedback.bad { background: #fdeceb; border-color: var(--red-dark); color: #8f332e; }
+  .feedback { margin-top: 16px; border-radius: 16px; padding: 15px; font-size: 14px; line-height: 1.75; display: none; }
+  .feedback.good { display: block; background: #e6f5ec; color: #1f6b48; }
+  .feedback.bad { display: block; background: #fdeceb; color: #8f332e; }
+  .footer-note { text-align: center; color: #c9d3e3; font-size: 13px; margin-top: 14px; }
 
-  .result-head { text-align: center; }
-  .trophy { width: 76px; height: 76px; margin: 0 auto 12px; display: grid; place-items: center; background: var(--gold); border: 3px solid var(--line); border-radius: 18px; box-shadow: 0 6px 0 rgba(45,58,66,.18); font-size: 38px; }
-  .score { font-size: 42px; font-weight: 700; color: var(--gold-dark); margin: 10px 0 4px; }
-  .result-message { color: var(--sub); line-height: 1.8; }
-  .wrong-list { margin-top: 18px; display: grid; gap: 12px; }
-  .wrong-item { border: 2px solid var(--line); border-radius: 15px; padding: 14px; background: #fffdf9; }
-  .wrong-item b { display: block; margin-bottom: 7px; }
-  .wrong-item p { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.7; }
-  .footer-tip { margin-top: 16px; font-size: 12px; color: #6f818a; text-align: center; }
+  .pk-card { background: var(--cream); color: var(--ink); border-radius: 22px; padding: 22px; }
+  .pk-players { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+  .pk-player { border-radius: 18px; padding: 16px; }
+  .pk-player.pink { background: #ffe8f0; }
+  .pk-player.blue { background: var(--blue); }
+  .pk-player small { display: block; color: var(--sub); margin-bottom: 8px; }
+  .pk-player input { width: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-weight: 800; color: var(--ink); }
+  .pk-score { margin-top: 10px; font-weight: 800; }
+
+  .result-card { text-align: center; padding: 30px 20px; }
+  .trophy { font-size: 58px; margin-bottom: 12px; }
+  .result-title { font-size: 28px; margin: 8px 0; }
+  .result-score { color: var(--gold); font-size: 22px; font-weight: 800; margin: 10px 0; }
+
+  .nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: min(700px, calc(100% - 28px)); background: #fff; border-radius: 24px; padding: 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .nav button { position: relative; border: 0; background: transparent; color: var(--navy); border-radius: 18px; padding: 10px 4px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: grid; gap: 4px; place-items: center; }
+  .nav button .ico { font-size: 20px; }
+  .nav button.active { background: var(--navy); color: var(--gold); }
+  .badge { position: absolute; top: 2px; right: 12px; background: var(--red); color: #fff; border-radius: 999px; min-width: 18px; height: 18px; font-size: 11px; display: grid; place-items: center; padding: 0 5px; }
+
+  .wrong-item { background: #fff; color: var(--ink); border-radius: 18px; padding: 16px; }
+  .wrong-item .scene-text { margin: 10px 0; line-height: 1.75; }
+  .answer-line { color: var(--green); font-weight: 800; margin: 8px 0; }
+  .explain-line { color: var(--sub); line-height: 1.7; }
+
   @media (max-width: 560px) {
-    body { padding: 14px 10px 28px; }
-    .card { padding: 18px 15px; border-radius: 18px; }
-    h1 { font-size: 23px; }
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    .hud { grid-template-columns: 1fr; }
-    .pixel-hero { grid-template-columns: repeat(8, 11px); grid-auto-rows: 11px; }
-    .pixel-hero i { width: 11px; height: 11px; }
-    button { width: 100%; }
+    .app { padding: 12px 10px 104px; }
+    .header { padding: 14px; }
+    .header-main h1 { font-size: 19px; }
+    .players-input, .pk-players { grid-template-columns: 1fr; }
+    .kc-actions { grid-template-columns: 1fr; }
+    .nav button { font-size: 12px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar">
-    <a class="crumb" href="../">返回法考页面</a>
-    <div class="timer" id="timer">用时 00:00</div>
-  </div>
-
-  <main class="card" id="startPanel">
-    <span class="eyebrow">像素闯关 · 边玩边巩固</span>
-    <h1>犯罪形态像素闯关小游戏</h1>
-    <p class="lead">操控方块小人闯过 10 关，在情景判断中区分犯罪预备、未遂、中止和既遂；答对收集金币，答完可以回看错题。</p>
-
-    <div class="stage" aria-label="像素游戏场景">
-      <div class="cloud one"></div>
-      <div class="cloud two"></div>
-      <div class="stage-label">起点营地</div>
-      <div class="stage-tag">预备 → 未遂 → 中止 → 既遂</div>
-      <div class="pixel-hero" id="hero" aria-hidden="true"></div>
-      <div class="ground"></div>
+<div class="app">
+  <header class="header">
+    <div class="avatar">⚖️</div>
+    <div class="header-main">
+      <h1>法考大冒险</h1>
+      <p id="subtitle">刑法情侣 PK 版 · 法考大冒险</p>
     </div>
+    <div class="heart-pill">💗 <span id="heartCount">3</span></div>
+    <button class="record-btn" id="recordBtn">战绩</button>
+  </header>
 
-    <section class="grid" aria-label="知识点卡片">
-      <article class="mind">
-        <div class="block"></div>
-        <h3>犯罪预备</h3>
-        <p>为犯罪准备工具、制造条件，尚未着手实行犯罪。</p>
-        <span class="tagline">准备工具 + 尚未着手</span>
-      </article>
-      <article class="mind">
-        <div class="block"></div>
-        <h3>犯罪未遂</h3>
-        <p>已经着手实行犯罪，但因行为人意志以外的原因没有得逞。</p>
-        <span class="tagline">已着手 + 意志以外未得逞</span>
-      </article>
-      <article class="mind">
-        <div class="block"></div>
-        <h3>犯罪中止</h3>
-        <p>在犯罪过程中自动放弃犯罪，或者自动有效地防止犯罪结果发生。</p>
-        <span class="tagline">自动放弃 + 有效防结果</span>
-      </article>
-      <article class="mind">
-        <div class="block"></div>
-        <h3>犯罪既遂</h3>
-        <p>行为已经完整实现刑法分则规定的犯罪构成，犯罪结果已经发生。</p>
-        <span class="tagline">构成要件完整实现</span>
-      </article>
-    </section>
+  <main class="view" id="view"></main>
 
-    <div class="note">区分要点：预备和未遂看是否已经着手；未遂和中止看未得逞是意志以外原因，还是行为人自动放弃。</div>
-    <div class="actions">
-      <button class="primary" id="startBtn">开始闯关</button>
-      <button class="secondary" id="reviewBtn">先看错题（结束后可用）</button>
-    </div>
-  </main>
-
-  <main class="card hidden" id="quizPanel">
-    <div class="hud">
-      <div class="hud-item"><small>关卡</small><b id="levelText">第 1 / 10 关</b></div>
-      <div class="hud-item"><small>金币</small><b id="scoreText">0 枚</b></div>
-      <div class="hud-item"><small>生命</small><b id="lifeText">❤❤❤</b></div>
-    </div>
-    <div class="map" id="map" aria-label="闯关进度"></div>
-    <div class="progress-row">
-      <span id="progressText">第 1 / 10 题</span>
-      <span id="stageName">等待进入关卡</span>
-    </div>
-    <div class="bar"><i id="progressBar"></i></div>
-    <div class="scenario" id="scenario"></div>
-    <div class="options" id="options"></div>
-    <div class="feedback hidden" id="feedback"></div>
-    <div class="actions">
-      <button class="primary hidden" id="nextBtn">下一关</button>
-    </div>
-  </main>
-
-  <main class="card hidden" id="resultPanel">
-    <div class="result-head">
-      <div class="trophy">🏆</div>
-      <span class="eyebrow">闯关结束</span>
-      <div class="score" id="finalScore">0 / 10</div>
-      <p class="result-message" id="resultMessage"></p>
-    </div>
-    <div class="wrong-list" id="wrongList"></div>
-    <div class="actions">
-      <button class="primary" id="restartBtn">再闯一局</button>
-      <button class="secondary" id="backBtn">返回起点营地</button>
-    </div>
-  </main>
-
-  <div class="footer-tip">基础复习练习，正式备考以官方教材和真题解析为准。</div>
+  <nav class="nav" id="nav">
+    <button data-view="home"><span class="ico">🏠</span>首页</button>
+    <button data-view="cards"><span class="ico">📖</span>知识卡</button>
+    <button data-view="quiz"><span class="ico">🎯</span>闯关</button>
+    <button data-view="pk"><span class="ico">⚔️</span>双人 PK</button>
+    <button data-view="wrong"><span class="ico">☰</span>错题本<span class="badge" id="wrongBadge">0</span></button>
+  </nav>
 </div>
 
 <script>
 (function () {
   const questions = [
     {
+      concept: "犯罪预备", stars: 1,
       scene: "甲为报复乙准备尖刀，尾随乙到巷口，尚未接触乙时被巡逻人员抓获。甲的行为属于哪种犯罪形态？",
       options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
       answer: 0,
-      explain: "甲仍处于准备工具、制造条件阶段，尚未着手实行直接侵害乙的行为，属于犯罪预备。"
+      explain: "甲仍处于准备工具、制造条件阶段，尚未着手实行直接侵害乙的行为，属于犯罪预备。",
+      tip: "人话：还在准备工具、尾随埋伏，没有真正动手。"
     },
     {
+      concept: "犯罪未遂", stars: 2,
       scene: "甲撬动办公室保险柜柜门时被保安当场抓获，未能取走柜内财物。甲的行为属于哪种犯罪形态？",
       options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
       answer: 1,
-      explain: "甲已经着手实施盗窃，因被保安抓获这一意志以外的原因未得逞，属于犯罪未遂。"
+      explain: "甲已经着手实施盗窃，因被保安抓获这一意志以外的原因未得逞，属于犯罪未遂。",
+      tip: "人话：已经动手，但被外部原因打断，没得逞。"
     },
     {
+      concept: "犯罪中止", stars: 2,
       scene: "甲在乙的食物中投毒后反悔，立即拨打急救电话并送乙就医，乙经救治脱险。甲的行为属于哪种犯罪形态？",
       options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
       answer: 2,
-      explain: "甲在犯罪过程中自动放弃继续加害，并通过送医有效防止死亡结果发生，属于犯罪中止。"
+      explain: "甲在犯罪过程中自动放弃继续加害，并通过送医有效防止死亡结果发生，属于犯罪中止。",
+      tip: "人话：自己主动停下，还有效阻止了结果发生。"
     },
     {
+      concept: "犯罪中止", stars: 2,
       scene: "甲持刀拦路抢劫，乙哀求后甲主动放下刀具离开现场。甲的行为属于哪种犯罪形态？",
       options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
       answer: 2,
-      explain: "甲在能够继续实施抢劫的情况下自动放弃犯罪，属于犯罪中止；是否自动放弃是与未遂区分的关键。"
+      explain: "甲在能够继续实施抢劫的情况下自动放弃犯罪，属于犯罪中止；是否自动放弃是与未遂区分的关键。",
+      tip: "人话：本来还能继续，却主动放弃离开。"
     },
     {
+      concept: "犯罪预备", stars: 2,
       scene: "甲为入室盗窃，事先复制房门钥匙、踩点进出路线，尚未前往目标住宅即被警方查获。甲的行为属于哪种犯罪形态？",
       options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
       answer: 0,
-      explain: "复制钥匙、踩点都是为犯罪制造条件；尚未到达现场着手实行，属于犯罪预备。"
+      explain: "复制钥匙、踩点都是为犯罪制造条件；尚未到达现场着手实行，属于犯罪预备。",
+      tip: "人话：配钥匙、看路线都还是在制造条件。"
     },
     {
+      concept: "犯罪既遂", stars: 1,
       scene: "甲编造投资项目骗取乙转账，钱款已经进入甲的账户并被甲控制。甲的行为属于哪种犯罪形态？",
       options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
       answer: 3,
-      explain: "诈骗犯罪的构成要件已经完整实现，财物已被甲控制，属于犯罪既遂。"
+      explain: "诈骗犯罪的构成要件已经完整实现，财物已被甲控制，属于犯罪既遂。",
+      tip: "人话：犯罪构成已经完成，结果已经发生。"
     },
     {
+      concept: "犯罪预备", stars: 2,
       scene: "甲埋伏在乙下班必经之路准备行凶，尚未见到乙就被巡逻民警抓获。甲的行为属于哪种犯罪形态？",
       options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
       answer: 0,
-      explain: "等候被害人仍属于为实行犯罪创造条件，尚未着手直接侵害，属于犯罪预备。"
+      explain: "等候被害人仍属于为实行犯罪创造条件，尚未着手直接侵害，属于犯罪预备。",
+      tip: "人话：蹲守等候被害人，还没开始直接侵害。"
     },
     {
+      concept: "犯罪中止", stars: 3,
       scene: "甲点燃房屋窗帘后反悔，立即呼叫邻居和消防人员并参与扑灭火势，房屋未发生重大毁损。甲的行为属于哪种犯罪形态？",
       options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
       answer: 2,
-      explain: "甲自动放弃继续放任火灾，并采取有效措施防止严重结果发生，属于犯罪中止。"
+      explain: "甲自动放弃继续放任火灾，并采取有效措施防止严重结果发生，属于犯罪中止。",
+      tip: "人话：反悔后主动救火，防止严重结果出现。"
     },
     {
+      concept: "犯罪未遂", stars: 2,
       scene: "甲夜间翻窗进入住宅行窃，听到走廊脚步声和警报声后害怕被抓，跳窗逃走，未取得财物。甲的行为属于哪种犯罪形态？",
       options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
       answer: 1,
-      explain: "甲已经着手入室盗窃，因外部声响、害怕被抓等意志以外的原因未取得财物，属于犯罪未遂。"
+      explain: "甲已经着手入室盗窃，因外部声响、害怕被抓等意志以外的原因未取得财物，属于犯罪未遂。",
+      tip: "人话：动手后因外部动静和害怕被抓而未得逞。"
     },
     {
+      concept: "犯罪中止", stars: 3,
       scene: "关于犯罪中止，下列哪一项表述正确？",
       options: [
         "只要未取得财物，一律成立犯罪未遂",
@@ -288,243 +263,423 @@
         "因害怕被抓获而逃跑，属于自动放弃犯罪"
       ],
       answer: 1,
-      explain: "犯罪中止要求发生在犯罪过程中，并且具有自动性；自动放弃犯罪，或自动有效防止犯罪结果发生。"
+      explain: "犯罪中止要求发生在犯罪过程中，并且具有自动性；自动放弃犯罪，或自动有效防止犯罪结果发生。",
+      tip: "人话：中止看自动性，并且必须发生在犯罪过程中。"
     }
   ];
 
-  const stageNames = ["预备关", "未遂关", "中止关", "既遂关"];
-  const heroRows = [
-    "..HHHH..",
-    ".HHHHHH.",
-    ".SSSSSS.",
-    ".SESESS.",
-    ".SSSSSS.",
-    "..SSSS..",
-    ".TTTTTT.",
-    ".TTTTTT.",
-    ".LL..LL.",
-    ".LL..LL."
+  const conceptCards = [
+    { title: "犯罪预备", stars: 1, ask: "准备工具、制造条件，尚未着手实行犯罪，属于什么形态？", plain: "人话：还在踩点、准备工具、等候机会，没有真正动手。", detail: "预备和未遂的分界是是否已经着手实行直接侵害行为；预备只处于准备工具、制造条件阶段。" },
+    { title: "犯罪未遂", stars: 2, ask: "已经着手实行犯罪，但因意志以外的原因没有得逞，属于什么形态？", plain: "人话：已经动手，却被外部原因打断，最后没得逞。", detail: "未遂有两个关键：已经着手；未得逞是行为人意志以外的原因，例如被抓获、被阻止、听见动静后逃走。" },
+    { title: "犯罪中止", stars: 2, ask: "在犯罪过程中自动放弃犯罪，或者自动有效防止犯罪结果发生，是什么形态？", plain: "人话：自己主动停下来，并且真正避免了结果发生。", detail: "中止强调自动性；不仅要放弃，还需要采取有效措施防止犯罪结果发生。既遂之后不能再成立中止。" },
+    { title: "犯罪既遂", stars: 1, ask: "刑法分则规定的犯罪构成已经完整实现，犯罪结果已经发生，是什么形态？", plain: "人话：犯罪已经做完，结果也已经出现。", detail: "既遂判断以具体犯罪构成要件是否完成为准；例如诈骗中财物已被行为人控制，通常即属既遂。" }
   ];
 
-  const startPanel = document.getElementById("startPanel");
-  const quizPanel = document.getElementById("quizPanel");
-  const resultPanel = document.getElementById("resultPanel");
-  const scenario = document.getElementById("scenario");
-  const optionsBox = document.getElementById("options");
-  const feedback = document.getElementById("feedback");
-  const progressText = document.getElementById("progressText");
-  const levelText = document.getElementById("levelText");
-  const stageName = document.getElementById("stageName");
-  const scoreText = document.getElementById("scoreText");
-  const lifeText = document.getElementById("lifeText");
-  const progressBar = document.getElementById("progressBar");
-  const map = document.getElementById("map");
-  const nextBtn = document.getElementById("nextBtn");
-  const startBtn = document.getElementById("startBtn");
-  const reviewBtn = document.getElementById("reviewBtn");
-  const restartBtn = document.getElementById("restartBtn");
-  const backBtn = document.getElementById("backBtn");
-  const finalScore = document.getElementById("finalScore");
-  const resultMessage = document.getElementById("resultMessage");
-  const wrongList = document.getElementById("wrongList");
-  const timerEl = document.getElementById("timer");
-  const hero = document.getElementById("hero");
+  const viewEl = document.getElementById("view");
+  const subtitleEl = document.getElementById("subtitle");
+  const heartCountEl = document.getElementById("heartCount");
+  const wrongBadge = document.getElementById("wrongBadge");
+  const timerMap = { home: "刑法情侣 PK 版 · 法考大冒险", cards: "知识图谱复习", quiz: "单人闯关", pk: "双人 PK · 热座对战", wrong: "错题本" };
 
-  let current = 0;
-  let correct = 0;
-  let wrong = [];
-  let lives = 3;
-  let answered = false;
-  let startTime = null;
-  let timerId = null;
+  const store = {
+    get(key, fallback) {
+      try { const raw = localStorage.getItem("fakao-form-" + key); return raw === null ? fallback : JSON.parse(raw); } catch (e) { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem("fakao-form-" + key, JSON.stringify(value)); } catch (e) {}
+    }
+  };
 
-  heroRows.forEach(function (row) {
-    row.split("").forEach(function (cell) {
-      const block = document.createElement("i");
-      if (cell !== ".") block.className = cell;
-      hero.appendChild(block);
-    });
-  });
+  const state = {
+    view: "home",
+    mode: "single",
+    quizSource: questions,
+    current: 0,
+    lives: 3,
+    score: 0,
+    combo: 0,
+    correctCount: 0,
+    answered: false,
+    turn: 0,
+    timerId: null,
+    timeLeft: 30,
+    players: [{ name: store.get("name1", "小法"), score: 0 }, { name: store.get("name2", "小考"), score: 0 }],
+    wrong: store.get("wrong", []),
+    favorites: new Set(store.get("favorites", [])),
+    mastered: new Set(store.get("mastered", [])),
+    unlocked: store.get("unlocked", []),
+    pkRounds: store.get("pkRounds", 0),
+    flipped: new Set()
+  };
 
-  function show(panel) {
-    startPanel.classList.add("hidden");
-    quizPanel.classList.add("hidden");
-    resultPanel.classList.add("hidden");
-    panel.classList.remove("hidden");
+  function persist() {
+    store.set("wrong", state.wrong);
+    store.set("favorites", Array.from(state.favorites));
+    store.set("mastered", Array.from(state.mastered));
+    store.set("unlocked", state.unlocked);
+    store.set("pkRounds", state.pkRounds);
+    store.set("name1", state.players[0].name);
+    store.set("name2", state.players[1].name);
   }
 
-  function formatTime(ms) {
-    const total = Math.floor(ms / 1000);
-    const m = String(Math.floor(total / 60)).padStart(2, "0");
-    const s = String(total % 60).padStart(2, "0");
-    return m + ":" + s;
+  function updateBadge() {
+    wrongBadge.textContent = state.wrong.length;
+    heartCountEl.textContent = state.lives;
+  }
+
+  function switchView(view) {
+    state.view = view;
+    document.querySelectorAll(".nav button").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.view === view);
+    });
+    subtitleEl.textContent = timerMap[view] || timerMap.home;
+    if (view !== "quiz") stopTimer();
+    render();
+  }
+
+  function render() {
+    updateBadge();
+    if (state.view === "home") renderHome();
+    else if (state.view === "cards") renderCards();
+    else if (state.view === "quiz") renderQuestion();
+    else if (state.view === "pk") renderPk();
+    else if (state.view === "wrong") renderWrong();
+  }
+
+  function renderHome() {
+    const masteredCount = state.mastered.size;
+    const favCount = state.favorites.size;
+    viewEl.innerHTML = `
+      <section class="card welcome">
+        <div class="welcome-top">
+          <span class="dark-tag">✨ 今日一句法考鼓励</span>
+          <span class="big-heart">💛</span>
+        </div>
+        <h2>两个人一起努力，法考就不孤单。</h2>
+        <p>和对象一起，把刑法犯罪形态变成你们的共同语言。</p>
+        <div class="stats">
+          <span class="stat">已掌握 ${masteredCount} 张卡</span>
+          <span class="stat">收藏 ${favCount}</span>
+          <span class="stat">错题 ${state.wrong.length}</span>
+          <span class="stat">已 PK ${state.pkRounds} 局</span>
+        </div>
+        <div class="players-input">
+          <label class="field"><small>TA 的昵称</small><input id="name1" value="${escape(state.players[0].name)}"></label>
+          <label class="field"><small>你的昵称</small><input id="name2" value="${escape(state.players[1].name)}"></label>
+        </div>
+      </section>
+
+      <section class="card mode-card">
+        <div class="icon">📚</div>
+        <h2>知识图谱复习</h2>
+        <p class="desc">卡片式复习 · 翻面看解析；预备、未遂、中止、既遂四张概念卡。</p>
+        <div class="action-row"><button class="btn navy" id="toCards">开始复习 ›</button></div>
+      </section>
+
+      <section class="card mode-card">
+        <div class="icon">🗺️</div>
+        <h2>单人闯关</h2>
+        <p class="desc">10 道情景题 · 每题 30 秒；答对加分，连对追加奖励，答错自动进入错题本。</p>
+        <div class="action-row"><button class="btn gold" id="startSingle">开始闯关 ›</button></div>
+      </section>
+
+      <section class="card mode-card pink">
+        <div class="icon">💞</div>
+        <h2>双人 PK · 热座对战</h2>
+        <p class="desc">同屏轮流答题 · 共 10 题；答对 +10，连对 +5，答错不扣分但换人。</p>
+        <div class="action-row"><button class="btn white" id="toPk">开始 PK ›</button></div>
+      </section>
+
+      <section class="card">
+        <div class="icon">🏅</div>
+        <h2>成就等你解锁</h2>
+        <p class="desc">势如破竹、形态高手、PK 王者，答对就点亮。</p>
+        <div class="achievement-wall">
+          <h3>成就墙</h3>
+          <div class="ach-list">
+            <span class="ach ${state.unlocked.includes("combo3") ? "on" : "off"}">🔥 势如破竹 ${state.unlocked.includes("combo3") ? "已解锁" : "未解锁"}</span>
+            <span class="ach ${state.unlocked.includes("allCorrect") ? "on" : "off"}">🧠 形态高手 ${state.unlocked.includes("allCorrect") ? "已解锁" : "未解锁"}</span>
+            <span class="ach ${state.unlocked.includes("pkWin") ? "on" : "off"}">👑 PK 王者 ${state.unlocked.includes("pkWin") ? "已解锁" : "未解锁"}</span>
+          </div>
+          <p class="ach-tip">提示：连续答对 3 题解锁势如破竹；单人闯关全对解锁形态高手；赢下一局 PK 解锁 PK 王者。</p>
+        </div>
+      </section>`;
+
+    document.getElementById("name1").addEventListener("input", function (e) { state.players[0].name = e.target.value; persist(); });
+    document.getElementById("name2").addEventListener("input", function (e) { state.players[1].name = e.target.value; persist(); });
+    document.getElementById("toCards").addEventListener("click", function () { switchView("cards"); });
+    document.getElementById("startSingle").addEventListener("click", function () { startQuiz("single", questions.slice()); });
+    document.getElementById("toPk").addEventListener("click", function () { switchView("pk"); });
+  }
+
+  function renderCards() {
+    viewEl.innerHTML = `<section class="view">` + conceptCards.map(function (card, index) {
+      const fav = state.favorites.has(card.title);
+      const mastered = state.mastered.has(card.title);
+      return `
+      <article class="card cream k-card ${state.flipped.has(index) ? "flip" : ""}" data-index="${index}">
+        <div class="tags"><span class="tag dark">犯罪形态</span><span class="tag light">${card.title}</span><span class="stars">${"★".repeat(card.stars)}</span></div>
+        <h3>${card.title}</h3>
+        <div class="ask">💬 ${card.ask}</div>
+        <p class="plain">${card.plain}</p>
+        <div class="detail">${card.detail}</div>
+        <div class="action-row"><a class="flip-link" href="javascript:void(0)" data-flip="${index}">点我翻面 ›</a></div>
+        <div class="kc-actions">
+          <button data-action="master" data-title="${card.title}" class="${mastered ? "active" : ""}">已掌握</button>
+          <button data-action="fav" data-title="${card.title}" class="${fav ? "active" : ""}">☆ 收藏</button>
+          <button data-action="reset" data-title="${card.title}">还不会</button>
+        </div>
+      </article>`;
+    }).join("") + `</section>`;
+
+    viewEl.querySelectorAll("[data-flip]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        const i = Number(link.dataset.flip);
+        if (state.flipped.has(i)) state.flipped.delete(i); else state.flipped.add(i);
+        renderCards();
+      });
+    });
+    viewEl.querySelectorAll(".kc-actions button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const title = btn.dataset.title;
+        if (btn.dataset.action === "master") { toggleSet(state.mastered, title); }
+        if (btn.dataset.action === "fav") { toggleSet(state.favorites, title); }
+        if (btn.dataset.action === "reset") { state.mastered.delete(title); state.favorites.delete(title); persist(); }
+        persist();
+        renderCards();
+      });
+    });
+  }
+
+  function toggleSet(set, value) {
+    if (set.has(value)) set.delete(value); else set.add(value);
+  }
+
+  function renderPk() {
+    viewEl.innerHTML = `
+      <section class="pk-card">
+        <h2>💖 双人 PK · 热座对战</h2>
+        <p>同屏轮流答题，共 ${questions.length} 题。答对 +10 分，连对 +5，答错不扣分但换人。</p>
+        <div class="pk-players">
+          <div class="pk-player pink"><small>玩家 1 · 粉队</small><input id="pkName1" value="${escape(state.players[0].name)}"><div class="pk-score">当前得分：${state.players[0].score}</div></div>
+          <div class="pk-player blue"><small>玩家 2 · 蓝队</small><input id="pkName2" value="${escape(state.players[1].name)}"><div class="pk-score">当前得分：${state.players[1].score}</div></div>
+        </div>
+        <div class="action-row"><button class="btn gold" id="startPkBtn" style="width:100%">开始 PK 💖</button></div>
+        <p class="muted" style="margin-top:12px">默认昵称：小法 / 小考，可直接修改。</p>
+      </section>`;
+    document.getElementById("pkName1").addEventListener("input", function (e) { state.players[0].name = e.target.value; persist(); });
+    document.getElementById("pkName2").addEventListener("input", function (e) { state.players[1].name = e.target.value; persist(); });
+    document.getElementById("startPkBtn").addEventListener("click", function () { startQuiz("pk", questions.slice()); });
+  }
+
+  function startQuiz(mode, source) {
+    state.mode = mode;
+    state.quizSource = source;
+    state.current = 0;
+    state.lives = 3;
+    state.score = 0;
+    state.combo = 0;
+    state.correctCount = 0;
+    state.answered = false;
+    state.turn = 0;
+    state.players[0].score = 0;
+    state.players[1].score = 0;
+    switchView("quiz");
+  }
+
+  function renderQuestion() {
+    const q = state.quizSource[state.current];
+    const total = state.quizSource.length;
+    const progress = state.current / total * 100;
+    const pk = state.mode === "pk";
+    viewEl.innerHTML = `
+      <section class="view">
+        <div class="hud">
+          <span class="pill">第 ${state.current + 1} / ${total} 题</span>
+          <span class="pill gold" id="timerPill">⏱ ${state.timeLeft}s</span>
+        </div>
+        <div class="hud-row2">
+          ${pk ? `<span class="pill player-pink">${escape(state.players[0].name)} ${state.players[0].score}</span><span class="pill player-blue">${escape(state.players[1].name)} ${state.players[1].score}</span><span class="pill">当前：${escape(state.players[state.turn].name)}</span>` : `<span class="pill">❤️❤️❤️</span><span class="pill">得分 ${state.score}</span><span class="pill">🔥 连对 ${state.combo}</span>`}
+        </div>
+        <div class="progress"><i style="width:${progress}%"></i></div>
+        <article class="card cream quiz-card">
+          <div class="tags"><span class="tag dark">犯罪形态</span><span class="tag light">${q.concept}</span><span class="stars">${"★".repeat(q.stars)}</span></div>
+          <p class="scene">${q.scene}</p>
+          <div class="options" id="options"></div>
+          <div class="feedback hidden" id="feedback"></div>
+          <div class="action-row"><button class="btn gold hidden" id="nextBtn">下一题 ›</button></div>
+        </article>
+        <p class="footer-note">答完立即出解析 · 答错自动进错题本</p>
+      </section>`;
+
+    const optionsBox = document.getElementById("options");
+    q.options.forEach(function (label, index) {
+      const btn = document.createElement("button");
+      btn.className = "option";
+      btn.innerHTML = "<b>" + "ABCD"[index] + "</b>" + escape(label);
+      btn.addEventListener("click", function () { choose(index, btn); });
+      optionsBox.appendChild(btn);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+    startTimer();
   }
 
   function startTimer() {
-    if (startTime) return;
-    startTime = Date.now();
-    timerId = setInterval(function () {
-      timerEl.textContent = "用时 " + formatTime(Date.now() - startTime);
+    stopTimer();
+    state.timeLeft = 30;
+    state.timerId = setInterval(function () {
+      state.timeLeft -= 1;
+      const pill = document.getElementById("timerPill");
+      if (pill) pill.textContent = "⏱ " + Math.max(0, state.timeLeft) + "s";
+      if (state.timeLeft <= 0) choose(-1, null);
     }, 1000);
   }
 
   function stopTimer() {
-    clearInterval(timerId);
-    if (startTime) timerEl.textContent = "用时 " + formatTime(Date.now() - startTime);
-  }
-
-  function renderMap() {
-    map.innerHTML = "";
-    questions.forEach(function (_, index) {
-      const tile = document.createElement("i");
-      if (index < current) tile.className = "done";
-      if (index === current) tile.className = "current";
-      map.appendChild(tile);
-    });
-  }
-
-  function reset() {
-    current = 0;
-    correct = 0;
-    wrong = [];
-    lives = 3;
-    answered = false;
-    startTime = null;
-    timerEl.textContent = "用时 00:00";
-    renderQuestion();
-  }
-
-  function renderQuestion() {
-    answered = false;
-    const q = questions[current];
-    progressText.textContent = "第 " + (current + 1) + " / " + questions.length + " 题";
-    levelText.textContent = "第 " + (current + 1) + " / " + questions.length + " 关";
-    stageName.textContent = stageNames[q.answer];
-    scoreText.textContent = correct + " 枚";
-    lifeText.textContent = lives > 0 ? "❤".repeat(lives) : "✖";
-    progressBar.style.width = (current / questions.length * 100) + "%";
-    scenario.textContent = q.scene;
-    feedback.classList.add("hidden");
-    nextBtn.classList.add("hidden");
-    optionsBox.innerHTML = "";
-    renderMap();
-
-    q.options.forEach(function (label, index) {
-      const btn = document.createElement("button");
-      btn.className = "option";
-      btn.type = "button";
-      btn.innerHTML = '<span class="key">' + "ABCD"[index] + "</span><span>" + label + "</span>";
-      btn.addEventListener("click", function () { choose(index, btn); });
-      optionsBox.appendChild(btn);
-    });
+    if (state.timerId) clearInterval(state.timerId);
+    state.timerId = null;
   }
 
   function choose(index, btn) {
-    if (answered) return;
-    answered = true;
-    const q = questions[current];
-    const buttons = Array.prototype.slice.call(optionsBox.children);
+    if (state.answered) return;
+    state.answered = true;
+    stopTimer();
+    const q = state.quizSource[state.current];
+    const buttons = Array.prototype.slice.call(document.getElementById("options").children);
     buttons.forEach(function (b, i) {
       b.disabled = true;
       if (i === q.answer) b.classList.add("correct");
       if (i === index && index !== q.answer) b.classList.add("wrong");
     });
 
-    if (index === q.answer) {
-      correct += 1;
+    const feedback = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+    const correct = index === q.answer;
+
+    if (correct) {
+      state.combo += 1;
+      state.correctCount += 1;
+      if (state.mode === "pk") {
+        state.players[state.turn].score += 10;
+        if (state.combo >= 2) state.players[state.turn].score += 5;
+      } else {
+        state.score += 10;
+        if (state.combo >= 2) state.score += 5;
+      }
+      if (state.combo >= 3 && !state.unlocked.includes("combo3")) { state.unlocked.push("combo3"); persist(); }
       feedback.className = "feedback good";
-      feedback.textContent = "闯关成功 +1 金币。" + q.explain;
+      feedback.textContent = "答对了。" + q.explain + " " + q.tip;
     } else {
-      lives = Math.max(0, lives - 1);
-      wrong.push({ scene: q.scene, answer: q.options[q.answer], explain: q.explain });
+      state.combo = 0;
+      addWrong(q);
+      if (state.mode === "single") state.lives = Math.max(0, state.lives - 1);
       feedback.className = "feedback bad";
-      feedback.textContent = "正确答案：" + q.options[q.answer] + "。" + q.explain;
+      feedback.textContent = "正确答案：" + q.options[q.answer] + "。" + q.explain + " " + q.tip;
     }
-    scoreText.textContent = correct + " 枚";
-    lifeText.textContent = lives > 0 ? "❤".repeat(lives) : "✖";
+    updateBadge();
+
+    if (state.mode === "single") {
+      const hearts = "❤️".repeat(state.lives);
+      document.querySelector(".hud-row2").innerHTML = `<span class="pill">${hearts}</span><span class="pill">得分 ${state.score}</span><span class="pill">🔥 连对 ${state.combo}</span>`;
+    } else {
+      document.querySelector(".hud-row2").innerHTML = `<span class="pill player-pink">${escape(state.players[0].name)} ${state.players[0].score}</span><span class="pill player-blue">${escape(state.players[1].name)} ${state.players[1].score}</span><span class="pill">当前：${escape(state.players[state.turn].name)}</span>`;
+    }
     nextBtn.classList.remove("hidden");
   }
 
-  function finish() {
-    stopTimer();
-    progressBar.style.width = "100%";
-    finalScore.textContent = correct + " / " + questions.length;
-    if (correct === questions.length) {
-      resultMessage.textContent = "满分通关！预备、未遂、中止、既遂的区分已经掌握得很扎实了。";
-    } else if (correct >= 7) {
-      resultMessage.textContent = "表现不错。重点回看未遂与中止的区别：意志以外未得逞 vs 自动放弃并有效防结果。";
-    } else {
-      resultMessage.textContent = "先复习上方四张形态卡片，尤其注意着手与否、自动放弃和意志以外原因的区分，再重做错题。";
-    }
-    wrongList.innerHTML = "";
-    if (wrong.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "wrong-item";
-      empty.innerHTML = "<b>本次没有错题</b><p>可以再闯一局巩固记忆。</p>";
-      wrongList.appendChild(empty);
-    } else {
-      wrong.forEach(function (item) {
-        const box = document.createElement("div");
-        box.className = "wrong-item";
-        const q = document.createElement("b");
-        q.textContent = item.scene;
-        const p = document.createElement("p");
-        p.textContent = "正确答案：" + item.answer + "。" + item.explain;
-        box.appendChild(q);
-        box.appendChild(p);
-        wrongList.appendChild(box);
-      });
-    }
-    show(resultPanel);
+  function addWrong(q) {
+    const exists = state.wrong.some(function (item) { return item.scene === q.scene; });
+    if (!exists) state.wrong.push(q);
+    persist();
   }
 
-  nextBtn.addEventListener("click", function () {
-    current += 1;
-    if (current >= questions.length) finish();
-    else renderQuestion();
-  });
-
-  startBtn.addEventListener("click", function () {
-    startTimer();
-    show(quizPanel);
+  function nextQuestion() {
+    state.current += 1;
+    if (state.current >= state.quizSource.length) { finishQuiz(); return; }
+    if (state.mode === "pk") state.turn = (state.turn + 1) % 2;
+    state.answered = false;
     renderQuestion();
-  });
+  }
 
-  reviewBtn.addEventListener("click", function () {
-    if (wrong.length === 0) {
-      resultMessage.textContent = "还没有错题；先完成一轮答题即可查看。";
+  function finishQuiz() {
+    stopTimer();
+    const pk = state.mode === "pk";
+    let title = "闯关完成";
+    let subtitle = "继续复习错题，把薄弱形态再过一遍。";
+
+    if (pk) {
+      state.pkRounds += 1;
+      const p1 = state.players[0].score, p2 = state.players[1].score;
+      if (p1 === p2) title = "平局";
+      else {
+        const winner = p1 > p2 ? state.players[0] : state.players[1];
+        title = escape(winner.name) + " 获胜";
+        if (!state.unlocked.includes("pkWin")) { state.unlocked.push("pkWin"); }
+      }
+      persist();
+      subtitle = "粉队 " + p1 + " 分 · 蓝队 " + p2 + " 分";
     } else {
-      renderWrongOnly();
+      const allCorrect = state.correctCount === state.quizSource.length;
+      if (state.lives === 0) title = "爱心用完啦";
+      if (allCorrect && !state.unlocked.includes("allCorrect")) state.unlocked.push("allCorrect");
+      if (state.lives === 0) subtitle = "得分 " + state.score + " · 下次一定能过";
+      persist();
     }
-    show(resultPanel);
-  });
 
-  function renderWrongOnly() {
-    wrongList.innerHTML = "";
-    wrong.forEach(function (item) {
-      const box = document.createElement("div");
-      box.className = "wrong-item";
-      const q = document.createElement("b");
-      q.textContent = item.scene;
-      const p = document.createElement("p");
-      p.textContent = "正确答案：" + item.answer + "。" + item.explain;
-      box.appendChild(q);
-      box.appendChild(p);
-      wrongList.appendChild(box);
+    viewEl.innerHTML = `
+      <section class="card result-card">
+        <div class="trophy">🏆</div>
+        <div class="result-title">${title}</div>
+        <div class="result-score">${pk ? subtitle : "得分 " + state.score + " · 共 " + state.quizSource.length + " 题"}</div>
+        <p class="muted">${pk ? subtitle : "重点回看错题本里的预备、未遂、中止、既遂区分。"}</p>
+        <div class="action-row" style="justify-content:center">
+          <button class="btn gold" id="replayBtn">再来一局</button>
+          <button class="btn ghost" id="homeBtn">返回首页</button>
+        </div>
+      </section>`;
+    document.getElementById("replayBtn").addEventListener("click", function () { startQuiz(state.mode, questions.slice()); });
+    document.getElementById("homeBtn").addEventListener("click", function () { switchView("home"); });
+  }
+
+  function renderWrong() {
+    if (state.wrong.length === 0) {
+      viewEl.innerHTML = `<section class="card"><h2>错题本 · 0 题</h2><p>目前还没有错题，先去闯关或双人 PK 吧。</p></section>`;
+      return;
+    }
+    viewEl.innerHTML = `
+      <section class="card">
+        <div class="welcome-top">
+          <h2>错题本 · ${state.wrong.length} 题</h2>
+          <button class="btn ghost" id="clearWrong">🗑 清空</button>
+        </div>
+        <div class="action-row"><button class="btn gold" id="retryWrong">开始重练全部错题 ›</button></div>
+      </section>` + state.wrong.map(function (q) {
+      return `<article class="card cream wrong-item">
+        <div class="tags"><span class="tag dark">犯罪形态</span><span class="tag light">${q.concept}</span></div>
+        <p class="scene-text">${q.scene}</p>
+        <div class="answer-line">正确答案：${"ABCD"[q.answer]} · ${q.options[q.answer]}</div>
+        <p class="explain-line">${q.explain} ${q.tip}</p>
+      </article>`;
+    }).join("");
+    document.getElementById("clearWrong").addEventListener("click", function () { state.wrong = []; persist(); renderWrong(); });
+    document.getElementById("retryWrong").addEventListener("click", function () { if (state.wrong.length) startQuiz("single", state.wrong.slice()); });
+  }
+
+  function escape(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
 
-  restartBtn.addEventListener("click", function () {
-    reset();
-    show(quizPanel);
-    startTimer();
+  document.querySelectorAll(".nav button").forEach(function (btn) {
+    btn.addEventListener("click", function () { switchView(btn.dataset.view); });
   });
+  document.getElementById("recordBtn").addEventListener("click", function () { switchView("home"); });
 
-  backBtn.addEventListener("click", function () {
-    show(startPanel);
-  });
-
-  reset();
+  persist();
+  updateBadge();
+  renderHome();
 })();
 </script>
 </body>
