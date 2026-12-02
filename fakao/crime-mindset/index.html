@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>犯罪心态与犯罪形态复习 · 法考小游戏</title>
+<title>犯罪形态复习 · 法考小游戏</title>
 <style>
   :root {
     color-scheme: light;
@@ -16,7 +16,6 @@
     --gold-dark: #8d6524;
     --green: #2f8d62;
     --red: #c8544a;
-    --blue: #477a9b;
     --soft-green: #e8f4ec;
     --soft-red: #fbecea;
     --soft-blue: #eaf2f6;
@@ -88,31 +87,11 @@
   </div>
 
   <main class="card" id="startPanel">
-    <span class="eyebrow">五分钟 · 边玩边巩固</span>
-    <h1>犯罪心态与犯罪形态复习小游戏</h1>
-    <p class="lead">先复习罪过心态和犯罪预备、未遂、中止、既遂，再用 18 道情景题判断；答对加分，答完可以回看错题。</p>
+    <span class="eyebrow">边玩边巩固</span>
+    <h1>犯罪形态复习小游戏</h1>
+    <p class="lead">用 10 道情景题判断犯罪预备、犯罪未遂、犯罪中止和犯罪既遂；答对加分，答完可以回看错题。</p>
 
     <section class="grid" aria-label="知识点卡片">
-      <article class="mind">
-        <h3>直接故意</h3>
-        <p>明知自己的行为会发生危害社会的结果，并且希望、追求结果发生。</p>
-        <span class="tagline">意志因素：希望结果发生</span>
-      </article>
-      <article class="mind">
-        <h3>间接故意</h3>
-        <p>明知自己的行为可能发生危害结果，并且放任结果发生，听之任之。</p>
-        <span class="tagline">意志因素：放任结果发生</span>
-      </article>
-      <article class="mind">
-        <h3>过于自信的过失</h3>
-        <p>已经预见结果可能发生，但轻信能够避免；行为人内心并不希望结果出现。</p>
-        <span class="tagline">关键词：已经预见 + 轻信能避免</span>
-      </article>
-      <article class="mind">
-        <h3>疏忽大意的过失</h3>
-        <p>应当预见危害结果可能发生，却因为疏忽大意而没有预见。</p>
-        <span class="tagline">关键词：应当预见 + 没有预见</span>
-      </article>
       <article class="mind">
         <h3>犯罪预备</h3>
         <p>为犯罪准备工具、制造条件，尚未着手实行犯罪。</p>
@@ -135,7 +114,7 @@
       </article>
     </section>
 
-    <div class="note">补充：意外事件是结果不能预见、也不应预见；不可抗力是由不能抗拒的原因造成损害。二者都缺少刑法上的罪过。</div>
+    <div class="note">区分要点：预备和未遂看是否已经着手；未遂和中止看未得逞是意志以外原因，还是行为人自动放弃。</div>
     <div class="actions">
       <button class="primary" id="startBtn">开始答题</button>
       <button class="secondary" id="reviewBtn">先看错题（结束后可用）</button>
@@ -144,7 +123,7 @@
 
   <main class="card hidden" id="quizPanel">
     <div class="progress-row">
-      <span id="progressText">第 1 / 18 题</span>
+      <span id="progressText">第 1 / 10 题</span>
       <span id="scoreText">答对 0 题</span>
     </div>
     <div class="bar"><i id="progressBar"></i></div>
@@ -159,7 +138,7 @@
   <main class="card hidden" id="resultPanel">
     <div class="result-head">
       <span class="eyebrow">答题结束</span>
-      <div class="score" id="finalScore">0 / 18</div>
+      <div class="score" id="finalScore">0 / 10</div>
       <p class="result-message" id="resultMessage"></p>
     </div>
     <div class="wrong-list" id="wrongList"></div>
@@ -175,59 +154,6 @@
 <script>
 (function () {
   const questions = [
-    {
-      scene: "甲为报复仇人乙，持刀刺向乙的胸部，主观上希望乙死亡。乙被刺成重伤。甲对乙的伤害结果属于哪种心态？",
-      options: ["直接故意", "间接故意", "过于自信的过失", "疏忽大意的过失"],
-      answer: 0,
-      explain: "甲明知行为会造成伤害或死亡，并且积极追求该结果，符合直接故意：明知会发生 + 希望结果发生。"
-    },
-    {
-      scene: "甲为毒死乙，在乙的碗中下毒；甲明知乙的儿子丙可能一同吃饭，仍然没有停止下毒，后来丙中毒身亡。甲对丙死亡的心态是什么？",
-      options: ["直接故意", "间接故意", "过于自信的过失", "意外事件"],
-      answer: 1,
-      explain: "甲明知丙受害的可能性存在，却听之任之、不采取避免措施，属于放任结果发生，即间接故意。"
-    },
-    {
-      scene: "老司机雨天在山路上超速行驶，自认为凭多年驾驶技术不会出事，结果刹车不及撞伤行人。行为人对撞伤结果属于哪种心态？",
-      options: ["直接故意", "间接故意", "过于自信的过失", "疏忽大意的过失"],
-      answer: 2,
-      explain: "行为人已经预见危险可能发生，但轻信凭借技术能够避免，并且不希望事故出现，属于过于自信的过失。"
-    },
-    {
-      scene: "仓库管理员下班离开时忘记锁门，夜间仓库货物被盗。该管理员对货物被盗结果属于哪种心态？",
-      options: ["直接故意", "间接故意", "过于自信的过失", "疏忽大意的过失"],
-      answer: 3,
-      explain: "管理员负有锁门、防范风险的注意义务，应当预见不锁门可能被盗，却因疏忽大意没有预见，属于疏忽大意的过失。"
-    },
-    {
-      scene: "猎人在林边打猎，看到附近有村民走动，仍举枪射击野兔；对村民可能受伤一事持无所谓、听之任之的态度。这种心态属于什么？",
-      options: ["直接故意", "间接故意", "过于自信的过失", "意外事件"],
-      answer: 1,
-      explain: "明知风险可能发生，却不积极追求也不设法避免，而是放任结果出现，属于间接故意。"
-    },
-    {
-      scene: "护士给药前没有核对药品标签，把外用药给患者口服；她本应核对标签却没有做，导致患者出现不良反应。这种心态属于什么？",
-      options: ["直接故意", "间接故意", "过于自信的过失", "疏忽大意的过失"],
-      answer: 3,
-      explain: "护士负有用药核对义务，应当预见错药风险，却因疏忽大意未履行核对，属于疏忽大意的过失。"
-    },
-    {
-      scene: "行为人正常通行时与他人发生轻微碰撞，对方因罕见的先天疾病突发倒地；行为人客观上无法预见这一特殊结果。该情形属于什么？",
-      options: ["直接故意", "间接故意", "疏忽大意的过失", "意外事件"],
-      answer: 3,
-      explain: "结果不能预见、也不应预见，行为人主观上没有罪过，属于意外事件，不构成犯罪故意或犯罪过失。"
-    },
-    {
-      scene: "下列哪一项最能说明间接故意的意志特征？",
-      options: [
-        "轻信自己技术好，一定能避开行人",
-        "明知结果可能发生，对结果听之任之，不采取避免措施",
-        "应当预见而因疏忽没有预见",
-        "希望并追求结果发生"
-      ],
-      answer: 1,
-      explain: "间接故意的核心是放任：明知可能发生，对结果不积极追求，也不主动避免，持听之任之的态度。"
-    },
     {
       scene: "甲为报复乙准备尖刀，尾随乙到巷口，尚未接触乙时被巡逻人员抓获。甲的行为属于哪种犯罪形态？",
       options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
@@ -362,7 +288,7 @@
     const q = questions[current];
     progressText.textContent = "第 " + (current + 1) + " / " + questions.length + " 题";
     scoreText.textContent = "答对 " + correct + " 题";
-    progressBar.style.width = ((current) / questions.length * 100) + "%";
+    progressBar.style.width = (current / questions.length * 100) + "%";
     scenario.textContent = q.scene;
     feedback.classList.add("hidden");
     nextBtn.classList.add("hidden");
@@ -407,11 +333,11 @@
     progressBar.style.width = "100%";
     finalScore.textContent = correct + " / " + questions.length;
     if (correct === questions.length) {
-      resultMessage.textContent = "全对，罪过心态和犯罪预备、未遂、中止、既遂的区分都掌握得很扎实了。";
-    } else if (correct >= 12) {
-      resultMessage.textContent = "表现不错。重点回看间接故意与过于自信过失、犯罪未遂与犯罪中止的区别。";
+      resultMessage.textContent = "全对，犯罪预备、未遂、中止、既遂的区分已经掌握得很扎实了。";
+    } else if (correct >= 7) {
+      resultMessage.textContent = "表现不错。重点回看未遂与中止的区别：意志以外未得逞 vs 自动放弃并有效防结果。";
     } else {
-      resultMessage.textContent = "先复习上方卡片，尤其注意着手与否、自动放弃与意志以外原因的区分，再重做错题。";
+      resultMessage.textContent = "先复习上方四张形态卡片，尤其注意着手与否、自动放弃和意志以外原因的区分，再重做错题。";
     }
     wrongList.innerHTML = "";
     if (wrong.length === 0) {
@@ -450,11 +376,10 @@
   reviewBtn.addEventListener("click", function () {
     if (wrong.length === 0) {
       resultMessage.textContent = "还没有错题；先完成一轮答题即可查看。";
-      show(resultPanel);
     } else {
-      show(resultPanel);
       renderWrongOnly();
     }
+    show(resultPanel);
   });
 
   function renderWrongOnly() {
