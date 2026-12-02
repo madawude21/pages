@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>犯罪心态五分钟复习 · 法考小游戏</title>
+<title>犯罪心态与犯罪形态复习 · 法考小游戏</title>
 <style>
   :root {
     color-scheme: light;
@@ -89,8 +89,8 @@
 
   <main class="card" id="startPanel">
     <span class="eyebrow">五分钟 · 边玩边巩固</span>
-    <h1>犯罪心态复习小游戏</h1>
-    <p class="lead">先看四种罪过心态的认识因素和意志因素，再用 8 道情景题判断行为人属于哪种心态。答对加分，答完可以回看错题。</p>
+    <h1>犯罪心态与犯罪形态复习小游戏</h1>
+    <p class="lead">先复习罪过心态和犯罪预备、未遂、中止、既遂，再用 18 道情景题判断；答对加分，答完可以回看错题。</p>
 
     <section class="grid" aria-label="知识点卡片">
       <article class="mind">
@@ -113,6 +113,26 @@
         <p>应当预见危害结果可能发生，却因为疏忽大意而没有预见。</p>
         <span class="tagline">关键词：应当预见 + 没有预见</span>
       </article>
+      <article class="mind">
+        <h3>犯罪预备</h3>
+        <p>为犯罪准备工具、制造条件，尚未着手实行犯罪。</p>
+        <span class="tagline">关键词：准备工具 + 尚未着手</span>
+      </article>
+      <article class="mind">
+        <h3>犯罪未遂</h3>
+        <p>已经着手实行犯罪，但因行为人意志以外的原因没有得逞。</p>
+        <span class="tagline">关键词：已着手 + 意志以外未得逞</span>
+      </article>
+      <article class="mind">
+        <h3>犯罪中止</h3>
+        <p>在犯罪过程中自动放弃犯罪，或者自动有效地防止犯罪结果发生。</p>
+        <span class="tagline">关键词：自动放弃 + 有效防结果</span>
+      </article>
+      <article class="mind">
+        <h3>犯罪既遂</h3>
+        <p>行为已经完整实现刑法分则规定的犯罪构成，犯罪结果已经发生。</p>
+        <span class="tagline">关键词：构成要件完整实现</span>
+      </article>
     </section>
 
     <div class="note">补充：意外事件是结果不能预见、也不应预见；不可抗力是由不能抗拒的原因造成损害。二者都缺少刑法上的罪过。</div>
@@ -124,7 +144,7 @@
 
   <main class="card hidden" id="quizPanel">
     <div class="progress-row">
-      <span id="progressText">第 1 / 8 题</span>
+      <span id="progressText">第 1 / 18 题</span>
       <span id="scoreText">答对 0 题</span>
     </div>
     <div class="bar"><i id="progressBar"></i></div>
@@ -139,7 +159,7 @@
   <main class="card hidden" id="resultPanel">
     <div class="result-head">
       <span class="eyebrow">答题结束</span>
-      <div class="score" id="finalScore">0 / 8</div>
+      <div class="score" id="finalScore">0 / 18</div>
       <p class="result-message" id="resultMessage"></p>
     </div>
     <div class="wrong-list" id="wrongList"></div>
@@ -207,6 +227,71 @@
       ],
       answer: 1,
       explain: "间接故意的核心是放任：明知可能发生，对结果不积极追求，也不主动避免，持听之任之的态度。"
+    },
+    {
+      scene: "甲为报复乙准备尖刀，尾随乙到巷口，尚未接触乙时被巡逻人员抓获。甲的行为属于哪种犯罪形态？",
+      options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
+      answer: 0,
+      explain: "甲仍处于准备工具、制造条件阶段，尚未着手实行直接侵害乙的行为，属于犯罪预备。"
+    },
+    {
+      scene: "甲撬动办公室保险柜柜门时被保安当场抓获，未能取走柜内财物。甲的行为属于哪种犯罪形态？",
+      options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
+      answer: 1,
+      explain: "甲已经着手实施盗窃，因被保安抓获这一意志以外的原因未得逞，属于犯罪未遂。"
+    },
+    {
+      scene: "甲在乙的食物中投毒后反悔，立即拨打急救电话并送乙就医，乙经救治脱险。甲的行为属于哪种犯罪形态？",
+      options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
+      answer: 2,
+      explain: "甲在犯罪过程中自动放弃继续加害，并通过送医有效防止死亡结果发生，属于犯罪中止。"
+    },
+    {
+      scene: "甲持刀拦路抢劫，乙哀求后甲主动放下刀具离开现场。甲的行为属于哪种犯罪形态？",
+      options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
+      answer: 2,
+      explain: "甲在能够继续实施抢劫的情况下自动放弃犯罪，属于犯罪中止；是否自动放弃是与未遂区分的关键。"
+    },
+    {
+      scene: "甲为入室盗窃，事先复制房门钥匙、踩点进出路线，尚未前往目标住宅即被警方查获。甲的行为属于哪种犯罪形态？",
+      options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
+      answer: 0,
+      explain: "复制钥匙、踩点都是为犯罪制造条件；尚未到达现场着手实行，属于犯罪预备。"
+    },
+    {
+      scene: "甲编造投资项目骗取乙转账，钱款已经进入甲的账户并被甲控制。甲的行为属于哪种犯罪形态？",
+      options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
+      answer: 3,
+      explain: "诈骗犯罪的构成要件已经完整实现，财物已被甲控制，属于犯罪既遂。"
+    },
+    {
+      scene: "甲埋伏在乙下班必经之路准备行凶，尚未见到乙就被巡逻民警抓获。甲的行为属于哪种犯罪形态？",
+      options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
+      answer: 0,
+      explain: "等候被害人仍属于为实行犯罪创造条件，尚未着手直接侵害，属于犯罪预备。"
+    },
+    {
+      scene: "甲点燃房屋窗帘后反悔，立即呼叫邻居和消防人员并参与扑灭火势，房屋未发生重大毁损。甲的行为属于哪种犯罪形态？",
+      options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
+      answer: 2,
+      explain: "甲自动放弃继续放任火灾，并采取有效措施防止严重结果发生，属于犯罪中止。"
+    },
+    {
+      scene: "甲夜间翻窗进入住宅行窃，听到走廊脚步声和警报声后害怕被抓，跳窗逃走，未取得财物。甲的行为属于哪种犯罪形态？",
+      options: ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"],
+      answer: 1,
+      explain: "甲已经着手入室盗窃，因外部声响、害怕被抓等意志以外的原因未取得财物，属于犯罪未遂。"
+    },
+    {
+      scene: "关于犯罪中止，下列哪一项表述正确？",
+      options: [
+        "只要未取得财物，一律成立犯罪未遂",
+        "在犯罪过程中自动放弃犯罪，或者自动有效防止犯罪结果发生",
+        "犯罪既遂之后仍然可以再成立犯罪中止",
+        "因害怕被抓获而逃跑，属于自动放弃犯罪"
+      ],
+      answer: 1,
+      explain: "犯罪中止要求发生在犯罪过程中，并且具有自动性；自动放弃犯罪，或自动有效防止犯罪结果发生。"
     }
   ];
 
@@ -322,11 +407,11 @@
     progressBar.style.width = "100%";
     finalScore.textContent = correct + " / " + questions.length;
     if (correct === questions.length) {
-      resultMessage.textContent = "全对，四种罪过心态的区分已经掌握得很扎实了，可以再回看一遍错题思路。";
-    } else if (correct >= 6) {
-      resultMessage.textContent = "表现不错。重点回看间接故意和过于自信过失的区别：放任结果 vs 轻信能够避免。";
+      resultMessage.textContent = "全对，罪过心态和犯罪预备、未遂、中止、既遂的区分都掌握得很扎实了。";
+    } else if (correct >= 12) {
+      resultMessage.textContent = "表现不错。重点回看间接故意与过于自信过失、犯罪未遂与犯罪中止的区别。";
     } else {
-      resultMessage.textContent = "先复习上方四张心态卡片，尤其注意“认识因素”和“意志因素”分别对应什么，再重做错题。";
+      resultMessage.textContent = "先复习上方卡片，尤其注意着手与否、自动放弃与意志以外原因的区分，再重做错题。";
     }
     wrongList.innerHTML = "";
     if (wrong.length === 0) {
@@ -341,7 +426,7 @@
         const q = document.createElement("b");
         q.textContent = item.scene;
         const p = document.createElement("p");
-        p.textContent = "正确心态：" + item.answer + "。" + item.explain;
+        p.textContent = "正确答案：" + item.answer + "。" + item.explain;
         box.appendChild(q);
         box.appendChild(p);
         wrongList.appendChild(box);
@@ -380,7 +465,7 @@
       const q = document.createElement("b");
       q.textContent = item.scene;
       const p = document.createElement("p");
-      p.textContent = "正确心态：" + item.answer + "。" + item.explain;
+      p.textContent = "正确答案：" + item.answer + "。" + item.explain;
       box.appendChild(q);
       box.appendChild(p);
       wrongList.appendChild(box);
