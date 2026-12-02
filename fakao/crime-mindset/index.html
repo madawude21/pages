@@ -3,78 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>犯罪形态复习 · 法考小游戏</title>
+<title>犯罪形态像素闯关 · 法考小游戏</title>
 <style>
   :root {
     color-scheme: light;
-    --bg: #f6f2ea;
-    --card: #fff;
-    --ink: #29261f;
-    --sub: #6c6558;
-    --line: #e7ddcc;
-    --gold: #b78737;
-    --gold-dark: #8d6524;
-    --green: #2f8d62;
-    --red: #c8544a;
-    --soft-green: #e8f4ec;
-    --soft-red: #fbecea;
-    --soft-blue: #eaf2f6;
-    --soft-gold: #f7ecd7;
+    --sky: #bfe8ff;
+    --sky-2: #e8f7ff;
+    --ink: #24303a;
+    --sub: #5e7180;
+    --panel: #fffdf7;
+    --line: #2d3a42;
+    --gold: #f4b942;
+    --gold-dark: #b87917;
+    --green: #35a76f;
+    --green-dark: #1f7d50;
+    --red: #e35d56;
+    --red-dark: #a93631;
+    --blue: #55a9d8;
+    --wood: #b97a45;
+    --grass: #6fc76b;
+    --shadow: rgba(31, 55, 67, .22);
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; padding: 24px 16px 36px;
-    background: linear-gradient(160deg, #f6f2ea 0%, #eef3f0 100%);
+    margin: 0; min-height: 100vh; padding: 22px 14px 34px;
+    background:
+      linear-gradient(180deg, var(--sky) 0%, var(--sky-2) 58%, #dff3e3 100%);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
     color: var(--ink);
   }
-  .wrap { width: 100%; max-width: 680px; margin: 0 auto; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-  .crumb { font-size: 13px; color: var(--sub); text-decoration: none; }
-  .timer { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--sub); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .crumb { font-size: 13px; color: var(--sub); text-decoration: none; background: rgba(255,255,255,.7); border: 2px solid var(--line); border-radius: 12px; padding: 7px 11px; }
+  .timer { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink); background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 7px 12px; box-shadow: 0 3px 0 var(--line); }
+
   .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
-    padding: 26px 22px; box-shadow: 0 12px 32px rgba(70, 55, 28, .09);
+    position: relative; background: var(--panel); border: 3px solid var(--line); border-radius: 22px;
+    padding: 24px 20px; box-shadow: 0 14px 0 rgba(45,58,66,.16), 0 22px 38px var(--shadow);
+    overflow: hidden;
   }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .08em; color: var(--gold-dark); background: var(--soft-gold); border-radius: 999px; padding: 6px 12px; margin-bottom: 16px; }
-  h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.25; letter-spacing: .01em; }
+  .card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: repeating-linear-gradient(90deg, var(--gold) 0 18px, #ffd978 18px 36px); opacity: .9; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .08em; color: var(--gold-dark); background: #fff2d2; border: 2px solid var(--line); border-radius: 999px; padding: 6px 12px; margin: 8px 0 16px; }
+  h1 { margin: 0 0 12px; font-size: 29px; line-height: 1.22; letter-spacing: .01em; }
   .lead { margin: 0 0 18px; color: var(--sub); font-size: 15px; line-height: 1.8; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
-  .mind { border: 1px solid var(--line); border-radius: 16px; padding: 15px; background: #fffdf9; }
-  .mind h3 { margin: 0 0 8px; font-size: 16px; color: var(--gold-dark); }
-  .mind p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--sub); }
-  .mind .tagline { display: block; margin-top: 8px; font-size: 13px; color: var(--ink); }
-  .note { background: var(--soft-blue); border: 1px solid #d8e8ef; color: #355f76; border-radius: 14px; padding: 13px 15px; font-size: 14px; line-height: 1.7; }
+
+  .stage { position: relative; min-height: 190px; border: 3px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #aee3ff 0%, #dff5ff 62%, #86cf78 63%, #62b95f 100%); overflow: hidden; margin: 18px 0; }
+  .cloud { position: absolute; width: 74px; height: 24px; background: #fff; border: 2px solid var(--line); border-radius: 8px; opacity: .9; }
+  .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border: 2px solid var(--line); border-radius: 8px; }
+  .cloud::before { width: 28px; height: 24px; left: 12px; top: -14px; }
+  .cloud::after { width: 24px; height: 20px; right: 12px; top: -10px; }
+  .cloud.one { left: 28px; top: 28px; }
+  .cloud.two { right: 36px; top: 54px; transform: scale(.8); }
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 42px; background: repeating-linear-gradient(90deg, var(--wood) 0 34px, #a66837 34px 68px); border-top: 6px solid var(--grass); }
+  .pixel-hero { position: absolute; left: 50%; bottom: 38px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(8, 14px); grid-auto-rows: 14px; gap: 0; filter: drop-shadow(0 6px 0 rgba(45,58,66,.18)); }
+  .pixel-hero i { width: 14px; height: 14px; background: transparent; }
+  .pixel-hero .H { background: #5a3827; }
+  .pixel-hero .S { background: #f2c29b; }
+  .pixel-hero .E { background: #24303a; }
+  .pixel-hero .T { background: var(--blue); }
+  .pixel-hero .L { background: #4b6b87; }
+  .stage-label { position: absolute; left: 16px; top: 16px; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 var(--line); }
+  .stage-tag { position: absolute; right: 16px; bottom: 54px; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; color: var(--gold-dark); font-weight: 700; font-size: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+  .mind { border: 3px solid var(--line); border-radius: 16px; padding: 14px 12px; background: #fff; box-shadow: 0 5px 0 rgba(45,58,66,.18); }
+  .mind .block { width: 28px; height: 28px; border: 2px solid var(--line); border-radius: 7px; margin-bottom: 10px; background: var(--gold); }
+  .mind:nth-child(2) .block { background: var(--blue); }
+  .mind:nth-child(3) .block { background: var(--green); }
+  .mind:nth-child(4) .block { background: #ef8b6a; }
+  .mind h3 { margin: 0 0 8px; font-size: 15px; color: var(--ink); }
+  .mind p { margin: 0; font-size: 13px; line-height: 1.65; color: var(--sub); }
+  .mind .tagline { display: block; margin-top: 8px; font-size: 12px; color: var(--ink); }
+  .note { background: #eef7ff; border: 2px solid var(--line); color: #355f76; border-radius: 14px; padding: 13px 15px; font-size: 14px; line-height: 1.7; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-  button { font: inherit; border: 0; cursor: pointer; border-radius: 14px; padding: 13px 18px; }
-  .primary { background: var(--gold); color: #fff; box-shadow: 0 8px 18px rgba(183, 135, 55, .25); }
-  .secondary { background: #f2ece1; color: var(--ink); }
+  button { font: inherit; border: 3px solid var(--line); cursor: pointer; border-radius: 15px; padding: 13px 18px; color: var(--ink); background: #fff; box-shadow: 0 5px 0 var(--line); transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+  button:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--line); }
+  button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--line); }
+  .primary { background: var(--gold); color: #2b2108; font-weight: 700; }
+  .secondary { background: #f3efe6; }
   .hidden { display: none !important; }
-  .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; font-size: 14px; color: var(--sub); }
-  .bar { height: 8px; border-radius: 999px; background: #eee3d2; overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--gold); transition: width .25s ease; }
+
+  .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .hud-item { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; box-shadow: 0 4px 0 rgba(45,58,66,.16); }
+  .hud-item small { display: block; color: var(--sub); font-size: 12px; margin-bottom: 4px; }
+  .hud-item b { font-size: 16px; }
+  .map { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 12px 0 16px; }
+  .map i { height: 22px; border: 2px solid var(--line); border-radius: 7px; background: #eee6d8; }
+  .map i.done { background: var(--green); }
+  .map i.current { background: var(--gold); animation: pulse 1s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+
+  .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: 14px; color: var(--sub); }
+  .bar { height: 12px; border: 3px solid var(--line); border-radius: 999px; background: #eee3d2; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--green); transition: width .25s ease; }
   .scenario { font-size: 17px; line-height: 1.8; margin: 14px 0 18px; }
-  .options { display: grid; gap: 11px; }
-  .option { text-align: left; background: #fffdf9; border: 1px solid var(--line); border-radius: 15px; padding: 14px; color: var(--ink); line-height: 1.6; }
-  .option.correct { background: var(--soft-green); border-color: #aed9c2; color: var(--green); }
-  .option.wrong { background: var(--soft-red); border-color: #e8b8b3; color: var(--red); }
+  .options { display: grid; gap: 12px; }
+  .option { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 12px; text-align: left; background: #fffdf9; border: 3px solid var(--line); border-radius: 16px; padding: 14px; color: var(--ink); line-height: 1.6; box-shadow: 0 5px 0 rgba(45,58,66,.18); }
+  .option .key { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--line); border-radius: 9px; background: #f3efe6; font-weight: 800; }
+  .option.correct { background: var(--green); color: #fff; }
+  .option.correct .key { background: #fff; color: var(--green-dark); }
+  .option.wrong { background: var(--red); color: #fff; }
+  .option.wrong .key { background: #fff; color: var(--red-dark); }
   .option:disabled { cursor: default; }
-  .feedback { margin-top: 16px; border-radius: 15px; padding: 15px; font-size: 14px; line-height: 1.75; background: #f7f3ea; border: 1px solid var(--line); }
-  .feedback.good { background: var(--soft-green); border-color: #b7dec8; color: #226b4a; }
-  .feedback.bad { background: var(--soft-red); border-color: #e6b8b4; color: #8f3a33; }
+  .feedback { margin-top: 16px; border: 3px solid var(--line); border-radius: 15px; padding: 15px; font-size: 14px; line-height: 1.75; background: #fff; box-shadow: 0 5px 0 rgba(45,58,66,.16); }
+  .feedback.good { background: #e8f7ee; border-color: var(--green-dark); color: #1f6b48; }
+  .feedback.bad { background: #fdeceb; border-color: var(--red-dark); color: #8f332e; }
+
   .result-head { text-align: center; }
+  .trophy { width: 76px; height: 76px; margin: 0 auto 12px; display: grid; place-items: center; background: var(--gold); border: 3px solid var(--line); border-radius: 18px; box-shadow: 0 6px 0 rgba(45,58,66,.18); font-size: 38px; }
   .score { font-size: 42px; font-weight: 700; color: var(--gold-dark); margin: 10px 0 4px; }
   .result-message { color: var(--sub); line-height: 1.8; }
   .wrong-list { margin-top: 18px; display: grid; gap: 12px; }
-  .wrong-item { border: 1px solid var(--line); border-radius: 15px; padding: 14px; background: #fffdf9; }
+  .wrong-item { border: 2px solid var(--line); border-radius: 15px; padding: 14px; background: #fffdf9; }
   .wrong-item b { display: block; margin-bottom: 7px; }
   .wrong-item p { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.7; }
-  .footer-tip { margin-top: 16px; font-size: 12px; color: #9a9182; text-align: center; }
-  @media (max-width: 520px) {
-    body { padding: 16px 10px 28px; }
-    .card { padding: 20px 16px; border-radius: 18px; }
-    h1 { font-size: 24px; }
-    .grid { grid-template-columns: 1fr; }
+  .footer-tip { margin-top: 16px; font-size: 12px; color: #6f818a; text-align: center; }
+  @media (max-width: 560px) {
+    body { padding: 14px 10px 28px; }
+    .card { padding: 18px 15px; border-radius: 18px; }
+    h1 { font-size: 23px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .hud { grid-template-columns: 1fr; }
+    .pixel-hero { grid-template-columns: repeat(8, 11px); grid-auto-rows: 11px; }
+    .pixel-hero i { width: 11px; height: 11px; }
     button { width: 100%; }
   }
 </style>
@@ -87,64 +138,84 @@
   </div>
 
   <main class="card" id="startPanel">
-    <span class="eyebrow">边玩边巩固</span>
-    <h1>犯罪形态复习小游戏</h1>
-    <p class="lead">用 10 道情景题判断犯罪预备、犯罪未遂、犯罪中止和犯罪既遂；答对加分，答完可以回看错题。</p>
+    <span class="eyebrow">像素闯关 · 边玩边巩固</span>
+    <h1>犯罪形态像素闯关小游戏</h1>
+    <p class="lead">操控方块小人闯过 10 关，在情景判断中区分犯罪预备、未遂、中止和既遂；答对收集金币，答完可以回看错题。</p>
+
+    <div class="stage" aria-label="像素游戏场景">
+      <div class="cloud one"></div>
+      <div class="cloud two"></div>
+      <div class="stage-label">起点营地</div>
+      <div class="stage-tag">预备 → 未遂 → 中止 → 既遂</div>
+      <div class="pixel-hero" id="hero" aria-hidden="true"></div>
+      <div class="ground"></div>
+    </div>
 
     <section class="grid" aria-label="知识点卡片">
       <article class="mind">
+        <div class="block"></div>
         <h3>犯罪预备</h3>
         <p>为犯罪准备工具、制造条件，尚未着手实行犯罪。</p>
-        <span class="tagline">关键词：准备工具 + 尚未着手</span>
+        <span class="tagline">准备工具 + 尚未着手</span>
       </article>
       <article class="mind">
+        <div class="block"></div>
         <h3>犯罪未遂</h3>
         <p>已经着手实行犯罪，但因行为人意志以外的原因没有得逞。</p>
-        <span class="tagline">关键词：已着手 + 意志以外未得逞</span>
+        <span class="tagline">已着手 + 意志以外未得逞</span>
       </article>
       <article class="mind">
+        <div class="block"></div>
         <h3>犯罪中止</h3>
         <p>在犯罪过程中自动放弃犯罪，或者自动有效地防止犯罪结果发生。</p>
-        <span class="tagline">关键词：自动放弃 + 有效防结果</span>
+        <span class="tagline">自动放弃 + 有效防结果</span>
       </article>
       <article class="mind">
+        <div class="block"></div>
         <h3>犯罪既遂</h3>
         <p>行为已经完整实现刑法分则规定的犯罪构成，犯罪结果已经发生。</p>
-        <span class="tagline">关键词：构成要件完整实现</span>
+        <span class="tagline">构成要件完整实现</span>
       </article>
     </section>
 
     <div class="note">区分要点：预备和未遂看是否已经着手；未遂和中止看未得逞是意志以外原因，还是行为人自动放弃。</div>
     <div class="actions">
-      <button class="primary" id="startBtn">开始答题</button>
+      <button class="primary" id="startBtn">开始闯关</button>
       <button class="secondary" id="reviewBtn">先看错题（结束后可用）</button>
     </div>
   </main>
 
   <main class="card hidden" id="quizPanel">
+    <div class="hud">
+      <div class="hud-item"><small>关卡</small><b id="levelText">第 1 / 10 关</b></div>
+      <div class="hud-item"><small>金币</small><b id="scoreText">0 枚</b></div>
+      <div class="hud-item"><small>生命</small><b id="lifeText">❤❤❤</b></div>
+    </div>
+    <div class="map" id="map" aria-label="闯关进度"></div>
     <div class="progress-row">
       <span id="progressText">第 1 / 10 题</span>
-      <span id="scoreText">答对 0 题</span>
+      <span id="stageName">等待进入关卡</span>
     </div>
     <div class="bar"><i id="progressBar"></i></div>
     <div class="scenario" id="scenario"></div>
     <div class="options" id="options"></div>
     <div class="feedback hidden" id="feedback"></div>
     <div class="actions">
-      <button class="primary hidden" id="nextBtn">下一题</button>
+      <button class="primary hidden" id="nextBtn">下一关</button>
     </div>
   </main>
 
   <main class="card hidden" id="resultPanel">
     <div class="result-head">
-      <span class="eyebrow">答题结束</span>
+      <div class="trophy">🏆</div>
+      <span class="eyebrow">闯关结束</span>
       <div class="score" id="finalScore">0 / 10</div>
       <p class="result-message" id="resultMessage"></p>
     </div>
     <div class="wrong-list" id="wrongList"></div>
     <div class="actions">
-      <button class="primary" id="restartBtn">再来一局</button>
-      <button class="secondary" id="backBtn">返回复习卡片</button>
+      <button class="primary" id="restartBtn">再闯一局</button>
+      <button class="secondary" id="backBtn">返回起点营地</button>
     </div>
   </main>
 
@@ -221,6 +292,20 @@
     }
   ];
 
+  const stageNames = ["预备关", "未遂关", "中止关", "既遂关"];
+  const heroRows = [
+    "..HHHH..",
+    ".HHHHHH.",
+    ".SSSSSS.",
+    ".SESESS.",
+    ".SSSSSS.",
+    "..SSSS..",
+    ".TTTTTT.",
+    ".TTTTTT.",
+    ".LL..LL.",
+    ".LL..LL."
+  ];
+
   const startPanel = document.getElementById("startPanel");
   const quizPanel = document.getElementById("quizPanel");
   const resultPanel = document.getElementById("resultPanel");
@@ -228,9 +313,14 @@
   const optionsBox = document.getElementById("options");
   const feedback = document.getElementById("feedback");
   const progressText = document.getElementById("progressText");
+  const levelText = document.getElementById("levelText");
+  const stageName = document.getElementById("stageName");
   const scoreText = document.getElementById("scoreText");
+  const lifeText = document.getElementById("lifeText");
   const progressBar = document.getElementById("progressBar");
+  const map = document.getElementById("map");
   const nextBtn = document.getElementById("nextBtn");
+  const startBtn = document.getElementById("startBtn");
   const reviewBtn = document.getElementById("reviewBtn");
   const restartBtn = document.getElementById("restartBtn");
   const backBtn = document.getElementById("backBtn");
@@ -238,13 +328,23 @@
   const resultMessage = document.getElementById("resultMessage");
   const wrongList = document.getElementById("wrongList");
   const timerEl = document.getElementById("timer");
+  const hero = document.getElementById("hero");
 
   let current = 0;
   let correct = 0;
   let wrong = [];
+  let lives = 3;
   let answered = false;
   let startTime = null;
   let timerId = null;
+
+  heroRows.forEach(function (row) {
+    row.split("").forEach(function (cell) {
+      const block = document.createElement("i");
+      if (cell !== ".") block.className = cell;
+      hero.appendChild(block);
+    });
+  });
 
   function show(panel) {
     startPanel.classList.add("hidden");
@@ -273,10 +373,21 @@
     if (startTime) timerEl.textContent = "用时 " + formatTime(Date.now() - startTime);
   }
 
+  function renderMap() {
+    map.innerHTML = "";
+    questions.forEach(function (_, index) {
+      const tile = document.createElement("i");
+      if (index < current) tile.className = "done";
+      if (index === current) tile.className = "current";
+      map.appendChild(tile);
+    });
+  }
+
   function reset() {
     current = 0;
     correct = 0;
     wrong = [];
+    lives = 3;
     answered = false;
     startTime = null;
     timerEl.textContent = "用时 00:00";
@@ -287,18 +398,22 @@
     answered = false;
     const q = questions[current];
     progressText.textContent = "第 " + (current + 1) + " / " + questions.length + " 题";
-    scoreText.textContent = "答对 " + correct + " 题";
+    levelText.textContent = "第 " + (current + 1) + " / " + questions.length + " 关";
+    stageName.textContent = stageNames[q.answer];
+    scoreText.textContent = correct + " 枚";
+    lifeText.textContent = lives > 0 ? "❤".repeat(lives) : "✖";
     progressBar.style.width = (current / questions.length * 100) + "%";
     scenario.textContent = q.scene;
     feedback.classList.add("hidden");
     nextBtn.classList.add("hidden");
     optionsBox.innerHTML = "";
+    renderMap();
 
     q.options.forEach(function (label, index) {
       const btn = document.createElement("button");
       btn.className = "option";
       btn.type = "button";
-      btn.textContent = label;
+      btn.innerHTML = '<span class="key">' + "ABCD"[index] + "</span><span>" + label + "</span>";
       btn.addEventListener("click", function () { choose(index, btn); });
       optionsBox.appendChild(btn);
     });
@@ -318,13 +433,15 @@
     if (index === q.answer) {
       correct += 1;
       feedback.className = "feedback good";
-      feedback.textContent = "答对了。" + q.explain;
+      feedback.textContent = "闯关成功 +1 金币。" + q.explain;
     } else {
+      lives = Math.max(0, lives - 1);
       wrong.push({ scene: q.scene, answer: q.options[q.answer], explain: q.explain });
       feedback.className = "feedback bad";
       feedback.textContent = "正确答案：" + q.options[q.answer] + "。" + q.explain;
     }
-    scoreText.textContent = "答对 " + correct + " 题";
+    scoreText.textContent = correct + " 枚";
+    lifeText.textContent = lives > 0 ? "❤".repeat(lives) : "✖";
     nextBtn.classList.remove("hidden");
   }
 
@@ -333,7 +450,7 @@
     progressBar.style.width = "100%";
     finalScore.textContent = correct + " / " + questions.length;
     if (correct === questions.length) {
-      resultMessage.textContent = "全对，犯罪预备、未遂、中止、既遂的区分已经掌握得很扎实了。";
+      resultMessage.textContent = "满分通关！预备、未遂、中止、既遂的区分已经掌握得很扎实了。";
     } else if (correct >= 7) {
       resultMessage.textContent = "表现不错。重点回看未遂与中止的区别：意志以外未得逞 vs 自动放弃并有效防结果。";
     } else {
@@ -343,7 +460,7 @@
     if (wrong.length === 0) {
       const empty = document.createElement("div");
       empty.className = "wrong-item";
-      empty.innerHTML = "<b>本次没有错题</b><p>可以再练一轮巩固记忆。</p>";
+      empty.innerHTML = "<b>本次没有错题</b><p>可以再闯一局巩固记忆。</p>";
       wrongList.appendChild(empty);
     } else {
       wrong.forEach(function (item) {
