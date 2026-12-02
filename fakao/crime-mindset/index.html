@@ -33,10 +33,13 @@
   .header-main { flex: 1; min-width: 0; }
   .header-main h1 { margin: 0 0 5px; font-family: "Archivo Black", "Noto Sans SC", sans-serif; font-size: 22px; letter-spacing: .02em; text-shadow: 0 0 18px rgba(255,122,61,.5); }
   .header-main p { margin: 0; color: #d8c69f; font-size: 14px; }
+  .header-city { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; z-index: 0; opacity: .75; }
+  .header-main, .record-btn { position: relative; z-index: 1; }
   .record-btn { border: 0; border-radius: 999px; background: linear-gradient(135deg, var(--orange), var(--pink)); color: #111; font-weight: 800; padding: 10px 14px; cursor: pointer; white-space: nowrap; box-shadow: 0 8px 18px rgba(255,95,125,.22); }
   .view { display: grid; gap: 16px; }
   .view.enter { animation: viewIn .38s cubic-bezier(.2,.8,.2,1); }
-  .card { position: relative; background: linear-gradient(160deg, rgba(35,45,54,.96), rgba(21,27,33,.96)); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; padding: 18px; box-shadow: 0 14px 30px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.07); overflow: hidden; }
+  .card { position: relative; background-image: var(--grit), linear-gradient(160deg, rgba(35,45,54,.88), rgba(21,27,33,.88)); background-size: var(--grit-size); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; padding: 18px; box-shadow: 0 14px 30px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.07); overflow: hidden; }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, rgba(255,122,61,.7) 0 18px, transparent 18px 30px); }
   .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(255,255,255,.018) 12px 13px); }
   .card h2 { position: relative; margin: 0 0 10px; font-size: 21px; line-height: 1.35; }
   .card p { position: relative; margin: 0; line-height: 1.75; color: inherit; }
@@ -65,7 +68,7 @@
   .ach.on { background: linear-gradient(135deg, #fff1bd, #ffd98a); color: #19130a; border: 1px solid #e6c766; box-shadow: 0 8px 16px rgba(255,217,138,.18); }
   .ach.off { background: #151c22; color: var(--muted); border: 1px solid var(--line); }
   .ach-tip { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.7; }
-  .k-card { border-radius: 20px; padding: 18px; background: var(--panel-2); border: 1px solid var(--line); transition: transform .22s, border-color .22s; }
+  .k-card { border-radius: 20px; padding: 18px; background-image: var(--grit), linear-gradient(160deg, var(--panel-2), var(--panel)); background-size: var(--grit-size); border: 1px solid var(--line); transition: transform .22s, border-color .22s; }
   .k-card:hover { transform: translateY(-3px); border-color: rgba(85,214,255,.45); }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
   .tag { border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 700; }
@@ -87,10 +90,10 @@
   .pill.orange { background: linear-gradient(135deg, #ff8a4a, #ff5f7d); color: #111; border: 0; box-shadow: 0 8px 20px rgba(255,95,125,.25); animation: timerPulse 1.4s ease-in-out infinite; }
   .progress { height: 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
   .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--orange), var(--pink)); border-radius: 999px; box-shadow: 0 0 12px rgba(255,122,61,.5); }
-  .quiz-card { border-radius: 22px; padding: 20px; background: var(--panel-2); border: 1px solid var(--line); }
+  .quiz-card { border-radius: 22px; padding: 20px; background-image: var(--grit), linear-gradient(160deg, var(--panel-2), var(--panel)); background-size: var(--grit-size); border: 1px solid var(--line); }
   .scene { position: relative; font-size: 18px; line-height: 1.85; margin: 4px 0 18px; }
   .options { display: grid; gap: 12px; }
-  .option { width: 100%; text-align: left; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: linear-gradient(160deg, rgba(28,37,45,.96), rgba(18,23,29,.96)); color: var(--cream); padding: 15px; font: inherit; line-height: 1.6; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; animation: optionIn .32s both; }
+  .option { width: 100%; text-align: left; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background-image: var(--grit), linear-gradient(160deg, rgba(28,37,45,.96), rgba(18,23,29,.96)); background-size: var(--grit-size); color: var(--cream); padding: 15px; font: inherit; line-height: 1.6; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; animation: optionIn .32s both; }
   .option:nth-child(2) { animation-delay: .05s; } .option:nth-child(3) { animation-delay: .1s; } .option:nth-child(4) { animation-delay: .15s; }
   .option b { margin-right: 10px; color: var(--orange); }
   .option:hover:not(:disabled) { transform: translateX(6px); border-color: rgba(255,122,61,.7); box-shadow: 0 10px 22px rgba(0,0,0,.3), 0 0 14px rgba(255,122,61,.18); }
@@ -111,7 +114,7 @@
   .nav button.active { background: var(--asphalt); color: var(--orange); }
   .nav button.active::after { content: ""; position: absolute; bottom: 4px; width: 22px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--pink)); box-shadow: 0 0 12px rgba(255,122,61,.5); }
   .badge { position: absolute; top: 2px; right: 12px; background: var(--red); color: #fff; border-radius: 999px; min-width: 18px; height: 18px; font-size: 11px; display: grid; place-items: center; padding: 0 5px; }
-  .wrong-item { background: var(--panel-2); color: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .wrong-item { background-image: var(--grit), linear-gradient(160deg, var(--panel-2), var(--panel)); background-size: var(--grit-size); color: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
   .wrong-item .scene-text { margin: 10px 0; line-height: 1.75; }
   .answer-line { color: var(--green); font-weight: 800; margin: 8px 0; }
   .explain-line { color: var(--muted); line-height: 1.7; }
@@ -145,7 +148,7 @@
   <header class="header">
     <div class="avatar">⚖️</div>
     <div class="header-main"><h1>法考 · 犯罪形态</h1><p id="subtitle">单人闯关复习</p></div>
-    <button class="record-btn" id="recordBtn">战绩</button>
+    <svg class="header-city" viewBox="0 0 400 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#26343f"><rect x="0" y="24" width="34" height="36"/><rect x="44" y="10" width="30" height="50"/><rect x="86" y="30" width="42" height="30"/><rect x="140" y="4" width="32" height="56"/><rect x="186" y="22" width="38" height="38"/><rect x="238" y="8" width="30" height="52"/><rect x="284" y="28" width="44" height="32"/><rect x="342" y="18" width="58" height="42"/></g><g fill="#ffd49b" opacity=".55"><rect x="8" y="32" width="6" height="6"/><rect x="20" y="44" width="6" height="6"/><rect x="52" y="18" width="6" height="6"/><rect x="64" y="34" width="6" height="6"/><rect x="148" y="14" width="6" height="6"/><rect x="158" y="32" width="6" height="6"/><rect x="246" y="16" width="6" height="6"/><rect x="256" y="34" width="6" height="6"/><rect x="294" y="36" width="6" height="6"/><rect x="352" y="28" width="6" height="6"/></g></svg><button class="record-btn" id="recordBtn">战绩</button>
   </header>
   <main class="view" id="view"></main>
   <nav class="nav" id="nav">
