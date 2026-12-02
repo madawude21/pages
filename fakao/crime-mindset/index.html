@@ -16,6 +16,11 @@
   .nav button { border: 1px solid #ddd; background: #fff; border-radius: 10px; padding: 9px 14px; font: inherit; cursor: pointer; }
   .nav button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
   .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 20px; }
+  .concept-card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .concept-card h3 { margin: 0 0 8px; font-size: 17px; }
+  .concept-ask { color: #333; margin: 8px 0; line-height: 1.7; }
+  .concept-plain { color: #555; margin: 8px 0; line-height: 1.7; }
+  .concept-detail { color: #666; border-top: 1px solid #eee; padding-top: 10px; line-height: 1.7; margin: 0; }
   .meta { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 14px; color: #555; font-size: 14px; }
   .scene { font-size: 17px; line-height: 1.8; margin: 0 0 18px; }
   .options { display: grid; gap: 10px; }
@@ -45,10 +50,11 @@
 <div class="container">
   <header>
     <h1>法考 · 犯罪形态练习</h1>
-    <p class="subtitle" id="subtitle">犯罪形态选择题：预备、未遂、中止、既遂</p>
+    <p class="subtitle" id="subtitle">犯罪形态选择题：先看概念，再做题</p>
   </header>
   <div class="nav">
-    <button id="quizBtn" class="active">练习题</button>
+    <button id="learnBtn" class="active">知识卡</button>
+    <button id="quizBtn">练习题</button>
     <button id="wrongBtn">错题本 <span id="wrongBadge">0</span></button>
   </div>
   <main id="view" class="card"></main>
@@ -56,6 +62,7 @@
 <script>
 (function () {
   const questions = [{"concept": "犯罪预备", "stars": 1, "scene": "甲为报复乙准备尖刀，尾随乙到巷口，尚未接触乙时被巡逻人员抓获。甲的行为属于哪种犯罪形态？", "options": ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"], "answer": 0, "explain": "甲仍处于准备工具、制造条件阶段，尚未着手实行直接侵害乙的行为，属于犯罪预备。", "tip": "人话：还在准备工具、尾随埋伏，没有真正动手。"}, {"concept": "犯罪未遂", "stars": 2, "scene": "甲撬动办公室保险柜柜门时被保安当场抓获，未能取走柜内财物。甲的行为属于哪种犯罪形态？", "options": ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"], "answer": 1, "explain": "甲已经着手实施盗窃，因被保安抓获这一意志以外的原因未得逞，属于犯罪未遂。", "tip": "人话：已经动手，但被外部原因打断，没得逞。"}, {"concept": "犯罪中止", "stars": 2, "scene": "甲在乙的食物中投毒后反悔，立即拨打急救电话并送乙就医，乙经救治脱险。甲的行为属于哪种犯罪形态？", "options": ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"], "answer": 2, "explain": "甲在犯罪过程中自动放弃继续加害，并通过送医有效防止死亡结果发生，属于犯罪中止。", "tip": "人话：自己主动停下，还有效阻止了结果发生。"}, {"concept": "犯罪中止", "stars": 2, "scene": "甲持刀拦路抢劫，乙哀求后甲主动放下刀具离开现场。甲的行为属于哪种犯罪形态？", "options": ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"], "answer": 2, "explain": "甲在能够继续实施抢劫的情况下自动放弃犯罪，属于犯罪中止；是否自动放弃是与未遂区分的关键。", "tip": "人话：本来还能继续，却主动放弃离开。"}, {"concept": "犯罪预备", "stars": 2, "scene": "甲为入室盗窃，事先复制房门钥匙、踩点进出路线，尚未前往目标住宅即被警方查获。甲的行为属于哪种犯罪形态？", "options": ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"], "answer": 0, "explain": "复制钥匙、踩点都是为犯罪制造条件；尚未到达现场着手实行，属于犯罪预备。", "tip": "人话：配钥匙、看路线都还是在制造条件。"}, {"concept": "犯罪既遂", "stars": 1, "scene": "甲编造投资项目骗取乙转账，钱款已经进入甲的账户并被甲控制。甲的行为属于哪种犯罪形态？", "options": ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"], "answer": 3, "explain": "诈骗犯罪的构成要件已经完整实现，财物已被甲控制，属于犯罪既遂。", "tip": "人话：犯罪构成已经完成，结果已经发生。"}, {"concept": "犯罪预备", "stars": 2, "scene": "甲埋伏在乙下班必经之路准备行凶，尚未见到乙就被巡逻民警抓获。甲的行为属于哪种犯罪形态？", "options": ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"], "answer": 0, "explain": "等候被害人仍属于为实行犯罪创造条件，尚未着手直接侵害，属于犯罪预备。", "tip": "人话：蹲守等候被害人，还没开始直接侵害。"}, {"concept": "犯罪中止", "stars": 3, "scene": "甲点燃房屋窗帘后反悔，立即呼叫邻居和消防人员并参与扑灭火势，房屋未发生重大毁损。甲的行为属于哪种犯罪形态？", "options": ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"], "answer": 2, "explain": "甲自动放弃继续放任火灾，并采取有效措施防止严重结果发生，属于犯罪中止。", "tip": "人话：反悔后主动救火，防止严重结果出现。"}, {"concept": "犯罪未遂", "stars": 2, "scene": "甲夜间翻窗进入住宅行窃，听到走廊脚步声和警报声后害怕被抓，跳窗逃走，未取得财物。甲的行为属于哪种犯罪形态？", "options": ["犯罪预备", "犯罪未遂", "犯罪中止", "犯罪既遂"], "answer": 1, "explain": "甲已经着手入室盗窃，因外部声响、害怕被抓等意志以外的原因未取得财物，属于犯罪未遂。", "tip": "人话：动手后因外部动静和害怕被抓而未得逞。"}, {"concept": "犯罪中止", "stars": 3, "scene": "关于犯罪中止，下列哪一项表述正确？", "options": ["只要未取得财物，一律成立犯罪未遂", "在犯罪过程中自动放弃犯罪，或者自动有效防止犯罪结果发生", "犯罪既遂之后仍然可以再成立犯罪中止", "因害怕被抓获而逃跑，属于自动放弃犯罪"], "answer": 1, "explain": "犯罪中止要求发生在犯罪过程中，并且具有自动性；自动放弃犯罪，或自动有效防止犯罪结果发生。", "tip": "人话：中止看自动性，并且必须发生在犯罪过程中。"}];
+  const concepts = [{"title": "犯罪预备", "ask": "准备工具、制造条件，尚未着手实行犯罪，属于什么形态？", "plain": "还在踩点、准备工具、等候机会，没有真正动手。", "detail": "预备和未遂的分界，是是否已经着手实行直接侵害行为；预备只处于准备工具、制造条件阶段。"}, {"title": "犯罪未遂", "ask": "已经着手实行犯罪，但因意志以外的原因没有得逞，属于什么形态？", "plain": "已经动手，却被外部原因打断，最后没得逞。", "detail": "未遂有两个关键：已经着手；未得逞是行为人意志以外的原因，例如被抓获、被阻止、听见动静后逃走。"}, {"title": "犯罪中止", "ask": "在犯罪过程中自动放弃犯罪，或者自动有效防止犯罪结果发生，是什么形态？", "plain": "自己主动停下来，并且真正避免了结果发生。", "detail": "中止强调自动性；不仅要放弃，还需要采取有效措施防止犯罪结果发生。既遂之后不能再成立中止。"}, {"title": "犯罪既遂", "ask": "刑法分则规定的犯罪构成已经完整实现，犯罪结果已经发生，是什么形态？", "plain": "犯罪已经做完，结果也已经出现。", "detail": "既遂判断以具体犯罪构成要件是否完成为准；例如诈骗中财物已被行为人控制，通常即属既遂。"}];
   const storageKey = "fakao-crime-form";
   const store = {
     get(key, fallback) {
@@ -63,7 +70,7 @@
     },
     set(key, value) { try { localStorage.setItem(storageKey + '-' + key, JSON.stringify(value)); } catch (e) {} }
   };
-  const state = { view: 'quiz', source: questions.slice(), current: 0, answered: false, correctCount: 0, wrong: store.get('wrong', []) };
+  const state = { view: 'learn', source: questions.slice(), current: 0, answered: false, correctCount: 0, wrong: store.get('wrong', []) };
   const viewEl = document.getElementById('view');
   const subtitleEl = document.getElementById('subtitle');
   const badgeEl = document.getElementById('wrongBadge');
@@ -77,9 +84,10 @@
 
   function switchView(view) {
     state.view = view;
+    document.getElementById('learnBtn').classList.toggle('active', view === 'learn');
     document.getElementById('quizBtn').classList.toggle('active', view === 'quiz');
     document.getElementById('wrongBtn').classList.toggle('active', view === 'wrong');
-    subtitleEl.textContent = view === 'quiz' ? "犯罪形态选择题：预备、未遂、中止、既遂" : '只看之前答错的题';
+    subtitleEl.textContent = view === 'learn' ? '先看知识点，再开始练习' : view === 'quiz' ? "犯罪形态选择题：先看概念，再做题" : '只看之前答错的题';
     render();
   }
 
@@ -93,8 +101,21 @@
 
   function render() {
     updateBadge();
-    if (state.view === 'quiz') renderQuestion();
+    if (state.view === 'learn') renderLearn();
+    else if (state.view === 'quiz') renderQuestion();
     else renderWrong();
+  }
+
+  function renderLearn() {
+    viewEl.innerHTML = concepts.map(card => `
+      <article class="concept-card">
+        <h3>${escape(card.title)}</h3>
+        <p class="concept-ask">${escape(card.ask)}</p>
+        <p class="concept-plain">${escape(card.plain)}</p>
+        <p class="concept-detail">${escape(card.detail)}</p>
+      </article>`).join('') + `
+      <div class="actions"><button class="btn primary" id="startBtn">看完知识点，开始练习</button></div>`;
+    document.getElementById('startBtn').addEventListener('click', () => startQuiz(questions.slice()));
   }
 
   function renderQuestion() {
@@ -170,8 +191,8 @@
 
   function renderWrong() {
     if (state.wrong.length === 0) {
-      viewEl.innerHTML = `<section class="result"><h2>错题本为空</h2><p>答错的题会自动保存在这里。</p><div class="actions" style="justify-content:center"><button class="btn primary" id="backBtn">返回练习</button></div></section>`;
-      document.getElementById('backBtn').addEventListener('click', () => switchView('quiz'));
+      viewEl.innerHTML = `<section class="result"><h2>错题本为空</h2><p>答错的题会自动保存在这里。</p><div class="actions" style="justify-content:center"><button class="btn primary" id="backBtn">返回知识卡</button></div></section>`;
+      document.getElementById('backBtn').addEventListener('click', () => switchView('learn'));
       return;
     }
     viewEl.innerHTML = `
@@ -187,6 +208,7 @@
     document.getElementById('retryBtn').addEventListener('click', () => startQuiz(state.wrong.slice()));
   }
 
+  document.getElementById('learnBtn').addEventListener('click', () => switchView('learn'));
   document.getElementById('quizBtn').addEventListener('click', () => switchView('quiz'));
   document.getElementById('wrongBtn').addEventListener('click', () => switchView('wrong'));
   persist();

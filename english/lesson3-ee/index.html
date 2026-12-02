@@ -16,6 +16,11 @@
   .nav button { border: 1px solid #ddd; background: #fff; border-radius: 10px; padding: 9px 14px; font: inherit; cursor: pointer; }
   .nav button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
   .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 20px; }
+  .concept-card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .concept-card h3 { margin: 0 0 8px; font-size: 17px; }
+  .concept-ask { color: #333; margin: 8px 0; line-height: 1.7; }
+  .concept-plain { color: #555; margin: 8px 0; line-height: 1.7; }
+  .concept-detail { color: #666; border-top: 1px solid #eee; padding-top: 10px; line-height: 1.7; margin: 0; }
   .meta { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 14px; color: #555; font-size: 14px; }
   .scene { font-size: 17px; line-height: 1.8; margin: 0 0 18px; }
   .options { display: grid; gap: 10px; }
@@ -45,10 +50,11 @@
 <div class="container">
   <header>
     <h1>English · Lesson 3 练习</h1>
-    <p class="subtitle" id="subtitle">ee 发音、单词、短语、构词、天气与翻译</p>
+    <p class="subtitle" id="subtitle">先学 ee 知识点，再做单词、短语、构词、天气与翻译练习</p>
   </header>
   <div class="nav">
-    <button id="quizBtn" class="active">练习题</button>
+    <button id="learnBtn" class="active">知识卡</button>
+    <button id="quizBtn">练习题</button>
     <button id="wrongBtn">错题本 <span id="wrongBadge">0</span></button>
   </div>
   <main id="view" class="card"></main>
@@ -56,6 +62,7 @@
 <script>
 (function () {
   const questions = [{"section": "单词", "concept": "see", "stars": 1, "scene": "根据中文意思选择单词：看见；明白  v.", "options": ["see", "bee", "meet", "need"], "answer": 0, "explain": "see 表示“看见；明白”，如 I see. 我明白了。", "tip": "ee 在这里发长音 /iː/。"}, {"section": "单词", "concept": "bee", "stars": 1, "scene": "根据中文意思选择单词：蜜蜂  n.", "options": ["see", "bee", "meet", "sleep"], "answer": 1, "explain": "bee 是蜜蜂；busy bee 是固定短语，指大忙人。", "tip": "bee = 蜜蜂。"}, {"section": "单词", "concept": "pee", "stars": 2, "scene": "根据中文意思选择单词：小便  v./n.", "options": ["see", "bee", "meet", "pee"], "answer": 3, "explain": "pee 是口语中的“小便”，也是本课 ee 家族单词。", "tip": "pee /piː/。"}, {"section": "单词", "concept": "meet", "stars": 1, "scene": "根据中文意思选择单词：相识；碰面  v.", "options": ["see", "meet", "need", "sleepy"], "answer": 1, "explain": "meet 指初次见面、相识；Nice to meet you. 很高兴认识你。", "tip": "meet 强调初次碰面。"}, {"section": "单词", "concept": "need", "stars": 1, "scene": "根据中文意思选择单词：需要  v. / 需求  n.", "options": ["meet", "sleep", "bee", "need"], "answer": 3, "explain": "need 表示“需要”；I need to sleep. 我需要睡觉了。", "tip": "need = 需要。"}, {"section": "单词", "concept": "sleep", "stars": 1, "scene": "根据中文意思选择单词：睡觉  v. / 睡眠  n.", "options": ["sleepy", "wind", "need", "sleep"], "answer": 3, "explain": "sleep 是动词或名词“睡觉；睡眠”；sleepy 是形容词“困的”。", "tip": "sleep 是动作或名词。"}, {"section": "单词", "concept": "sleepy", "stars": 2, "scene": "根据中文意思选择单词：困的；想睡的  adj.", "options": ["sleep", "windy", "needy", "sleepy"], "answer": 3, "explain": "sleep 加 -y 变成形容词 sleepy，意思是困的、想睡的。", "tip": "名词 sleep + y → sleepy。"}, {"section": "单词", "concept": "windy", "stars": 2, "scene": "根据中文意思选择单词：有风的  adj.", "options": ["foggy", "sunny", "cloudy", "windy"], "answer": 3, "explain": "wind（风）加 -y 变成 windy，表示有风的。", "tip": "wind + y → windy。"}, {"section": "单词", "concept": "sunny", "stars": 2, "scene": "根据中文意思选择单词：晴朗的  adj.", "options": ["rainy", "snowy", "windy", "sunny"], "answer": 3, "explain": "sun 双写 n 再加 -y，变成 sunny，表示晴朗的。", "tip": "sun → sunny，双写 n。"}, {"section": "单词", "concept": "foggy", "stars": 2, "scene": "根据中文意思选择单词：有雾的  adj.", "options": ["cloudy", "rainy", "windy", "foggy"], "answer": 3, "explain": "fog 双写 g 再加 -y，变成 foggy，表示有雾的。", "tip": "fog → foggy，双写 g。"}, {"section": "短语", "concept": "fiancée", "stars": 3, "scene": "短语匹配：fiancée", "options": ["睡个好觉", "未婚妻", "大忙人", "睡懒觉"], "answer": 1, "explain": "fiancée 指未婚妻；注意拼写和读音。", "tip": "fiancée = 未婚妻。"}, {"section": "短语", "concept": "busy bee", "stars": 2, "scene": "短语匹配：busy bee", "options": ["睡个好觉", "未婚妻", "大忙人", "睡懒觉"], "answer": 2, "explain": "busy bee 字面是忙碌的蜜蜂，习惯指大忙人。", "tip": "What a busy bee! 真是个大忙人！"}, {"section": "短语", "concept": "sleep in", "stars": 2, "scene": "短语匹配：sleep in", "options": ["睡个好觉", "未婚妻", "大忙人", "睡懒觉"], "answer": 3, "explain": "sleep in 表示早上晚起、睡懒觉。", "tip": "I sleep in on Sundays. 周日我都睡懒觉。"}, {"section": "短语", "concept": "sleep tight", "stars": 2, "scene": "短语匹配：sleep tight", "options": ["睡个好觉", "未婚妻", "大忙人", "睡懒觉"], "answer": 0, "explain": "sleep tight 是晚安用语，表示睡个好觉、睡得安稳。", "tip": "Good night and sleep tight."}, {"section": "短语", "concept": "Get some sleep", "stars": 2, "scene": "短语匹配：Get some sleep.", "options": ["去好好睡一觉", "未婚妻", "大忙人", "睡懒觉"], "answer": 0, "explain": "Get some sleep. 意思是去好好休息、睡一觉。", "tip": "some sleep 指睡一会儿。"}, {"section": "填空", "concept": "meet", "stars": 1, "scene": "Nice to ________ you! 很高兴认识你！（初次见面）", "options": ["meet", "see", "need", "bee"], "answer": 0, "explain": "初次见面用 Nice to meet you.；see 更多表示看见或已认识后的见面。", "tip": "初次认识 → meet。"}, {"section": "填空", "concept": "need", "stars": 1, "scene": "I ________ to sleep. 我需要睡觉了。", "options": ["sleep", "meet", "see", "need"], "answer": 3, "explain": "need to do something 表示需要做某事。", "tip": "need to sleep = 需要睡觉。"}, {"section": "填空", "concept": "bee", "stars": 1, "scene": "What a busy ________! 真是个大忙人！", "options": ["sleep", "meet", "see", "bee"], "answer": 3, "explain": "busy bee 是固定搭配，所以这里填 bee。", "tip": "busy bee 大忙人。"}, {"section": "填空", "concept": "see", "stars": 2, "scene": "Let me ________. 让我想想 / 让我看看。", "options": ["meet", "need", "bee", "see"], "answer": 3, "explain": "Let me see. 是口语固定表达，表示让我想想或看看。", "tip": "see 在这里不是单纯“看见”。"}, {"section": "填空", "concept": "sleep", "stars": 2, "scene": "Good night and sleep tight. 晚安，________ 个好觉。", "options": ["see", "meet", "need", "sleep"], "answer": 3, "explain": "sleep tight 是固定搭配，sleep 在这里表示睡觉。", "tip": "sleep tight 睡得安稳。"}, {"section": "构词", "concept": "sleepy", "stars": 2, "scene": "名词加 -y 变形容词：sleep (n. 睡眠) → ？（困的）", "options": ["sleepy", "sleeper", "sleeping"], "answer": 0, "explain": "sleep 直接加 -y 得到 sleepy。", "tip": "sleep → sleepy。"}, {"section": "构词", "concept": "needy", "stars": 3, "scene": "名词加 -y 变形容词：need (n. 需求) → ？（黏人的、缺爱的）", "options": ["needly", "needy", "needing"], "answer": 1, "explain": "need 加 -y 得到 needy，表示缺爱的、黏人的。", "tip": "need → needy。"}, {"section": "构词", "concept": "salty", "stars": 3, "scene": "名词加 -y 变形容词：salt (n. 盐) → ？（咸的）", "options": ["saltly", "salty", "salting"], "answer": 1, "explain": "salt 加 -y 得到 salty，表示咸的。", "tip": "salt → salty。"}, {"section": "构词", "concept": "windy", "stars": 2, "scene": "名词加 -y 变形容词：wind (n. 风) → ？（有风的）", "options": ["windly", "windy", "winding"], "answer": 1, "explain": "wind 加 -y 得到 windy。", "tip": "wind → windy。"}, {"section": "构词", "concept": "cloudy", "stars": 2, "scene": "名词加 -y 变形容词：cloud (n. 云) → ？（多云的）", "options": ["cloudly", "cloudy", "clouding"], "answer": 1, "explain": "cloud 加 -y 得到 cloudy。", "tip": "cloud → cloudy。"}, {"section": "构词", "concept": "sunny", "stars": 3, "scene": "名词加 -y 变形容词：sun (n. 太阳) → ？（晴朗的，注意双写 n）", "options": ["suny", "sunny", "sunning"], "answer": 1, "explain": "sun 是重读闭音节，双写末尾 n 再加 -y：sunny。", "tip": "sun → sunny，双写 n。"}, {"section": "天气", "concept": "windy", "stars": 1, "scene": "It's a ________ day today. 今天有风。", "options": ["windy", "cloudy", "sunny", "foggy"], "answer": 0, "explain": "有风的用 windy。", "tip": "windy day 有风的一天。"}, {"section": "天气", "concept": "cloudy", "stars": 1, "scene": "Look at the gray sky. It's ________. 天空灰蒙蒙的，是多云天。", "options": ["sunny", "windy", "cloudy", "snowy"], "answer": 2, "explain": "gray sky 和多云对应 cloudy。", "tip": "cloudy = 多云的。"}, {"section": "天气", "concept": "sunny", "stars": 1, "scene": "The sun is shining. It's ________. 太阳高照，很晴朗。", "options": ["rainy", "cloudy", "windy", "sunny"], "answer": 3, "explain": "太阳高照对应 sunny。", "tip": "sunny = 晴朗的。"}, {"section": "天气", "concept": "rainy", "stars": 2, "scene": "Take your umbrella. It's ________. 带上伞，要下雨了。", "options": ["snowy", "foggy", "sunny", "rainy"], "answer": 3, "explain": "带伞说明要下雨，对应 rainy。", "tip": "rainy = 下雨的。"}, {"section": "天气", "concept": "snowy", "stars": 2, "scene": "The ground is white. It's ________. 地面白了，下雪了。", "options": ["rainy", "windy", "cloudy", "snowy"], "answer": 3, "explain": "地面变白、下雪对应 snowy。", "tip": "snowy = 下雪的。"}, {"section": "天气", "concept": "foggy", "stars": 2, "scene": "I can't see anything. It's very ________. 什么都看不见，雾很大。", "options": ["cloudy", "rainy", "snowy", "foggy"], "answer": 3, "explain": "看不清东西说明雾大，对应 foggy。", "tip": "foggy = 有雾的。"}, {"section": "翻译", "concept": "I see.", "stars": 1, "scene": "翻译句子：我明白了。", "options": ["I see.", "I meet.", "I sleep.", "I need."], "answer": 0, "explain": "I see. 口语中表示“我明白了”。", "tip": "see 在这里是明白。"}, {"section": "翻译", "concept": "sleep in", "stars": 2, "scene": "翻译句子：周日我都睡懒觉。", "options": ["I sleep in on Sundays.", "I meet on Sundays.", "I need sleep on Sundays.", "I see on Sundays."], "answer": 0, "explain": "睡懒觉用 sleep in；周日是 on Sundays。", "tip": "I sleep in on Sundays."}, {"section": "翻译", "concept": "sleep tight", "stars": 2, "scene": "翻译句子：晚安，睡个好觉。", "options": ["Nice to meet you.", "Get some sleep.", "What a busy bee!", "Good night and sleep tight."], "answer": 3, "explain": "晚安、睡个好觉对应 Good night and sleep tight.", "tip": "sleep tight 是晚安搭配。"}];
+  const concepts = [{"title": "ee 核心单词", "ask": "哪些词属于本课 ee 家族？", "plain": "看见、蜜蜂、碰面、需要、睡觉、小便，都含 ee 长音。", "detail": "see 看见；bee 蜜蜂；pee 小便；meet 相识碰面；need 需要；sleep 睡觉。"}, {"title": "see 与 meet", "ask": "Nice to see you 和 Nice to meet you 有什么区别？", "plain": "初次认识用 meet；已经认识后再见面用 see。", "detail": "Nice to meet you. 很高兴认识你；Nice to see you. 见到你真好；Let me see. 让我想想或看看。"}, {"title": "名词 + y 变形容词", "ask": "怎样把名词变成“充满……的”形容词？", "plain": "多数名词直接加 y；sun、fog 这类词要双写末尾字母。", "detail": "sleep → sleepy；need → needy；salt → salty；wind → windy；cloud → cloudy；sun → sunny（双写 n）。"}, {"title": "天气形容词", "ask": "常见天气怎样用英文表达？", "plain": "把天气名词变成 -y 形容词，再搭配 It’s ... 句型。", "detail": "windy 有风；cloudy 多云；sunny 晴朗；rainy 下雨；snowy 下雪；foggy 有雾。"}, {"title": "跟读打卡句", "ask": "需要跟读的句子有哪些？", "plain": "跟读句子时，注意 ee 的长音 /iː/。", "detail": "I see.；Let me see.；Nice to see you.；Nice to meet you.；What a busy bee!；I need to sleep.；Get some sleep.；I sleep in on Sundays.；Good night and sleep tight."}];
   const storageKey = "english-lesson3-ee";
   const store = {
     get(key, fallback) {
@@ -63,7 +70,7 @@
     },
     set(key, value) { try { localStorage.setItem(storageKey + '-' + key, JSON.stringify(value)); } catch (e) {} }
   };
-  const state = { view: 'quiz', source: questions.slice(), current: 0, answered: false, correctCount: 0, wrong: store.get('wrong', []) };
+  const state = { view: 'learn', source: questions.slice(), current: 0, answered: false, correctCount: 0, wrong: store.get('wrong', []) };
   const viewEl = document.getElementById('view');
   const subtitleEl = document.getElementById('subtitle');
   const badgeEl = document.getElementById('wrongBadge');
@@ -77,9 +84,10 @@
 
   function switchView(view) {
     state.view = view;
+    document.getElementById('learnBtn').classList.toggle('active', view === 'learn');
     document.getElementById('quizBtn').classList.toggle('active', view === 'quiz');
     document.getElementById('wrongBtn').classList.toggle('active', view === 'wrong');
-    subtitleEl.textContent = view === 'quiz' ? "ee 发音、单词、短语、构词、天气与翻译" : '只看之前答错的题';
+    subtitleEl.textContent = view === 'learn' ? '先看知识点，再开始练习' : view === 'quiz' ? "先学 ee 知识点，再做单词、短语、构词、天气与翻译练习" : '只看之前答错的题';
     render();
   }
 
@@ -93,8 +101,21 @@
 
   function render() {
     updateBadge();
-    if (state.view === 'quiz') renderQuestion();
+    if (state.view === 'learn') renderLearn();
+    else if (state.view === 'quiz') renderQuestion();
     else renderWrong();
+  }
+
+  function renderLearn() {
+    viewEl.innerHTML = concepts.map(card => `
+      <article class="concept-card">
+        <h3>${escape(card.title)}</h3>
+        <p class="concept-ask">${escape(card.ask)}</p>
+        <p class="concept-plain">${escape(card.plain)}</p>
+        <p class="concept-detail">${escape(card.detail)}</p>
+      </article>`).join('') + `
+      <div class="actions"><button class="btn primary" id="startBtn">看完知识点，开始练习</button></div>`;
+    document.getElementById('startBtn').addEventListener('click', () => startQuiz(questions.slice()));
   }
 
   function renderQuestion() {
@@ -170,8 +191,8 @@
 
   function renderWrong() {
     if (state.wrong.length === 0) {
-      viewEl.innerHTML = `<section class="result"><h2>错题本为空</h2><p>答错的题会自动保存在这里。</p><div class="actions" style="justify-content:center"><button class="btn primary" id="backBtn">返回练习</button></div></section>`;
-      document.getElementById('backBtn').addEventListener('click', () => switchView('quiz'));
+      viewEl.innerHTML = `<section class="result"><h2>错题本为空</h2><p>答错的题会自动保存在这里。</p><div class="actions" style="justify-content:center"><button class="btn primary" id="backBtn">返回知识卡</button></div></section>`;
+      document.getElementById('backBtn').addEventListener('click', () => switchView('learn'));
       return;
     }
     viewEl.innerHTML = `
@@ -187,6 +208,7 @@
     document.getElementById('retryBtn').addEventListener('click', () => startQuiz(state.wrong.slice()));
   }
 
+  document.getElementById('learnBtn').addEventListener('click', () => switchView('learn'));
   document.getElementById('quizBtn').addEventListener('click', () => switchView('quiz'));
   document.getElementById('wrongBtn').addEventListener('click', () => switchView('wrong'));
   persist();
