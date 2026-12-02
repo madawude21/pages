@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英语大冒险 · Lesson 3 ee 发音闯关</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --navy: #101d38; --navy-2: #1b2b4a; --navy-3: #243759;
+    --gold: #f5c84b; --gold-dark: #c99b22; --cream: #fff7e6; --paper: #fff;
+    --ink: #253044; --sub: #66758c; --line: #e7e0d2;
+    --pink: #ff719a; --blue: #eaf2ff; --green: #2f9f6d; --red: #e45d57;
+    --shadow: rgba(0,0,0,.25);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--navy); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; color: #fff; }
+  .app { width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 14px 110px; }
+  .header { background: linear-gradient(135deg, var(--navy-2), var(--navy-3)); border-radius: 22px; padding: 18px; display: flex; align-items: center; gap: 14px; box-shadow: 0 12px 28px var(--shadow); margin-bottom: 16px; }
+  .avatar { width: 54px; height: 54px; border-radius: 18px; background: var(--gold); display: grid; place-items: center; font-size: 28px; color: var(--navy); flex: none; }
+  .header-main { flex: 1; min-width: 0; }
+  .header-main h1 { margin: 0 0 5px; font-size: 22px; letter-spacing: .02em; }
+  .header-main p { margin: 0; color: #d7c79a; font-size: 14px; }
+  .heart-pill { background: #25375a; border-radius: 999px; padding: 8px 12px; font-weight: 700; white-space: nowrap; }
+  .record-btn { border: 0; border-radius: 999px; background: var(--gold); color: var(--navy); font-weight: 800; padding: 10px 14px; cursor: pointer; white-space: nowrap; }
+  .view { display: grid; gap: 16px; }
+  .card { background: var(--navy-2); border: 1px solid #2c3f63; border-radius: 22px; padding: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+  .cream { background: var(--cream); color: var(--ink); }
+  .card h2 { margin: 0 0 10px; font-size: 21px; line-height: 1.35; }
+  .card p { margin: 0; line-height: 1.75; color: inherit; }
+  .muted { color: var(--sub); }
+  .welcome { background: linear-gradient(135deg, #fff0b8, #ffe18a); color: var(--ink); }
+  .welcome-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .dark-tag { display: inline-flex; background: var(--navy); color: #fff; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700; }
+  .big-heart { font-size: 42px; line-height: 1; }
+  .welcome h2 { font-size: 25px; margin: 14px 0 8px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-size: 13px; color: var(--ink); }
+  .players-input { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+  .field small { display: block; color: var(--sub); margin-bottom: 6px; }
+  .field input { width: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-weight: 800; color: var(--ink); }
+  .mode-card { display: grid; gap: 10px; }
+  .mode-card .icon { font-size: 34px; }
+  .mode-card .desc { color: #c9d3e3; font-size: 14px; line-height: 1.7; }
+  .mode-card.pink { background: var(--pink); color: #fff; }
+  .mode-card.pink .desc { color: #fff; }
+  .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn { border: 0; border-radius: 16px; padding: 12px 16px; font: inherit; font-weight: 800; cursor: pointer; }
+  .btn.navy { background: var(--navy); color: #fff; } .btn.gold { background: var(--gold); color: var(--navy); }
+  .btn.white { background: #fff; color: var(--navy); } .btn.ghost { background: #2c3f63; color: #fff; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .achievement-wall { background: #fff; color: var(--ink); border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .achievement-wall h3 { margin: 0 0 12px; }
+  .ach-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ach { border-radius: 999px; padding: 9px 12px; font-size: 13px; }
+  .ach.on { background: #fff1bd; color: var(--navy); border: 1px solid #e6c766; }
+  .ach.off { background: #f1f3f6; color: #9aa4b2; }
+  .ach-tip { margin-top: 12px; font-size: 13px; color: var(--sub); line-height: 1.7; }
+  .k-card { border-radius: 20px; padding: 18px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .tag { border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 700; }
+  .tag.dark { background: var(--navy); color: #fff; } .tag.light { background: #fff1c9; color: #7a5b12; }
+  .stars { color: var(--gold-dark); letter-spacing: 2px; }
+  .k-card h3 { margin: 0 0 10px; font-size: 20px; color: var(--ink); }
+  .ask { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; line-height: 1.7; color: var(--ink); margin: 10px 0; }
+  .plain { color: #5d6a7c; line-height: 1.75; }
+  .detail { display: none; margin-top: 10px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; line-height: 1.75; color: var(--ink); }
+  .detail ol { margin: 0; padding-left: 18px; } .detail li { margin: 7px 0; }
+  .k-card.flip .detail { display: block; }
+  .flip-link { color: var(--gold-dark); font-weight: 800; text-decoration: none; }
+  .kc-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .kc-actions button { border: 0; border-radius: 14px; padding: 11px 8px; font: inherit; font-weight: 700; cursor: pointer; background: #2c3f63; color: #fff; }
+  .kc-actions button.active { background: var(--gold); color: var(--navy); }
+  .hud { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .hud-row2 { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .pill { background: #25375a; border-radius: 999px; padding: 9px 13px; font-size: 14px; font-weight: 700; }
+  .pill.gold { background: var(--gold); color: var(--navy); }
+  .pill.player-pink { background: var(--pink); color: #fff; } .pill.player-blue { background: var(--blue); color: var(--navy); }
+  .progress { height: 10px; background: #25375a; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 999px; }
+  .quiz-card { border-radius: 22px; padding: 20px; }
+  .scene { font-size: 18px; line-height: 1.85; color: var(--ink); margin: 4px 0 18px; }
+  .options { display: grid; gap: 12px; }
+  .option { width: 100%; text-align: left; border: 2px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); padding: 15px; font: inherit; line-height: 1.6; cursor: pointer; }
+  .option b { margin-right: 10px; }
+  .option.correct { background: #e6f5ec; border-color: #9bd8b8; color: var(--green); }
+  .option.wrong { background: #fdeceb; border-color: #e8aaa7; color: var(--red); }
+  .option:disabled { cursor: default; }
+  .feedback { margin-top: 16px; border-radius: 16px; padding: 15px; font-size: 14px; line-height: 1.75; display: none; }
+  .feedback.good { display: block; background: #e6f5ec; color: #1f6b48; }
+  .feedback.bad { display: block; background: #fdeceb; color: #8f332e; }
+  .footer-note { text-align: center; color: #c9d3e3; font-size: 13px; margin-top: 14px; }
+  .pk-card { background: var(--cream); color: var(--ink); border-radius: 22px; padding: 22px; }
+  .pk-players { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+  .pk-player { border-radius: 18px; padding: 16px; }
+  .pk-player.pink { background: #ffe8f0; } .pk-player.blue { background: var(--blue); }
+  .pk-player small { display: block; color: var(--sub); margin-bottom: 8px; }
+  .pk-player input { width: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-weight: 800; color: var(--ink); }
+  .pk-score { margin-top: 10px; font-weight: 800; }
+  .result-card { text-align: center; padding: 30px 20px; }
+  .trophy { font-size: 58px; margin-bottom: 12px; }
+  .result-title { font-size: 28px; margin: 8px 0; }
+  .result-score { color: var(--gold); font-size: 22px; font-weight: 800; margin: 10px 0; }
+  .nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: min(700px, calc(100% - 28px)); background: #fff; border-radius: 24px; padding: 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .nav button { position: relative; border: 0; background: transparent; color: var(--navy); border-radius: 18px; padding: 10px 4px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: grid; gap: 4px; place-items: center; }
+  .nav button .ico { font-size: 20px; } .nav button.active { background: var(--navy); color: var(--gold); }
+  .badge { position: absolute; top: 2px; right: 12px; background: var(--red); color: #fff; border-radius: 999px; min-width: 18px; height: 18px; font-size: 11px; display: grid; place-items: center; padding: 0 5px; }
+  .wrong-item { background: #fff; color: var(--ink); border-radius: 18px; padding: 16px; }
+  .wrong-item .scene-text { margin: 10px 0; line-height: 1.75; }
+  .answer-line { color: var(--green); font-weight: 800; margin: 8px 0; }
+  .explain-line { color: var(--sub); line-height: 1.7; }
+  @media (max-width: 560px) {
+    .app { padding: 12px 10px 104px; } .header { padding: 14px; } .header-main h1 { font-size: 19px; }
+    .players-input, .pk-players { grid-template-columns: 1fr; } .kc-actions { grid-template-columns: 1fr; }
+    .nav button { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="avatar">🔤</div>
+    <div class="header-main"><h1>英语大冒险</h1><p id="subtitle">Lesson 3 · ee 发音闯关</p></div>
+    <div class="heart-pill">💗 <span id="heartCount">3</span></div>
+    <button class="record-btn" id="recordBtn">战绩</button>
+  </header>
+  <main class="view" id="view"></main>
+  <nav class="nav" id="nav">
+    <button data-view="home"><span class="ico">🏠</span>首页</button>
+    <button data-view="cards"><span class="ico">📖</span>知识卡</button>
+    <button data-view="quiz"><span class="ico">🎯</span>闯关</button>
+    <button data-view="pk"><span class="ico">⚔️</span>双人 PK</button>
+    <button data-view="wrong"><span class="ico">☰</span>错题本<span class="badge" id="wrongBadge">0</span></button>
+  </nav>
+</div>
+
+<script>
+(function () {
+  const questions = [
+    { section: "单词", concept: "see", stars: 1, scene: "根据中文意思选择单词：看见；明白  v.", options: ["see", "bee", "meet", "need"], answer: 0, explain: "see 表示“看见；明白”，如 I see. 我明白了。", tip: "ee 在这里发长音 /iː/。" },
+    { section: "单词", concept: "bee", stars: 1, scene: "根据中文意思选择单词：蜜蜂  n.", options: ["see", "bee", "meet", "sleep"], answer: 1, explain: "bee 是蜜蜂；busy bee 是固定短语，指大忙人。", tip: "bee = 蜜蜂。" },
+    { section: "单词", concept: "pee", stars: 2, scene: "根据中文意思选择单词：小便  v./n.", options: ["see", "bee", "meet", "pee"], answer: 3, explain: "pee 是口语中的“小便”，也是本课 ee 家族单词。", tip: "pee /piː/。" },
+    { section: "单词", concept: "meet", stars: 1, scene: "根据中文意思选择单词：相识；碰面  v.", options: ["see", "meet", "need", "sleepy"], answer: 1, explain: "meet 指初次见面、相识；Nice to meet you. 很高兴认识你。", tip: "meet 强调初次碰面。" },
+    { section: "单词", concept: "need", stars: 1, scene: "根据中文意思选择单词：需要  v. / 需求  n.", options: ["meet", "sleep", "bee", "need"], answer: 3, explain: "need 表示“需要”；I need to sleep. 我需要睡觉了。", tip: "need = 需要。" },
+    { section: "单词", concept: "sleep", stars: 1, scene: "根据中文意思选择单词：睡觉  v. / 睡眠  n.", options: ["sleepy", "wind", "need", "sleep"], answer: 3, explain: "sleep 是动词或名词“睡觉；睡眠”；sleepy 是形容词“困的”。", tip: "sleep 是动作或名词。" },
+    { section: "单词", concept: "sleepy", stars: 2, scene: "根据中文意思选择单词：困的；想睡的  adj.", options: ["sleep", "windy", "needy", "sleepy"], answer: 3, explain: "sleep 加 -y 变成形容词 sleepy，意思是困的、想睡的。", tip: "名词 sleep + y → sleepy。" },
+    { section: "单词", concept: "windy", stars: 2, scene: "根据中文意思选择单词：有风的  adj.", options: ["foggy", "sunny", "cloudy", "windy"], answer: 3, explain: "wind（风）加 -y 变成 windy，表示有风的。", tip: "wind + y → windy。" },
+    { section: "单词", concept: "sunny", stars: 2, scene: "根据中文意思选择单词：晴朗的  adj.", options: ["rainy", "snowy", "windy", "sunny"], answer: 3, explain: "sun 双写 n 再加 -y，变成 sunny，表示晴朗的。", tip: "sun → sunny，双写 n。" },
+    { section: "单词", concept: "foggy", stars: 2, scene: "根据中文意思选择单词：有雾的  adj.", options: ["cloudy", "rainy", "windy", "foggy"], answer: 3, explain: "fog 双写 g 再加 -y，变成 foggy，表示有雾的。", tip: "fog → foggy，双写 g。" },
+
+    { section: "短语", concept: "fiancée", stars: 3, scene: "短语匹配：fiancée", options: ["睡个好觉", "未婚妻", "大忙人", "睡懒觉"], answer: 1, explain: "fiancée 指未婚妻；注意拼写和读音。", tip: "fiancée = 未婚妻。" },
+    { section: "短语", concept: "busy bee", stars: 2, scene: "短语匹配：busy bee", options: ["睡个好觉", "未婚妻", "大忙人", "睡懒觉"], answer: 2, explain: "busy bee 字面是忙碌的蜜蜂，习惯指大忙人。", tip: "What a busy bee! 真是个大忙人！" },
+    { section: "短语", concept: "sleep in", stars: 2, scene: "短语匹配：sleep in", options: ["睡个好觉", "未婚妻", "大忙人", "睡懒觉"], answer: 3, explain: "sleep in 表示早上晚起、睡懒觉。", tip: "I sleep in on Sundays. 周日我都睡懒觉。" },
+    { section: "短语", concept: "sleep tight", stars: 2, scene: "短语匹配：sleep tight", options: ["睡个好觉", "未婚妻", "大忙人", "睡懒觉"], answer: 0, explain: "sleep tight 是晚安用语，表示睡个好觉、睡得安稳。", tip: "Good night and sleep tight." },
+    { section: "短语", concept: "Get some sleep", stars: 2, scene: "短语匹配：Get some sleep.", options: ["去好好睡一觉", "未婚妻", "大忙人", "睡懒觉"], answer: 0, explain: "Get some sleep. 意思是去好好休息、睡一觉。", tip: "some sleep 指睡一会儿。" },
+
+    { section: "填空", concept: "meet", stars: 1, scene: "Nice to ________ you! 很高兴认识你！（初次见面）", options: ["meet", "see", "need", "bee"], answer: 0, explain: "初次见面用 Nice to meet you.；see 更多表示看见或已认识后的见面。", tip: "初次认识 → meet。" },
+    { section: "填空", concept: "need", stars: 1, scene: "I ________ to sleep. 我需要睡觉了。", options: ["sleep", "meet", "see", "need"], answer: 3, explain: "need to do something 表示需要做某事。", tip: "need to sleep = 需要睡觉。" },
+    { section: "填空", concept: "bee", stars: 1, scene: "What a busy ________! 真是个大忙人！", options: ["sleep", "meet", "see", "bee"], answer: 3, explain: "busy bee 是固定搭配，所以这里填 bee。", tip: "busy bee 大忙人。" },
+    { section: "填空", concept: "see", stars: 2, scene: "Let me ________. 让我想想 / 让我看看。", options: ["meet", "need", "bee", "see"], answer: 3, explain: "Let me see. 是口语固定表达，表示让我想想或看看。", tip: "see 在这里不是单纯“看见”。" },
+    { section: "填空", concept: "sleep", stars: 2, scene: "Good night and sleep tight. 晚安，________ 个好觉。", options: ["see", "meet", "need", "sleep"], answer: 3, explain: "sleep tight 是固定搭配，sleep 在这里表示睡觉。", tip: "sleep tight 睡得安稳。" },
+
+    { section: "构词", concept: "sleepy", stars: 2, scene: "名词加 -y 变形容词：sleep (n. 睡眠) → ？（困的）", options: ["sleepy", "sleeper", "sleeping"], answer: 0, explain: "sleep 直接加 -y 得到 sleepy。", tip: "sleep → sleepy。" },
+    { section: "构词", concept: "needy", stars: 3, scene: "名词加 -y 变形容词：need (n. 需求) → ？（黏人的、缺爱的）", options: ["needly", "needy", "needing"], answer: 1, explain: "need 加 -y 得到 needy，表示缺爱的、黏人的。", tip: "need → needy。" },
+    { section: "构词", concept: "salty", stars: 3, scene: "名词加 -y 变形容词：salt (n. 盐) → ？（咸的）", options: ["saltly", "salty", "salting"], answer: 1, explain: "salt 加 -y 得到 salty，表示咸的。", tip: "salt → salty。" },
+    { section: "构词", concept: "windy", stars: 2, scene: "名词加 -y 变形容词：wind (n. 风) → ？（有风的）", options: ["windly", "windy", "winding"], answer: 1, explain: "wind 加 -y 得到 windy。", tip: "wind → windy。" },
+    { section: "构词", concept: "cloudy", stars: 2, scene: "名词加 -y 变形容词：cloud (n. 云) → ？（多云的）", options: ["cloudly", "cloudy", "clouding"], answer: 1, explain: "cloud 加 -y 得到 cloudy。", tip: "cloud → cloudy。" },
+    { section: "构词", concept: "sunny", stars: 3, scene: "名词加 -y 变形容词：sun (n. 太阳) → ？（晴朗的，注意双写 n）", options: ["suny", "sunny", "sunning"], answer: 1, explain: "sun 是重读闭音节，双写末尾 n 再加 -y：sunny。", tip: "sun → sunny，双写 n。" },
+
+    { section: "天气", concept: "windy", stars: 1, scene: "It's a ________ day today. 今天有风。", options: ["windy", "cloudy", "sunny", "foggy"], answer: 0, explain: "有风的用 windy。", tip: "windy day 有风的一天。" },
+    { section: "天气", concept: "cloudy", stars: 1, scene: "Look at the gray sky. It's ________. 天空灰蒙蒙的，是多云天。", options: ["sunny", "windy", "cloudy", "snowy"], answer: 2, explain: "gray sky 和多云对应 cloudy。", tip: "cloudy = 多云的。" },
+    { section: "天气", concept: "sunny", stars: 1, scene: "The sun is shining. It's ________. 太阳高照，很晴朗。", options: ["rainy", "cloudy", "windy", "sunny"], answer: 3, explain: "太阳高照对应 sunny。", tip: "sunny = 晴朗的。" },
+    { section: "天气", concept: "rainy", stars: 2, scene: "Take your umbrella. It's ________. 带上伞，要下雨了。", options: ["snowy", "foggy", "sunny", "rainy"], answer: 3, explain: "带伞说明要下雨，对应 rainy。", tip: "rainy = 下雨的。" },
+    { section: "天气", concept: "snowy", stars: 2, scene: "The ground is white. It's ________. 地面白了，下雪了。", options: ["rainy", "windy", "cloudy", "snowy"], answer: 3, explain: "地面变白、下雪对应 snowy。", tip: "snowy = 下雪的。" },
+    { section: "天气", concept: "foggy", stars: 2, scene: "I can't see anything. It's very ________. 什么都看不见，雾很大。", options: ["cloudy", "rainy", "snowy", "foggy"], answer: 3, explain: "看不清东西说明雾大，对应 foggy。", tip: "foggy = 有雾的。" },
+
+    { section: "翻译", concept: "I see.", stars: 1, scene: "翻译句子：我明白了。", options: ["I see.", "I meet.", "I sleep.", "I need."], answer: 0, explain: "I see. 口语中表示“我明白了”。", tip: "see 在这里是明白。" },
+    { section: "翻译", concept: "sleep in", stars: 2, scene: "翻译句子：周日我都睡懒觉。", options: ["I sleep in on Sundays.", "I meet on Sundays.", "I need sleep on Sundays.", "I see on Sundays."], answer: 0, explain: "睡懒觉用 sleep in；周日是 on Sundays。", tip: "I sleep in on Sundays." },
+    { section: "翻译", concept: "sleep tight", stars: 2, scene: "翻译句子：晚安，睡个好觉。", options: ["Nice to meet you.", "Get some sleep.", "What a busy bee!", "Good night and sleep tight."], answer: 3, explain: "晚安、睡个好觉对应 Good night and sleep tight.", tip: "sleep tight 是晚安搭配。" }
+  ];
+
+  const conceptCards = [
+    { title: "ee 核心单词", stars: 1, ask: "哪些词属于本课 ee 家族？", plain: "人话：看见、蜜蜂、碰面、需要、睡觉、小便，都含 ee 长音。", detail: "<ol><li>see 看见；明白</li><li>bee 蜜蜂</li><li>pee 小便</li><li>meet 相识；碰面</li><li>need 需要</li><li>sleep 睡觉；睡眠</li></ol>" },
+    { title: "see 与 meet", stars: 2, ask: "Nice to see you 和 Nice to meet you 有什么区别？", plain: "人话：初次认识用 meet；已经认识后再见面用 see。", detail: "<ol><li>Nice to meet you. 很高兴认识你。</li><li>Nice to see you. 见到你真好。</li><li>Let me see. 让我想想；让我看看。</li></ol>" },
+    { title: "名词 + y 变形容词", stars: 2, ask: "怎样把名词变成“充满……的”形容词？", plain: "人话：多数名词直接加 y；sun、fog 这类词要双写末尾字母。", detail: "<ol><li>sleep → sleepy 困的</li><li>need → needy 黏人的；缺爱的</li><li>salt → salty 咸的</li><li>wind → windy 有风的</li><li>cloud → cloudy 多云的</li><li>sun → sunny 晴朗的（双写 n）</li></ol>" },
+    { title: "天气形容词", stars: 2, ask: "六种常见天气怎样用英文说？", plain: "人话：把天气名词变成 -y 形容词，再配 It's ... 句型。", detail: "<ol><li>windy 有风的</li><li>cloudy 多云的</li><li>sunny 晴朗的</li><li>rainy 下雨的</li><li>snowy 下雪的</li><li>foggy 有雾的</li></ol>" },
+    { title: "录音打卡句", stars: 3, ask: "需要跟读打卡的句子有哪些？", plain: "人话：点翻面，按句子逐句朗读，注意 ee 的长音。", detail: "<ol><li>I see. 我明白了。</li><li>Let me see. 让我想想；让我看看。</li><li>Nice to see you. 见到你真好。</li><li>Nice to meet you. 很高兴认识你。</li><li>What a busy bee! 真是个大忙人！</li><li>I need to sleep. 我需要睡觉了。</li><li>Get some sleep. 去好好休息睡一觉吧。</li><li>I sleep in on Sundays. 周日我都睡懒觉。</li><li>Good night and sleep tight. 晚安，睡个好觉。</li><li>It's windy / sunny / cloudy / rainy / snowy / foggy today!</li></ol>" }
+  ];
+
+  const viewEl = document.getElementById("view");
+  const subtitleEl = document.getElementById("subtitle");
+  const heartCountEl = document.getElementById("heartCount");
+  const wrongBadge = document.getElementById("wrongBadge");
+  const timerMap = { home: "Lesson 3 · ee 发音闯关", cards: "知识图谱复习", quiz: "单人闯关", pk: "双人 PK · 热座对战", wrong: "错题本" };
+
+  const store = {
+    get(key, fallback) { try { const raw = localStorage.getItem("english-ee-lesson3-" + key); return raw === null ? fallback : JSON.parse(raw); } catch (e) { return fallback; } },
+    set(key, value) { try { localStorage.setItem("english-ee-lesson3-" + key, JSON.stringify(value)); } catch (e) {} }
+  };
+
+  const state = {
+    view: "home", mode: "single", quizSource: questions, current: 0, lives: 3, score: 0, combo: 0, correctCount: 0,
+    answered: false, turn: 0, timerId: null, timeLeft: 30,
+    players: [{ name: store.get("name1", "小英"), score: 0 }, { name: store.get("name2", "小语"), score: 0 }],
+    wrong: store.get("wrong", []), favorites: new Set(store.get("favorites", [])), mastered: new Set(store.get("mastered", [])),
+    unlocked: store.get("unlocked", []), pkRounds: store.get("pkRounds", 0), flipped: new Set()
+  };
+
+  function persist() {
+    store.set("wrong", state.wrong); store.set("favorites", Array.from(state.favorites)); store.set("mastered", Array.from(state.mastered));
+    store.set("unlocked", state.unlocked); store.set("pkRounds", state.pkRounds); store.set("name1", state.players[0].name); store.set("name2", state.players[1].name);
+  }
+  function updateBadge() { wrongBadge.textContent = state.wrong.length; heartCountEl.textContent = state.lives; }
+  function switchView(view) {
+    state.view = view;
+    document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+    subtitleEl.textContent = timerMap[view] || timerMap.home;
+    if (view !== "quiz") stopTimer();
+    render();
+  }
+  function render() { updateBadge(); if (state.view === "home") renderHome(); else if (state.view === "cards") renderCards(); else if (state.view === "quiz") renderQuestion(); else if (state.view === "pk") renderPk(); else if (state.view === "wrong") renderWrong(); }
+
+  function renderHome() {
+    viewEl.innerHTML = `
+      <section class="card welcome">
+        <div class="welcome-top"><span class="dark-tag">✨ 今日一句英语鼓励</span><span class="big-heart">💛</span></div>
+        <h2>每天练几题，拼读和记忆都会越来越顺。</h2>
+        <p>把 Lesson 3 的 ee 单词、短语、天气形容词和打卡句一起巩固。</p>
+        <div class="stats">
+          <span class="stat">已掌握 ${state.mastered.size} 张卡</span><span class="stat">收藏 ${state.favorites.size}</span>
+          <span class="stat">错题 ${state.wrong.length}</span><span class="stat">已 PK ${state.pkRounds} 局</span>
+        </div>
+        <div class="players-input">
+          <label class="field"><small>TA 的昵称</small><input id="name1" value="${escape(state.players[0].name)}"></label>
+          <label class="field"><small>你的昵称</small><input id="name2" value="${escape(state.players[1].name)}"></label>
+        </div>
+      </section>
+      <section class="card mode-card"><div class="icon">📚</div><h2>知识图谱复习</h2><p class="desc">卡片式复习 · 翻面看解析；ee 单词、see/meet、构词法、天气词和打卡句。</p><div class="action-row"><button class="btn navy" id="toCards">开始复习 ›</button></div></section>
+      <section class="card mode-card"><div class="icon">🗺️</div><h2>单人闯关</h2><p class="desc">${questions.length} 道选择题 · 每题 30 秒；答对加分，连对追加奖励，答错自动进入错题本。</p><div class="action-row"><button class="btn gold" id="startSingle">开始闯关 ›</button></div></section>
+      <section class="card mode-card pink"><div class="icon">💞</div><h2>双人 PK · 热座对战</h2><p class="desc">同屏轮流答题 · 共 ${questions.length} 题；答对 +10，连对 +5，答错不扣分但换人。</p><div class="action-row"><button class="btn white" id="toPk">开始 PK ›</button></div></section>
+      <section class="card"><div class="icon">🏅</div><h2>成就等你解锁</h2><p class="desc">势如破竹、拼写达人、PK 王者，答对就点亮。</p>
+        <div class="achievement-wall"><h3>成就墙</h3><div class="ach-list">
+          <span class="ach ${state.unlocked.includes("combo3") ? "on" : "off"}">🔥 势如破竹 ${state.unlocked.includes("combo3") ? "已解锁" : "未解锁"}</span>
+          <span class="ach ${state.unlocked.includes("allCorrect") ? "on" : "off"}">🧠 拼写达人 ${state.unlocked.includes("allCorrect") ? "已解锁" : "未解锁"}</span>
+          <span class="ach ${state.unlocked.includes("pkWin") ? "on" : "off"}">👑 PK 王者 ${state.unlocked.includes("pkWin") ? "已解锁" : "未解锁"}</span>
+        </div><p class="ach-tip">提示：连续答对 3 题解锁势如破竹；单人闯关全对解锁拼写达人；赢下一局 PK 解锁 PK 王者。</p></div>
+      </section>`;
+    document.getElementById("name1").addEventListener("input", e => { state.players[0].name = e.target.value; persist(); });
+    document.getElementById("name2").addEventListener("input", e => { state.players[1].name = e.target.value; persist(); });
+    document.getElementById("toCards").addEventListener("click", () => switchView("cards"));
+    document.getElementById("startSingle").addEventListener("click", () => startQuiz("single", questions.slice()));
+    document.getElementById("toPk").addEventListener("click", () => switchView("pk"));
+  }
+
+  function renderCards() {
+    viewEl.innerHTML = `<section class="view">` + conceptCards.map((card, index) => {
+      const fav = state.favorites.has(card.title), mastered = state.mastered.has(card.title);
+      return `<article class="card cream k-card ${state.flipped.has(index) ? "flip" : ""}" data-index="${index}">
+        <div class="tags"><span class="tag dark">Lesson 3</span><span class="tag light">${card.title}</span><span class="stars">${"★".repeat(card.stars)}</span></div>
+        <h3>${card.title}</h3><div class="ask">💬 ${card.ask}</div><p class="plain">${card.plain}</p><div class="detail">${card.detail}</div>
+        <div class="action-row"><a class="flip-link" href="javascript:void(0)" data-flip="${index}">点我翻面 ›</a></div>
+        <div class="kc-actions"><button data-action="master" data-title="${card.title}" class="${mastered ? "active" : ""}">已掌握</button><button data-action="fav" data-title="${card.title}" class="${fav ? "active" : ""}">☆ 收藏</button><button data-action="reset" data-title="${card.title}">还不会</button></div>
+      </article>`;
+    }).join("") + `</section>`;
+    viewEl.querySelectorAll("[data-flip]").forEach(link => link.addEventListener("click", () => { const i = Number(link.dataset.flip); state.flipped.has(i) ? state.flipped.delete(i) : state.flipped.add(i); renderCards(); }));
+    viewEl.querySelectorAll(".kc-actions button").forEach(btn => btn.addEventListener("click", () => {
+      const title = btn.dataset.title;
+      if (btn.dataset.action === "master") toggleSet(state.mastered, title);
+      if (btn.dataset.action === "fav") toggleSet(state.favorites, title);
+      if (btn.dataset.action === "reset") { state.mastered.delete(title); state.favorites.delete(title); }
+      persist(); renderCards();
+    }));
+  }
+  function toggleSet(set, value) { set.has(value) ? set.delete(value) : set.add(value); }
+
+  function renderPk() {
+    viewEl.innerHTML = `<section class="pk-card"><h2>💖 双人 PK · 热座对战</h2><p>同屏轮流答题，共 ${questions.length} 题。答对 +10 分，连对 +5，答错不扣分但换人。</p>
+      <div class="pk-players">
+        <div class="pk-player pink"><small>玩家 1 · 粉队</small><input id="pkName1" value="${escape(state.players[0].name)}"><div class="pk-score">当前得分：${state.players[0].score}</div></div>
+        <div class="pk-player blue"><small>玩家 2 · 蓝队</small><input id="pkName2" value="${escape(state.players[1].name)}"><div class="pk-score">当前得分：${state.players[1].score}</div></div>
+      </div><div class="action-row"><button class="btn gold" id="startPkBtn" style="width:100%">开始 PK 💖</button></div><p class="muted" style="margin-top:12px">默认昵称：小英 / 小语，可直接修改。</p></section>`;
+    document.getElementById("pkName1").addEventListener("input", e => { state.players[0].name = e.target.value; persist(); });
+    document.getElementById("pkName2").addEventListener("input", e => { state.players[1].name = e.target.value; persist(); });
+    document.getElementById("startPkBtn").addEventListener("click", () => startQuiz("pk", questions.slice()));
+  }
+
+  function startQuiz(mode, source) {
+    state.mode = mode; state.quizSource = source; state.current = 0; state.lives = 3; state.score = 0; state.combo = 0; state.correctCount = 0; state.answered = false; state.turn = 0;
+    state.players[0].score = 0; state.players[1].score = 0; switchView("quiz");
+  }
+
+  function renderQuestion() {
+    const q = state.quizSource[state.current], total = state.quizSource.length, progress = state.current / total * 100, pk = state.mode === "pk";
+    viewEl.innerHTML = `<section class="view">
+      <div class="hud"><span class="pill">第 ${state.current + 1} / ${total} 题</span><span class="pill gold" id="timerPill">⏱ ${state.timeLeft}s</span></div>
+      <div class="hud-row2">${pk ? `<span class="pill player-pink">${escape(state.players[0].name)} ${state.players[0].score}</span><span class="pill player-blue">${escape(state.players[1].name)} ${state.players[1].score}</span><span class="pill">当前：${escape(state.players[state.turn].name)}</span>` : `<span class="pill">❤️❤️❤️</span><span class="pill">得分 ${state.score}</span><span class="pill">🔥 连对 ${state.combo}</span>`}</div>
+      <div class="progress"><i style="width:${progress}%"></i></div>
+      <article class="card cream quiz-card"><div class="tags"><span class="tag dark">${q.section}</span><span class="tag light">${q.concept}</span><span class="stars">${"★".repeat(q.stars)}</span></div>
+        <p class="scene">${q.scene}</p><div class="options" id="options"></div><div class="feedback hidden" id="feedback"></div><div class="action-row"><button class="btn gold hidden" id="nextBtn">下一题 ›</button></div>
+      </article><p class="footer-note">答完立即出解析 · 答错自动进错题本</p></section>`;
+    const optionsBox = document.getElementById("options");
+    q.options.forEach((label, index) => { const btn = document.createElement("button"); btn.className = "option"; btn.innerHTML = "<b>" + "ABCD"[index] + "</b>" + escape(label); btn.addEventListener("click", () => choose(index, btn)); optionsBox.appendChild(btn); });
+    document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+    startTimer();
+  }
+
+  function startTimer() { stopTimer(); state.timeLeft = 30; state.timerId = setInterval(() => { state.timeLeft -= 1; const pill = document.getElementById("timerPill"); if (pill) pill.textContent = "⏱ " + Math.max(0, state.timeLeft) + "s"; if (state.timeLeft <= 0) choose(-1, null); }, 1000); }
+  function stopTimer() { if (state.timerId) clearInterval(state.timerId); state.timerId = null; }
+
+  function choose(index) {
+    if (state.answered) return; state.answered = true; stopTimer();
+    const q = state.quizSource[state.current], buttons = Array.prototype.slice.call(document.getElementById("options").children);
+    buttons.forEach((b, i) => { b.disabled = true; if (i === q.answer) b.classList.add("correct"); if (i === index && index !== q.answer) b.classList.add("wrong"); });
+    const feedback = document.getElementById("feedback"), nextBtn = document.getElementById("nextBtn"), correct = index === q.answer;
+    if (correct) {
+      state.combo += 1; state.correctCount += 1;
+      if (state.mode === "pk") { state.players[state.turn].score += 10; if (state.combo >= 2) state.players[state.turn].score += 5; } else { state.score += 10; if (state.combo >= 2) state.score += 5; }
+      if (state.combo >= 3 && !state.unlocked.includes("combo3")) { state.unlocked.push("combo3"); persist(); }
+      feedback.className = "feedback good"; feedback.textContent = "答对了。" + q.explain + " " + q.tip;
+    } else {
+      state.combo = 0; addWrong(q); if (state.mode === "single") state.lives = Math.max(0, state.lives - 1);
+      feedback.className = "feedback bad"; feedback.textContent = "正确答案：" + q.options[q.answer] + "。" + q.explain + " " + q.tip;
+    }
+    updateBadge();
+    if (state.mode === "single") { const hearts = "❤️".repeat(state.lives); document.querySelector(".hud-row2").innerHTML = `<span class="pill">${hearts}</span><span class="pill">得分 ${state.score}</span><span class="pill">🔥 连对 ${state.combo}</span>`; }
+    else { document.querySelector(".hud-row2").innerHTML = `<span class="pill player-pink">${escape(state.players[0].name)} ${state.players[0].score}</span><span class="pill player-blue">${escape(state.players[1].name)} ${state.players[1].score}</span><span class="pill">当前：${escape(state.players[state.turn].name)}</span>`; }
+    nextBtn.classList.remove("hidden");
+  }
+  function addWrong(q) { if (!state.wrong.some(item => item.scene === q.scene)) state.wrong.push(q); persist(); }
+
+  function nextQuestion() { state.current += 1; if (state.current >= state.quizSource.length) { finishQuiz(); return; } if (state.mode === "pk") state.turn = (state.turn + 1) % 2; state.answered = false; renderQuestion(); }
+
+  function finishQuiz() {
+    stopTimer(); const pk = state.mode === "pk"; let title = "闯关完成", subtitle = "继续复习错题，把薄弱单词和天气词再过一遍。";
+    if (pk) {
+      state.pkRounds += 1; const p1 = state.players[0].score, p2 = state.players[1].score;
+      if (p1 === p2) title = "平局"; else { const winner = p1 > p2 ? state.players[0] : state.players[1]; title = escape(winner.name) + " 获胜"; if (!state.unlocked.includes("pkWin")) state.unlocked.push("pkWin"); }
+      persist(); subtitle = "粉队 " + p1 + " 分 · 蓝队 " + p2 + " 分";
+    } else {
+      const allCorrect = state.correctCount === state.quizSource.length;
+      if (state.lives === 0) title = "爱心用完啦";
+      if (allCorrect && !state.unlocked.includes("allCorrect")) state.unlocked.push("allCorrect");
+      if (state.lives === 0) subtitle = "得分 " + state.score + " · 下次一定能过";
+      persist();
+    }
+    viewEl.innerHTML = `<section class="card result-card"><div class="trophy">🏆</div><div class="result-title">${title}</div><div class="result-score">${pk ? subtitle : "得分 " + state.score + " · 共 " + state.quizSource.length + " 题"}</div><p class="muted">${pk ? subtitle : "重点回看错题本里的单词、短语和天气形容词。"}</p><div class="action-row" style="justify-content:center"><button class="btn gold" id="replayBtn">再来一局</button><button class="btn ghost" id="homeBtn">返回首页</button></div></section>`;
+    document.getElementById("replayBtn").addEventListener("click", () => startQuiz(state.mode, questions.slice()));
+    document.getElementById("homeBtn").addEventListener("click", () => switchView("home"));
+  }
+
+  function renderWrong() {
+    if (state.wrong.length === 0) { viewEl.innerHTML = `<section class="card"><h2>错题本 · 0 题</h2><p>目前还没有错题，先去闯关或双人 PK 吧。</p></section>`; return; }
+    viewEl.innerHTML = `<section class="card"><div class="welcome-top"><h2>错题本 · ${state.wrong.length} 题</h2><button class="btn ghost" id="clearWrong">🗑 清空</button></div><div class="action-row"><button class="btn gold" id="retryWrong">开始重练全部错题 ›</button></div></section>` + state.wrong.map(q =>
+      `<article class="card cream wrong-item"><div class="tags"><span class="tag dark">${q.section}</span><span class="tag light">${q.concept}</span></div><p class="scene-text">${q.scene}</p><div class="answer-line">正确答案：${"ABCD"[q.answer]} · ${q.options[q.answer]}</div><p class="explain-line">${q.explain} ${q.tip}</p></article>`).join("");
+    document.getElementById("clearWrong").addEventListener("click", () => { state.wrong = []; persist(); renderWrong(); });
+    document.getElementById("retryWrong").addEventListener("click", () => { if (state.wrong.length) startQuiz("single", state.wrong.slice()); });
+  }
+
+  function escape(value) { return String(value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
+
+  document.querySelectorAll(".nav button").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+  document.getElementById("recordBtn").addEventListener("click", () => switchView("home"));
+  persist(); updateBadge(); renderHome();
+})();
+</script>
+</body>
+</html>
