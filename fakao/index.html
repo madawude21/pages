@@ -15,22 +15,31 @@
   }
   .card {
     width: 100%; max-width: 560px; background: #fff; border-radius: 18px;
-    padding: 40px 32px; box-shadow: 0 10px 30px rgba(0,0,0,.07); text-align: center;
+    padding: 36px 30px; box-shadow: 0 10px 30px rgba(0,0,0,.07);
   }
   .tag { display: inline-block; font-size: 13px; letter-spacing: .08em; color: #6b7d72;
     background: #edf3ef; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
   h1 { font-size: 30px; margin: 0 0 14px; letter-spacing: .02em; }
-  p { font-size: 15px; line-height: 1.9; color: #5a5a5a; margin: 0 auto 10px; max-width: 420px; }
-  .hint { margin-top: 26px; font-size: 13px; color: #8d8d8d; }
+  p { font-size: 15px; line-height: 1.9; color: #5a5a5a; margin: 0 0 12px; }
+  .game-link {
+    display: block; margin-top: 20px; padding: 16px 18px; border: 1px solid #e7ddcc;
+    border-radius: 16px; background: #fffdf9; text-decoration: none; color: inherit;
+  }
+  .game-link b { display: block; margin-bottom: 6px; color: #8d6524; }
+  .game-link span { font-size: 14px; color: #6c6558; line-height: 1.7; }
+  .hint { margin-top: 22px; font-size: 13px; color: #8d8d8d; }
 </style>
 </head>
 <body>
   <main class="card">
     <span class="tag">法考</span>
     <h1>法考备考</h1>
-    <p>这个页面正在准备中。</p>
-    <p>之后会放：知识点速记、刷题记录、错题清单，打开手机就能看，不用装任何东西。</p>
-    <div class="hint">地址：madawude21.github.io/pages/fakao/</div>
+    <p>用五分钟情景题复习刑法主观罪过心态，边答题边巩固知识点。</p>
+    <a class="game-link" href="./crime-mindset/">
+      <b>犯罪心态五分钟复习小游戏</b>
+      <span>直接故意、间接故意、过于自信的过失、疏忽大意的过失，附情景模拟题和错题回看。</span>
+    </a>
+    <div class="hint">地址：madawude21.github.io/pages/fakao/crime-mindset/</div>
   </main>
 </body>
 </html>

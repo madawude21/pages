@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>犯罪心态五分钟复习 · 法考小游戏</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f2ea;
+    --card: #fff;
+    --ink: #29261f;
+    --sub: #6c6558;
+    --line: #e7ddcc;
+    --gold: #b78737;
+    --gold-dark: #8d6524;
+    --green: #2f8d62;
+    --red: #c8544a;
+    --blue: #477a9b;
+    --soft-green: #e8f4ec;
+    --soft-red: #fbecea;
+    --soft-blue: #eaf2f6;
+    --soft-gold: #f7ecd7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 16px 36px;
+    background: linear-gradient(160deg, #f6f2ea 0%, #eef3f0 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+  }
+  .wrap { width: 100%; max-width: 680px; margin: 0 auto; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .crumb { font-size: 13px; color: var(--sub); text-decoration: none; }
+  .timer { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--sub); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    padding: 26px 22px; box-shadow: 0 12px 32px rgba(70, 55, 28, .09);
+  }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .08em; color: var(--gold-dark); background: var(--soft-gold); border-radius: 999px; padding: 6px 12px; margin-bottom: 16px; }
+  h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.25; letter-spacing: .01em; }
+  .lead { margin: 0 0 18px; color: var(--sub); font-size: 15px; line-height: 1.8; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+  .mind { border: 1px solid var(--line); border-radius: 16px; padding: 15px; background: #fffdf9; }
+  .mind h3 { margin: 0 0 8px; font-size: 16px; color: var(--gold-dark); }
+  .mind p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--sub); }
+  .mind .tagline { display: block; margin-top: 8px; font-size: 13px; color: var(--ink); }
+  .note { background: var(--soft-blue); border: 1px solid #d8e8ef; color: #355f76; border-radius: 14px; padding: 13px 15px; font-size: 14px; line-height: 1.7; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  button { font: inherit; border: 0; cursor: pointer; border-radius: 14px; padding: 13px 18px; }
+  .primary { background: var(--gold); color: #fff; box-shadow: 0 8px 18px rgba(183, 135, 55, .25); }
+  .secondary { background: #f2ece1; color: var(--ink); }
+  .hidden { display: none !important; }
+  .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; font-size: 14px; color: var(--sub); }
+  .bar { height: 8px; border-radius: 999px; background: #eee3d2; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--gold); transition: width .25s ease; }
+  .scenario { font-size: 17px; line-height: 1.8; margin: 14px 0 18px; }
+  .options { display: grid; gap: 11px; }
+  .option { text-align: left; background: #fffdf9; border: 1px solid var(--line); border-radius: 15px; padding: 14px; color: var(--ink); line-height: 1.6; }
+  .option.correct { background: var(--soft-green); border-color: #aed9c2; color: var(--green); }
+  .option.wrong { background: var(--soft-red); border-color: #e8b8b3; color: var(--red); }
+  .option:disabled { cursor: default; }
+  .feedback { margin-top: 16px; border-radius: 15px; padding: 15px; font-size: 14px; line-height: 1.75; background: #f7f3ea; border: 1px solid var(--line); }
+  .feedback.good { background: var(--soft-green); border-color: #b7dec8; color: #226b4a; }
+  .feedback.bad { background: var(--soft-red); border-color: #e6b8b4; color: #8f3a33; }
+  .result-head { text-align: center; }
+  .score { font-size: 42px; font-weight: 700; color: var(--gold-dark); margin: 10px 0 4px; }
+  .result-message { color: var(--sub); line-height: 1.8; }
+  .wrong-list { margin-top: 18px; display: grid; gap: 12px; }
+  .wrong-item { border: 1px solid var(--line); border-radius: 15px; padding: 14px; background: #fffdf9; }
+  .wrong-item b { display: block; margin-bottom: 7px; }
+  .wrong-item p { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.7; }
+  .footer-tip { margin-top: 16px; font-size: 12px; color: #9a9182; text-align: center; }
+  @media (max-width: 520px) {
+    body { padding: 16px 10px 28px; }
+    .card { padding: 20px 16px; border-radius: 18px; }
+    h1 { font-size: 24px; }
+    .grid { grid-template-columns: 1fr; }
+    button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="crumb" href="../">返回法考页面</a>
+    <div class="timer" id="timer">用时 00:00</div>
+  </div>
+
+  <main class="card" id="startPanel">
+    <span class="eyebrow">五分钟 · 边玩边巩固</span>
+    <h1>犯罪心态复习小游戏</h1>
+    <p class="lead">先看四种罪过心态的认识因素和意志因素，再用 8 道情景题判断行为人属于哪种心态。答对加分，答完可以回看错题。</p>
+
+    <section class="grid" aria-label="知识点卡片">
+      <article class="mind">
+        <h3>直接故意</h3>
+        <p>明知自己的行为会发生危害社会的结果，并且希望、追求结果发生。</p>
+        <span class="tagline">意志因素：希望结果发生</span>
+      </article>
+      <article class="mind">
+        <h3>间接故意</h3>
+        <p>明知自己的行为可能发生危害结果，并且放任结果发生，听之任之。</p>
+        <span class="tagline">意志因素：放任结果发生</span>
+      </article>
+      <article class="mind">
+        <h3>过于自信的过失</h3>
+        <p>已经预见结果可能发生，但轻信能够避免；行为人内心并不希望结果出现。</p>
+        <span class="tagline">关键词：已经预见 + 轻信能避免</span>
+      </article>
+      <article class="mind">
+        <h3>疏忽大意的过失</h3>
+        <p>应当预见危害结果可能发生，却因为疏忽大意而没有预见。</p>
+        <span class="tagline">关键词：应当预见 + 没有预见</span>
+      </article>
+    </section>
+
+    <div class="note">补充：意外事件是结果不能预见、也不应预见；不可抗力是由不能抗拒的原因造成损害。二者都缺少刑法上的罪过。</div>
+    <div class="actions">
+      <button class="primary" id="startBtn">开始答题</button>
+      <button class="secondary" id="reviewBtn">先看错题（结束后可用）</button>
+    </div>
+  </main>
+
+  <main class="card hidden" id="quizPanel">
+    <div class="progress-row">
+      <span id="progressText">第 1 / 8 题</span>
+      <span id="scoreText">答对 0 题</span>
+    </div>
+    <div class="bar"><i id="progressBar"></i></div>
+    <div class="scenario" id="scenario"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback hidden" id="feedback"></div>
+    <div class="actions">
+      <button class="primary hidden" id="nextBtn">下一题</button>
+    </div>
+  </main>
+
+  <main class="card hidden" id="resultPanel">
+    <div class="result-head">
+      <span class="eyebrow">答题结束</span>
+      <div class="score" id="finalScore">0 / 8</div>
+      <p class="result-message" id="resultMessage"></p>
+    </div>
+    <div class="wrong-list" id="wrongList"></div>
+    <div class="actions">
+      <button class="primary" id="restartBtn">再来一局</button>
+      <button class="secondary" id="backBtn">返回复习卡片</button>
+    </div>
+  </main>
+
+  <div class="footer-tip">基础复习练习，正式备考以官方教材和真题解析为准。</div>
+</div>
+
+<script>
+(function () {
+  const questions = [
+    {
+      scene: "甲为报复仇人乙，持刀刺向乙的胸部，主观上希望乙死亡。乙被刺成重伤。甲对乙的伤害结果属于哪种心态？",
+      options: ["直接故意", "间接故意", "过于自信的过失", "疏忽大意的过失"],
+      answer: 0,
+      explain: "甲明知行为会造成伤害或死亡，并且积极追求该结果，符合直接故意：明知会发生 + 希望结果发生。"
+    },
+    {
+      scene: "甲为毒死乙，在乙的碗中下毒；甲明知乙的儿子丙可能一同吃饭，仍然没有停止下毒，后来丙中毒身亡。甲对丙死亡的心态是什么？",
+      options: ["直接故意", "间接故意", "过于自信的过失", "意外事件"],
+      answer: 1,
+      explain: "甲明知丙受害的可能性存在，却听之任之、不采取避免措施，属于放任结果发生，即间接故意。"
+    },
+    {
+      scene: "老司机雨天在山路上超速行驶，自认为凭多年驾驶技术不会出事，结果刹车不及撞伤行人。行为人对撞伤结果属于哪种心态？",
+      options: ["直接故意", "间接故意", "过于自信的过失", "疏忽大意的过失"],
+      answer: 2,
+      explain: "行为人已经预见危险可能发生，但轻信凭借技术能够避免，并且不希望事故出现，属于过于自信的过失。"
+    },
+    {
+      scene: "仓库管理员下班离开时忘记锁门，夜间仓库货物被盗。该管理员对货物被盗结果属于哪种心态？",
+      options: ["直接故意", "间接故意", "过于自信的过失", "疏忽大意的过失"],
+      answer: 3,
+      explain: "管理员负有锁门、防范风险的注意义务，应当预见不锁门可能被盗，却因疏忽大意没有预见，属于疏忽大意的过失。"
+    },
+    {
+      scene: "猎人在林边打猎，看到附近有村民走动，仍举枪射击野兔；对村民可能受伤一事持无所谓、听之任之的态度。这种心态属于什么？",
+      options: ["直接故意", "间接故意", "过于自信的过失", "意外事件"],
+      answer: 1,
+      explain: "明知风险可能发生，却不积极追求也不设法避免，而是放任结果出现，属于间接故意。"
+    },
+    {
+      scene: "护士给药前没有核对药品标签，把外用药给患者口服；她本应核对标签却没有做，导致患者出现不良反应。这种心态属于什么？",
+      options: ["直接故意", "间接故意", "过于自信的过失", "疏忽大意的过失"],
+      answer: 3,
+      explain: "护士负有用药核对义务，应当预见错药风险，却因疏忽大意未履行核对，属于疏忽大意的过失。"
+    },
+    {
+      scene: "行为人正常通行时与他人发生轻微碰撞，对方因罕见的先天疾病突发倒地；行为人客观上无法预见这一特殊结果。该情形属于什么？",
+      options: ["直接故意", "间接故意", "疏忽大意的过失", "意外事件"],
+      answer: 3,
+      explain: "结果不能预见、也不应预见，行为人主观上没有罪过，属于意外事件，不构成犯罪故意或犯罪过失。"
+    },
+    {
+      scene: "下列哪一项最能说明间接故意的意志特征？",
+      options: [
+        "轻信自己技术好，一定能避开行人",
+        "明知结果可能发生，对结果听之任之，不采取避免措施",
+        "应当预见而因疏忽没有预见",
+        "希望并追求结果发生"
+      ],
+      answer: 1,
+      explain: "间接故意的核心是放任：明知可能发生，对结果不积极追求，也不主动避免，持听之任之的态度。"
+    }
+  ];
+
+  const startPanel = document.getElementById("startPanel");
+  const quizPanel = document.getElementById("quizPanel");
+  const resultPanel = document.getElementById("resultPanel");
+  const scenario = document.getElementById("scenario");
+  const optionsBox = document.getElementById("options");
+  const feedback = document.getElementById("feedback");
+  const progressText = document.getElementById("progressText");
+  const scoreText = document.getElementById("scoreText");
+  const progressBar = document.getElementById("progressBar");
+  const nextBtn = document.getElementById("nextBtn");
+  const reviewBtn = document.getElementById("reviewBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  const backBtn = document.getElementById("backBtn");
+  const finalScore = document.getElementById("finalScore");
+  const resultMessage = document.getElementById("resultMessage");
+  const wrongList = document.getElementById("wrongList");
+  const timerEl = document.getElementById("timer");
+
+  let current = 0;
+  let correct = 0;
+  let wrong = [];
+  let answered = false;
+  let startTime = null;
+  let timerId = null;
+
+  function show(panel) {
+    startPanel.classList.add("hidden");
+    quizPanel.classList.add("hidden");
+    resultPanel.classList.add("hidden");
+    panel.classList.remove("hidden");
+  }
+
+  function formatTime(ms) {
+    const total = Math.floor(ms / 1000);
+    const m = String(Math.floor(total / 60)).padStart(2, "0");
+    const s = String(total % 60).padStart(2, "0");
+    return m + ":" + s;
+  }
+
+  function startTimer() {
+    if (startTime) return;
+    startTime = Date.now();
+    timerId = setInterval(function () {
+      timerEl.textContent = "用时 " + formatTime(Date.now() - startTime);
+    }, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(timerId);
+    if (startTime) timerEl.textContent = "用时 " + formatTime(Date.now() - startTime);
+  }
+
+  function reset() {
+    current = 0;
+    correct = 0;
+    wrong = [];
+    answered = false;
+    startTime = null;
+    timerEl.textContent = "用时 00:00";
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const q = questions[current];
+    progressText.textContent = "第 " + (current + 1) + " / " + questions.length + " 题";
+    scoreText.textContent = "答对 " + correct + " 题";
+    progressBar.style.width = ((current) / questions.length * 100) + "%";
+    scenario.textContent = q.scene;
+    feedback.classList.add("hidden");
+    nextBtn.classList.add("hidden");
+    optionsBox.innerHTML = "";
+
+    q.options.forEach(function (label, index) {
+      const btn = document.createElement("button");
+      btn.className = "option";
+      btn.type = "button";
+      btn.textContent = label;
+      btn.addEventListener("click", function () { choose(index, btn); });
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function choose(index, btn) {
+    if (answered) return;
+    answered = true;
+    const q = questions[current];
+    const buttons = Array.prototype.slice.call(optionsBox.children);
+    buttons.forEach(function (b, i) {
+      b.disabled = true;
+      if (i === q.answer) b.classList.add("correct");
+      if (i === index && index !== q.answer) b.classList.add("wrong");
+    });
+
+    if (index === q.answer) {
+      correct += 1;
+      feedback.className = "feedback good";
+      feedback.textContent = "答对了。" + q.explain;
+    } else {
+      wrong.push({ scene: q.scene, answer: q.options[q.answer], explain: q.explain });
+      feedback.className = "feedback bad";
+      feedback.textContent = "正确答案：" + q.options[q.answer] + "。" + q.explain;
+    }
+    scoreText.textContent = "答对 " + correct + " 题";
+    nextBtn.classList.remove("hidden");
+  }
+
+  function finish() {
+    stopTimer();
+    progressBar.style.width = "100%";
+    finalScore.textContent = correct + " / " + questions.length;
+    if (correct === questions.length) {
+      resultMessage.textContent = "全对，四种罪过心态的区分已经掌握得很扎实了，可以再回看一遍错题思路。";
+    } else if (correct >= 6) {
+      resultMessage.textContent = "表现不错。重点回看间接故意和过于自信过失的区别：放任结果 vs 轻信能够避免。";
+    } else {
+      resultMessage.textContent = "先复习上方四张心态卡片，尤其注意“认识因素”和“意志因素”分别对应什么，再重做错题。";
+    }
+    wrongList.innerHTML = "";
+    if (wrong.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "wrong-item";
+      empty.innerHTML = "<b>本次没有错题</b><p>可以再练一轮巩固记忆。</p>";
+      wrongList.appendChild(empty);
+    } else {
+      wrong.forEach(function (item) {
+        const box = document.createElement("div");
+        box.className = "wrong-item";
+        const q = document.createElement("b");
+        q.textContent = item.scene;
+        const p = document.createElement("p");
+        p.textContent = "正确心态：" + item.answer + "。" + item.explain;
+        box.appendChild(q);
+        box.appendChild(p);
+        wrongList.appendChild(box);
+      });
+    }
+    show(resultPanel);
+  }
+
+  nextBtn.addEventListener("click", function () {
+    current += 1;
+    if (current >= questions.length) finish();
+    else renderQuestion();
+  });
+
+  startBtn.addEventListener("click", function () {
+    startTimer();
+    show(quizPanel);
+    renderQuestion();
+  });
+
+  reviewBtn.addEventListener("click", function () {
+    if (wrong.length === 0) {
+      resultMessage.textContent = "还没有错题；先完成一轮答题即可查看。";
+      show(resultPanel);
+    } else {
+      show(resultPanel);
+      renderWrongOnly();
+    }
+  });
+
+  function renderWrongOnly() {
+    wrongList.innerHTML = "";
+    wrong.forEach(function (item) {
+      const box = document.createElement("div");
+      box.className = "wrong-item";
+      const q = document.createElement("b");
+      q.textContent = item.scene;
+      const p = document.createElement("p");
+      p.textContent = "正确心态：" + item.answer + "。" + item.explain;
+      box.appendChild(q);
+      box.appendChild(p);
+      wrongList.appendChild(box);
+    });
+  }
+
+  restartBtn.addEventListener("click", function () {
+    reset();
+    show(quizPanel);
+    startTimer();
+  });
+
+  backBtn.addEventListener("click", function () {
+    show(startPanel);
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>
