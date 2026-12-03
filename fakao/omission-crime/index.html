@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法考 · 不作为犯罪练习</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f5f5; color: #222; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .container { max-width: 720px; margin: 0 auto; padding: 24px 16px 40px; }
+  header { margin-bottom: 18px; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  .subtitle { margin: 0; color: #666; font-size: 14px; }
+  .nav { display: flex; gap: 10px; margin: 16px 0; }
+  .nav button { border: 1px solid #ddd; background: #fff; border-radius: 10px; padding: 9px 14px; font: inherit; cursor: pointer; }
+  .nav button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 20px; }
+  .concept-card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .concept-card h3 { margin: 0 0 8px; font-size: 17px; }
+  .concept-ask { color: #333; margin: 8px 0; line-height: 1.7; }
+  .concept-plain { color: #555; margin: 8px 0; line-height: 1.7; }
+  .concept-detail { color: #666; border-top: 1px solid #eee; padding-top: 10px; line-height: 1.7; margin: 0; }
+  .meta { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 14px; color: #555; font-size: 14px; }
+  .scene { font-size: 17px; line-height: 1.8; margin: 0 0 18px; }
+  .options { display: grid; gap: 10px; }
+  .option { width: 100%; text-align: left; border: 1px solid #ddd; background: #fff; border-radius: 10px; padding: 13px 14px; font: inherit; line-height: 1.6; cursor: pointer; }
+  .option:hover:not(:disabled) { border-color: #2563eb; }
+  .option.correct { border-color: #16a34a; color: #16a34a; background: #f0fdf4; }
+  .option.wrong { border-color: #dc2626; color: #dc2626; background: #fef2f2; }
+  .option:disabled { cursor: default; }
+  .feedback { display: none; margin-top: 16px; padding: 14px; border-radius: 10px; line-height: 1.75; font-size: 14px; }
+  .feedback.good { display: block; background: #f0fdf4; color: #16a34a; }
+  .feedback.bad { display: block; background: #fef2f2; color: #dc2626; }
+  .actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { border: 0; border-radius: 10px; padding: 12px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+  .btn.primary { background: #2563eb; color: #fff; }
+  .btn.secondary { background: #f3f4f6; color: #222; }
+  .hidden { display: none !important; }
+  .result { text-align: center; padding: 30px 10px; }
+  .result h2 { margin: 0 0 10px; }
+  .result p { color: #555; }
+  .wrong-item { border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .wrong-item .scene { margin: 8px 0; }
+  .answer { color: #16a34a; font-weight: 700; margin: 8px 0; }
+  .explain { color: #555; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>法考 · 不作为犯罪练习</h1>
+    <p class="subtitle" id="subtitle">先看知识卡，再做不作为犯罪选择题</p>
+  </header>
+  <div class="nav">
+    <button id="learnBtn" class="active">知识卡</button>
+    <button id="quizBtn">练习题</button>
+    <button id="wrongBtn">错题本 <span id="wrongBadge">0</span></button>
+  </div>
+  <main id="view" class="card"></main>
+</div>
+<script>
+(function () {
+  const questions = [
+    {
+      concept: "法律明文规定的义务",
+      stars: 2,
+      scene: "甲是未成年子女的父亲，有稳定收入，离婚后既不支付抚养费，也不照护子女，导致子女缺少基本生活保障。甲的行为可能属于？",
+      options: ["不作为犯罪（不履行法定抚养义务）", "作为犯罪", "意外事件", "不构成犯罪"],
+      answer: 0,
+      explain: "父母对未成年子女的抚养义务不因离婚而免除；甲负有法律明文规定的抚养义务，且有能力履行而拒绝履行，情节恶劣时可成立不作为犯罪。",
+      tip: "人话：父母该养、能养，却拒不养。"
+    },
+    {
+      concept: "道德义务不等于刑法义务",
+      stars: 2,
+      scene: "乙在公园湖边看见一名陌生儿童落水呼救，乙会游泳，但担心麻烦没有下水，也没有呼救，儿童溺亡。乙通常属于？",
+      options: ["负有刑法救助义务的不作为犯罪", "不承担刑法上的不作为犯罪责任", "作为的故意杀人罪", "过失致人死亡罪"],
+      answer: 1,
+      explain: "乙与儿童之间不存在监护、照护、职务、合同或先行危险关系；路人对陌生人的救助一般属于道德义务，不当然产生刑法作为义务。",
+      tip: "人话：道德上该救，不等于刑法上必须救。"
+    },
+    {
+      concept: "职务或业务要求的义务",
+      stars: 2,
+      scene: "丙是游泳馆值班救生员，发现游客溺水后先去接私人电话，没有及时施救，游客溺水身亡。丙的行为属于？",
+      options: ["职务业务要求产生作为义务的不作为犯罪", "仅违反单位纪律，刑法上无罪", "作为犯罪", "意外事件"],
+      answer: 0,
+      explain: "救生员的岗位职责要求其在游客遇险时及时救助；丙基于职务业务负有作为义务，有能力履行却未履行，可成立不作为犯罪。",
+      tip: "人话：岗位职责要求救人，当班时不能撒手不管。"
+    },
+    {
+      concept: "先行行为引发救助义务",
+      stars: 3,
+      scene: "丁带邻居家儿童到河边玩耍，儿童不慎落水；丁距离最近、水性良好，却因害怕承担责任离开现场，儿童溺亡。丁的行为属于？",
+      options: ["先行行为引发救助义务的不作为犯罪", "儿童自陷风险，丁完全无罪", "作为犯罪", "仅民事违约，不涉及刑法义务"],
+      answer: 0,
+      explain: "丁主动将儿童带离原有环境并纳入自己照护范围，儿童落水后的危险与该先行照护行为相关；丁有能力救助而离开，产生刑法上的救助义务。",
+      tip: "人话：是你带出来的孩子，遇险后不能一走了之。"
+    },
+    {
+      concept: "法律行为引起的义务",
+      stars: 2,
+      scene: "戊与雇主签订保姆协议，负责照看婴儿；在照护期间，戊故意不给婴儿喂奶，也不寻求他人帮助，致婴儿严重营养不良。戊的行为属于？",
+      options: ["合同委托行为产生作为义务的不作为犯罪", "雇主自己照顾不周，保姆无罪", "作为犯罪", "仅违反家政服务合同，不产生刑法义务"],
+      answer: 0,
+      explain: "保姆基于委托合同承担婴儿照护职责，由此产生喂食、看护等作为义务；有能力履行而故意不履行，达到犯罪程度时可成立不作为犯罪。",
+      tip: "人话：答应照看孩子，就不能置之不理。"
+    },
+    {
+      concept: "先行行为引发救助义务",
+      stars: 3,
+      scene: "己骑车不慎撞伤行人庚，庚倒在车流较多的道路上；己能够呼叫救助或将庚移到安全地带，却担心被追责直接离开，庚随后被其他车辆撞伤。己的行为属于？",
+      options: ["先前肇事行为引发救助义务的不作为犯罪", "只承担交通事故民事责任，不产生后续救助义务", "作为的故意伤害罪", "正当防卫"],
+      answer: 0,
+      explain: "己的先前行为使庚处于道路车流危险之中，依法负有救助、排除危险的义务；己能履行却逃离，不救助与后续重伤结果具有关联，可评价为不作为犯罪。",
+      tip: "人话：自己撞出来的危险，必须负责把人救下来。"
+    },
+    {
+      concept: "履行能力",
+      stars: 3,
+      scene: "辛在山路看见他人坠崖受伤，辛本人双腿受伤行动困难，也没有通讯工具，无法把伤者移离危险处；伤者后因失血过多死亡。关于辛的不作为，下列判断正确的是？",
+      options: ["因缺乏履行能力，通常不成立不作为犯罪", "只要结果死亡，就一定成立不作为故意杀人罪", "路人对所有伤者都负有刑法强制救助义务", "不救助一律构成遗弃罪"],
+      answer: 0,
+      explain: "不作为犯罪要求行为人具有履行作为义务的能力；辛客观上受行动和通讯条件限制，无法实施有效救助，缺少履行可能性，通常不能认定为不作为犯罪。",
+      tip: "人话：想救但客观上救不了，不能硬按犯罪处理。"
+    },
+    {
+      concept: "纯正不作为犯",
+      stars: 2,
+      scene: "关于遗弃罪的犯罪形式，下列哪一项说法正确？",
+      options: ["遗弃罪是典型的纯正不作为犯", "遗弃罪只能由作为构成", "遗弃罪不要求行为人负有扶养义务", "遗弃罪一定等于故意杀人罪"],
+      answer: 0,
+      explain: "纯正不作为犯是刑法分则明文规定只能由不作为构成的犯罪；遗弃罪表现为负有扶养义务者拒绝履行扶养义务，属于纯正不作为犯。",
+      tip: "人话：法条本身就把“该养不养”规定成犯罪。"
+    },
+    {
+      concept: "不纯正不作为犯",
+      stars: 3,
+      scene: "母亲对婴儿负有抚养义务，在婴儿无人照看、缺乏食物面临死亡危险时，长期不喂养、不求助，最终婴儿死亡。该母亲以不作为方式实现了通常可由作为实施的杀人结果，属于？",
+      options: ["不纯正不作为犯", "纯正不作为犯", "作为犯", "不可罚的意外事件"],
+      answer: 0,
+      explain: "故意杀人罪通常可由作为方式实施；负有义务者以不喂养、不救助的不作为导致死亡结果，并与作为杀人具有等价性时，属于不纯正不作为犯。",
+      tip: "人话：通常是“主动下手”的罪，这次靠该救不救完成。"
+    },
+    {
+      concept: "成立条件综合判断",
+      stars: 3,
+      scene: "下列哪一项最符合不作为犯罪的成立条件？",
+      options: ["负有特定作为义务，有能力履行而不履行，不履行与危害结果存在因果关系，且与作为具有等价性", "只要看到他人遇险，就必然成立不作为犯罪", "行为人没有主观动作，就一律属于不作为犯罪", "只要危害结果发生，路人不救助都构成故意杀人罪"],
+      answer: 0,
+      explain: "不作为犯罪不是简单“没动手”，而是在义务、能力、不履行、因果关系和等价性都齐备时，才可能成立；普通道德义务和无法履行的情形不能入罪。",
+      tip: "人话：先查义务和能力，再看不救和结果有没有关系。"
+    }
+  ];
+
+  const concepts = [
+    {
+      title: "什么是不作为犯罪",
+      ask: "刑法要求行为人实施某种积极行为，行为人有能力履行却不履行，属于什么犯罪？",
+      plain: "不是动作上完全空白，而是没有履行法律要求的特定救助、抚养或照护行为。",
+      detail: "判断起点：法益面临危险，行为人负有防止结果发生的作为义务；义务来源、履行能力、因果关系和等价性缺一不可。"
+    },
+    {
+      title: "作为义务的四个来源",
+      ask: "哪些情况会产生刑法上的救助、抚养或照护义务？",
+      plain: "法律规定、职务业务、合同或委托等法律行为、自己先前行为制造危险。",
+      detail: "①法律明文规定，如父母对未成年子女的抚养；②职务或业务要求，如值班医生、救生员、消防员；③法律行为引起，如保姆、受托照护；④先行行为使法益陷入危险，行为人负有排除或救助义务。普通路人对陌生人的道德救助义务，通常不构成刑法作为义务。"
+    },
+    {
+      title: "不作为犯罪的成立条件",
+      ask: "判断是否成立不作为犯罪，要核对哪些条件？",
+      plain: "有义务、能履行、没履行、结果与不履行有关，且不作为达到相应作为犯罪的危害程度。",
+      detail: "1 行为人负有特定作为义务；2 具有履行能力；3 未履行义务；4 不履行与危害结果之间具有因果关系；5 不作为与作为方式具有等价性。如果行为人客观上无法救助，或者即使救助也不能避免结果，就不能成立不作为犯罪。"
+    },
+    {
+      title: "纯正与不纯正不作为犯",
+      ask: "纯正不作为犯和不纯正不作为犯怎么区分？",
+      plain: "纯正：分则只能由不作为构成；不纯正：通常由作为构成，这次由不作为实现。",
+      detail: "遗弃罪是典型纯正不作为犯；负有义务者不救助、不喂养致被害人死亡，可以按不作为的故意杀人罪评价，属于不纯正不作为犯。"
+    },
+    {
+      title: "常见易混判断",
+      ask: "看到危险不救，是否一定构成犯罪？",
+      plain: "不一定；只有存在刑法上的作为义务，且其他条件齐备，才可能成立不作为犯罪。",
+      detail: "路人对无照护关系的陌生人落水，一般只涉及道德评价；先制造危险、承担照护职责，或者法律、职务已经设定义务的人，不能以“没人强迫我动手”为由免责。"
+    }
+  ];
+
+  const storageKey = "fakao-omission-crime";
+  const store = {
+    get(key, fallback) {
+      try { const raw = localStorage.getItem(storageKey + '-' + key); return raw === null ? fallback : JSON.parse(raw); } catch (e) { return fallback; }
+    },
+    set(key, value) { try { localStorage.setItem(storageKey + '-' + key, JSON.stringify(value)); } catch (e) {} }
+  };
+  const state = { view: 'learn', source: questions.slice(), current: 0, answered: false, correctCount: 0, wrong: store.get('wrong', []) };
+  const viewEl = document.getElementById('view');
+  const subtitleEl = document.getElementById('subtitle');
+  const badgeEl = document.getElementById('wrongBadge');
+  const labels = 'ABCD';
+
+  function escape(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+  }
+  function persist() { store.set('wrong', state.wrong); }
+  function updateBadge() { badgeEl.textContent = state.wrong.length; }
+
+  function switchView(view) {
+    state.view = view;
+    document.getElementById('learnBtn').classList.toggle('active', view === 'learn');
+    document.getElementById('quizBtn').classList.toggle('active', view === 'quiz');
+    document.getElementById('wrongBtn').classList.toggle('active', view === 'wrong');
+    subtitleEl.textContent = view === 'learn' ? '先看知识点，再开始练习' : view === 'quiz' ? '不作为犯罪选择题：先看概念，再做题' : '只看之前答错的题';
+    render();
+  }
+
+  function startQuiz(source) {
+    state.source = source;
+    state.current = 0;
+    state.answered = false;
+    state.correctCount = 0;
+    switchView('quiz');
+  }
+
+  function render() {
+    updateBadge();
+    if (state.view === 'learn') renderLearn();
+    else if (state.view === 'quiz') renderQuestion();
+    else renderWrong();
+  }
+
+  function renderLearn() {
+    viewEl.innerHTML = concepts.map(card => `
+      <article class="concept-card">
+        <h3>${escape(card.title)}</h3>
+        <p class="concept-ask">${escape(card.ask)}</p>
+        <p class="concept-plain">${escape(card.plain)}</p>
+        <p class="concept-detail">${escape(card.detail)}</p>
+      </article>`).join('') + `
+      <div class="actions"><button class="btn primary" id="startBtn">看完知识点，开始练习</button></div>`;
+    document.getElementById('startBtn').addEventListener('click', () => startQuiz(questions.slice()));
+  }
+
+  function renderQuestion() {
+    const q = state.source[state.current];
+    const total = state.source.length;
+    const tag = q.section || q.concept || '';
+    viewEl.innerHTML = `
+      <div class="meta"><span>第 ${state.current + 1} / ${total} 题</span><span>${escape(tag)}</span></div>
+      <p class="scene">${escape(q.scene)}</p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions"><button class="btn primary hidden" id="nextBtn">下一题</button></div>`;
+    const optionsBox = document.getElementById('options');
+    q.options.forEach((label, index) => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      btn.innerHTML = `<b>${labels[index]}</b> ${escape(label)}`;
+      btn.addEventListener('click', () => choose(index));
+      optionsBox.appendChild(btn);
+    });
+    document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+  }
+
+  function choose(index) {
+    if (state.answered) return;
+    state.answered = true;
+    const q = state.source[state.current];
+    const buttons = Array.prototype.slice.call(document.getElementById('options').children);
+    buttons.forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === q.answer) btn.classList.add('correct');
+      if (i === index && index !== q.answer) btn.classList.add('wrong');
+    });
+    const feedback = document.getElementById('feedback');
+    const correct = index === q.answer;
+    if (correct) {
+      state.correctCount += 1;
+      feedback.className = 'feedback good';
+      feedback.textContent = '答对了。' + q.explain + ' ' + q.tip;
+    } else {
+      addWrong(q);
+      feedback.className = 'feedback bad';
+      feedback.textContent = '正确答案：' + labels[q.answer] + ' ' + q.options[q.answer] + '。' + q.explain + ' ' + q.tip;
+    }
+    document.getElementById('nextBtn').classList.remove('hidden');
+  }
+
+  function addWrong(q) {
+    if (!state.wrong.some(item => item.scene === q.scene)) state.wrong.push(q);
+    persist();
+  }
+
+  function nextQuestion() {
+    state.current += 1;
+    if (state.current >= state.source.length) { finishQuiz(); return; }
+    state.answered = false;
+    renderQuestion();
+  }
+
+  function finishQuiz() {
+    viewEl.innerHTML = `
+      <section class="result">
+        <h2>练习完成</h2>
+        <p>答对 ${state.correctCount} / ${state.source.length} 题</p>
+        <div class="actions" style="justify-content:center">
+          <button class="btn primary" id="replayBtn">再练一次</button>
+          <button class="btn secondary" id="wrongBtn2">查看错题</button>
+        </div>
+      </section>`;
+    document.getElementById('replayBtn').addEventListener('click', () => startQuiz(questions.slice()));
+    document.getElementById('wrongBtn2').addEventListener('click', () => switchView('wrong'));
+  }
+
+  function renderWrong() {
+    if (state.wrong.length === 0) {
+      viewEl.innerHTML = `<section class="result"><h2>错题本为空</h2><p>答错的题会自动保存在这里。</p><div class="actions" style="justify-content:center"><button class="btn primary" id="backBtn">返回知识卡</button></div></section>`;
+      document.getElementById('backBtn').addEventListener('click', () => switchView('learn'));
+      return;
+    }
+    viewEl.innerHTML = `
+      <div class="meta"><span>错题 ${state.wrong.length} 道</span><button class="btn secondary" id="clearBtn">清空</button></div>
+      <div id="wrongList">${state.wrong.map(q => `
+        <article class="wrong-item">
+          <p class="scene">${escape(q.scene)}</p>
+          <div class="answer">正确答案：${labels[q.answer]} ${escape(q.options[q.answer])}</div>
+          <p class="explain">${escape(q.explain)} ${escape(q.tip)}</p>
+        </article>`).join('')}</div>
+      <div class="actions"><button class="btn primary" id="retryBtn">重练错题</button></div>`;
+    document.getElementById('clearBtn').addEventListener('click', () => { state.wrong = []; persist(); renderWrong(); });
+    document.getElementById('retryBtn').addEventListener('click', () => startQuiz(state.wrong.slice()));
+  }
+
+  document.getElementById('learnBtn').addEventListener('click', () => switchView('learn'));
+  document.getElementById('quizBtn').addEventListener('click', () => switchView('quiz'));
+  document.getElementById('wrongBtn').addEventListener('click', () => switchView('wrong'));
+  persist();
+  render();
+})();
+</script>
+</body>
+</html>
