@@ -8,6 +8,7 @@
 - `fakao/` —— 法考（给对象复习用）：https://madawude21.github.io/pages/fakao/
 - `english/` —— 英语（自己学英语用）：https://madawude21.github.io/pages/english/
 - `colleague/` —— 同事页面（说明、进度、表格类）：https://madawude21.github.io/pages/colleague/
+- `vegetable/` —— 蔬菜大棚产出看板（月度明细、种植结构、年度品种价值）：https://madawude21.github.io/pages/vegetable/
 
 每个目录里有一个 `index.html`，改它就是改那个页面。
 以后要加新页面，直接跟我说「做一个XX页面放公开库」，我建好并把链接发给你。
