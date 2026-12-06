@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>蔬菜大棚看板</title>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   --paper:#FFFDF6; --ink:#33422B; --sub:#6B8064;
@@ -32,17 +32,14 @@ body{
 
 /* ===== 顶部 ===== */
 header{display:flex;align-items:center;gap:clamp(10px,1vw,18px)}
-.logo{width:clamp(40px,3.6vw,62px);height:clamp(40px,3.6vw,62px);flex:0 0 auto;animation:floatY 3s ease-in-out infinite}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.logo{width:clamp(40px,3.6vw,62px);height:clamp(40px,3.6vw,62px);flex:0 0 auto}
+50%{transform:translateY(-7px)}}
 .titles{display:flex;flex-direction:column;gap:4px}
 header h1{font-size:clamp(20px,2.3vw,32px);font-weight:900;letter-spacing:.05em;color:var(--green-d);
   text-shadow:3px 3px 0 #FFE8A3,-2px -2px 0 #fff,6px 6px 0 rgba(46,125,50,.12)}
 .wave{width:clamp(160px,18vw,260px);height:12px}
 .deco{margin-left:auto;display:flex;gap:clamp(8px,.8vw,12px);align-items:center}
-.deco svg{width:clamp(24px,2.4vw,34px);height:clamp(24px,2.4vw,34px);animation:floatY 3s ease-in-out infinite}
-.deco svg:nth-child(2){animation-delay:.5s}
-.deco svg:nth-child(3){animation-delay:1s}
-.deco svg:nth-child(4){animation-delay:1.5s}
+.deco svg{width:clamp(24px,2.4vw,34px);height:clamp(24px,2.4vw,34px)}
 
 /* ===== 主体三栏 ===== */
 main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(10px,1vw,16px);min-height:0}
@@ -69,8 +66,8 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(10px,1
 .chead .csum{width:100%;font-size:clamp(10px,.9vw,12.5px);color:var(--sub)}
 .chead .csum b{color:var(--green-d)}
 .mlist{display:flex;flex-direction:column;gap:clamp(7px,.8vw,11px);flex:1;justify-content:flex-start;min-height:0}
-.mrow{display:grid;grid-template-columns:clamp(22px,1.9vw,28px) 1fr clamp(58px,5.5vw,74px);align-items:center;gap:clamp(6px,.8vw,10px);font-size:clamp(11px,1vw,13.5px);line-height:1.1}
-.mrow .pic{width:clamp(22px,1.9vw,28px);height:clamp(22px,1.9vw,28px)}
+.mrow{display:grid;grid-template-columns:clamp(28px,2.3vw,34px) 1fr clamp(58px,5.5vw,74px);align-items:center;gap:clamp(6px,.8vw,10px);font-size:clamp(11px,1vw,13.5px);line-height:1.1}
+.mrow .pic{width:clamp(28px,2.3vw,34px);height:clamp(28px,2.3vw,34px);object-fit:contain;display:block}
 .mrow .mn{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mrow .mv{text-align:right;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
 .mrow .mv small{color:var(--sub);font-weight:600;font-size:.82em;margin-left:2px}
@@ -80,14 +77,14 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(10px,1
 .donut-wrap svg{flex:0 0 auto;width:clamp(140px,17vw,220px);height:auto}
 .legend{display:flex;flex-direction:column;gap:clamp(10px,1.4vw,18px);flex:1;justify-content:space-around;width:100%}
 .legend .li{display:flex;align-items:center;gap:12px;font-size:clamp(12px,1.15vw,15px);white-space:nowrap;background:#F4FAF1;border:2px dashed #C9DFBC;border-radius:16px;padding:clamp(10px,1.2vw,16px) clamp(12px,1.3vw,18px);width:100%}
-.legend .li .pic{width:clamp(22px,1.9vw,30px);height:clamp(22px,1.9vw,30px);flex:0 0 auto}
+.legend .li .pic{width:clamp(28px,2.3vw,36px);height:clamp(28px,2.3vw,36px);flex:0 0 auto;object-fit:contain;display:block}
 .legend .li b{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
 .legend .li span{color:var(--sub);white-space:nowrap}
 
 /* 品种条形 */
 .variety{display:flex;flex-direction:column;gap:clamp(10px,1vw,16px);flex:1;justify-content:space-between}
-.vrow{flex:1 1 auto;display:grid;grid-template-columns:clamp(28px,2.4vw,38px) clamp(96px,11vw,132px) 1fr clamp(50px,5vw,66px);align-items:center;gap:clamp(8px,1vw,14px);font-size:clamp(12px,1.1vw,14.5px)}
-.vrow .pic{width:clamp(26px,2.6vw,34px);height:clamp(26px,2.6vw,34px)}
+.vrow{flex:1 1 auto;display:grid;grid-template-columns:clamp(32px,3vw,40px) clamp(96px,11vw,132px) 1fr clamp(50px,5vw,66px);align-items:center;gap:clamp(8px,1vw,14px);font-size:clamp(12px,1.1vw,14.5px)}
+.vrow .pic{width:clamp(32px,3vw,40px);height:clamp(32px,3vw,40px);object-fit:contain;display:block}
 .vrow .vn{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 .vtrack{height:clamp(13px,1.5vw,18px);background:#F1F6EC;border:2px dashed #C9DFBC;border-radius:10px;overflow:hidden}
 .vfill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--green),var(--green-l));width:0;transition:width 1.3s cubic-bezier(.34,1.56,.64,1)}
@@ -133,274 +130,267 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(10px,1
 </head>
 <body>
 <div class="wrap">
+<!-- 背景装饰：云 / 藤蔓 / 星星 -->
+<div class="bg">
+<svg fill="none" height="60" style="top:64px;left:180px" viewbox="0 0 150 60" width="150">
+<ellipse cx="50" cy="38" fill="#fff" rx="34" ry="18"></ellipse><ellipse cx="88" cy="32" fill="#fff" rx="28" ry="16"></ellipse><ellipse cx="112" cy="40" fill="#fff" rx="24" ry="14"></ellipse>
+</svg>
+<svg fill="none" height="120" style="bottom:10px;right:24px" viewbox="0 0 180 120" width="180">
+<path d="M10 110C50 90 70 60 160 30" stroke="#95D5B2" stroke-dasharray="1 0" stroke-linecap="round" stroke-width="3"></path>
+<path d="M60 88C52 78 54 68 64 64C72 72 70 82 60 88Z" fill="#74C69D"></path>
+<path d="M100 66C94 56 98 46 108 44C114 54 110 64 100 66Z" fill="#95D5B2"></path>
+<path d="M138 44C134 36 138 28 146 26C150 34 146 42 138 44Z" fill="#74C69D"></path>
+</svg>
+<svg fill="#FFC93C" height="30" style="top:150px;right:300px" viewbox="0 0 24 24" width="30"><path d="M12 2l2.4 6.9L21 9.6l-5.3 4.6L17.3 21 12 17 6.7 21l1.6-6.8L3 9.6l6.6-.7Z"></path></svg>
+<svg fill="#F8A5A5" height="26" style="bottom:150px;left:260px" viewbox="0 0 24 24" width="26"><path d="M12 2l2.4 6.9L21 9.6l-5.3 4.6L17.3 21 12 17 6.7 21l1.6-6.8L3 9.6l6.6-.7Z"></path></svg>
+</div>
+<!-- 顶部 -->
+<header>
+<svg class="logo" fill="none" viewbox="0 0 80 80">
+<path d="M10 66V36C10 22 22 12 40 12C58 12 70 22 70 36V66Z" fill="#D8F3DC" stroke="#4CAF50" stroke-linejoin="round" stroke-width="3"></path>
+<path d="M40 12V66" stroke="#4CAF50" stroke-dasharray="4 4" stroke-width="2"></path>
+<circle cx="28" cy="48" fill="#EF6C57" r="8"></circle>
+<path d="M28 40C26 38 24 38 23 39C25 40 26 40.5 28 41C30 40.5 31 40 33 39C32 38 30 38 28 40Z" fill="#4CAF50"></path>
 
-  <!-- 背景装饰：云 / 藤蔓 / 星星 -->
-  <div class="bg">
-    <svg style="top:64px;left:180px" width="150" height="60" viewBox="0 0 150 60" fill="none">
-      <ellipse cx="50" cy="38" rx="34" ry="18" fill="#fff"/><ellipse cx="88" cy="32" rx="28" ry="16" fill="#fff"/><ellipse cx="112" cy="40" rx="24" ry="14" fill="#fff"/>
-    </svg>
-    <svg style="bottom:10px;right:24px" width="180" height="120" viewBox="0 0 180 120" fill="none">
-      <path d="M10 110C50 90 70 60 160 30" stroke="#95D5B2" stroke-width="3" stroke-dasharray="1 0" stroke-linecap="round"/>
-      <path d="M60 88C52 78 54 68 64 64C72 72 70 82 60 88Z" fill="#74C69D"/>
-      <path d="M100 66C94 56 98 46 108 44C114 54 110 64 100 66Z" fill="#95D5B2"/>
-      <path d="M138 44C134 36 138 28 146 26C150 34 146 42 138 44Z" fill="#74C69D"/>
-    </svg>
-    <svg style="top:150px;right:300px" width="30" height="30" viewBox="0 0 24 24" fill="#FFC93C"><path d="M12 2l2.4 6.9L21 9.6l-5.3 4.6L17.3 21 12 17 6.7 21l1.6-6.8L3 9.6l6.6-.7Z"/></svg>
-    <svg style="bottom:150px;left:260px" width="26" height="26" viewBox="0 0 24 24" fill="#F8A5A5"><path d="M12 2l2.4 6.9L21 9.6l-5.3 4.6L17.3 21 12 17 6.7 21l1.6-6.8L3 9.6l6.6-.7Z"/></svg>
-  </div>
 
-  <!-- 顶部 -->
-  <header>
-    <svg class="logo" viewBox="0 0 80 80" fill="none">
-      <path d="M10 66V36C10 22 22 12 40 12C58 12 70 22 70 36V66Z" fill="#D8F3DC" stroke="#4CAF50" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M40 12V66" stroke="#4CAF50" stroke-width="2" stroke-dasharray="4 4"/>
-      <circle cx="28" cy="48" r="8" fill="#EF6C57"/>
-      <path d="M28 40C26 38 24 38 23 39C25 40 26 40.5 28 41C30 40.5 31 40 33 39C32 38 30 38 28 40Z" fill="#4CAF50"/>
-      <circle cx="25.5" cy="48" r="1.2" fill="#3A3A3A"/><circle cx="30.5" cy="48" r="1.2" fill="#3A3A3A"/>
-      <circle cx="24" cy="50.5" r="1.3" fill="#FFB3A0" opacity=".8"/><circle cx="32" cy="50.5" r="1.3" fill="#FFB3A0" opacity=".8"/>
-      <path d="M26.5 51.5Q28 52.5 29.5 51.5" stroke="#3A3A3A" stroke-width="1" fill="none" stroke-linecap="round"/>
-      <path d="M50 58C46 52 47 45 50 42C53 45 54 52 50 58Z" fill="#95D5B2"/>
-      <path d="M18 66H62" stroke="#4CAF50" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-    <div class="titles">
-      <h1>蔬菜大棚看板</h1>
-      <svg class="wave" viewBox="0 0 340 14" fill="none">
-        <path d="M2 8 Q22 2 42 8 T82 8 T122 8 T162 8 T202 8 T242 8 T282 8 T338 8" stroke="#4CAF50" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div class="deco">
-      <svg viewBox="0 0 48 48" fill="none"><path d="M24 5l5 12.6L42 19l-9.5 8.6L35 41 24 34 13 41l2.5-13.4L6 19l13-1.4Z" fill="#FFC93C" stroke="#E8A93B" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <svg viewBox="0 0 48 48" fill="none"><path d="M24 40S10 31 7.5 21.5A8 8 0 0 1 24 13a8 8 0 0 1 16.5 8.5C38 31 24 40 24 40Z" fill="#EF6C57" stroke="#D9533F" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="20" r="11" fill="#B79CED"/><path d="M24 31v8M19 39h10" stroke="#B79CED" stroke-width="2" stroke-linecap="round"/></svg>
-      <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="27" r="12" fill="#EF6C57"/><path d="M24 15C21 12 18 12 16 14C19 15 21 16 24 17C27 16 29 15 32 14C30 12 27 12 24 15Z" fill="#4CAF50"/><circle cx="20.5" cy="27" r="1.6" fill="#3A3A3A"/><circle cx="27.5" cy="27" r="1.6" fill="#3A3A3A"/></svg>
-    </div>
-  </header>
 
-  <main>
-    <!-- 左：30畦种植结构 -->
-    <div class="col">
-      <div class="card" style="--c:#7FB8D9;flex:1">
-        <svg class="corner tl" viewBox="0 0 24 24" fill="none"><path d="M12 4C7 8 6 13 12 20C18 13 17 8 12 4Z" fill="#95D5B2"/></svg>
-        <h3>
-          <svg class="ico" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#EAF7EC"/><path d="M12 3A9 9 0 0 1 21 12H12Z" fill="#4CAF50"/></svg>
+<path d="M50 58C46 52 47 45 50 42C53 45 54 52 50 58Z" fill="#95D5B2"></path>
+<path d="M18 66H62" stroke="#4CAF50" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="titles">
+<h1>蔬菜大棚看板</h1>
+<svg class="wave" fill="none" viewbox="0 0 340 14">
+<path d="M2 8 Q22 2 42 8 T82 8 T122 8 T162 8 T202 8 T242 8 T282 8 T338 8" stroke="#4CAF50" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<div class="deco">
+<svg fill="none" viewbox="0 0 48 48"><path d="M24 5l5 12.6L42 19l-9.5 8.6L35 41 24 34 13 41l2.5-13.4L6 19l13-1.4Z" fill="#FFC93C" stroke="#E8A93B" stroke-linejoin="round" stroke-width="1.6"></path></svg>
+<svg fill="none" viewbox="0 0 48 48"><path d="M24 40S10 31 7.5 21.5A8 8 0 0 1 24 13a8 8 0 0 1 16.5 8.5C38 31 24 40 24 40Z" fill="#EF6C57" stroke="#D9533F" stroke-linejoin="round" stroke-width="1.6"></path></svg>
+<svg fill="none" viewbox="0 0 48 48"><circle cx="24" cy="20" fill="#B79CED" r="11"></circle><path d="M24 31v8M19 39h10" stroke="#B79CED" stroke-linecap="round" stroke-width="2"></path></svg>
+<svg fill="none" viewbox="0 0 48 48"><circle cx="24" cy="27" fill="#EF6C57" r="12"></circle><path d="M24 15C21 12 18 12 16 14C19 15 21 16 24 17C27 16 29 15 32 14C30 12 27 12 24 15Z" fill="#4CAF50"></path></svg>
+</div>
+</header>
+<main>
+<!-- 左：30畦种植结构 -->
+<div class="col">
+<div class="card" style="--c:#7FB8D9;flex:1">
+<svg class="corner tl" fill="none" viewbox="0 0 24 24"><path d="M12 4C7 8 6 13 12 20C18 13 17 8 12 4Z" fill="#95D5B2"></path></svg>
+<h3>
+<svg class="ico" fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#EAF7EC" r="9"></circle><path d="M12 3A9 9 0 0 1 21 12H12Z" fill="#4CAF50"></path></svg>
           30 畦种植结构
           <span class="tag">布局</span>
-        </h3>
-        <div class="donut-wrap">
-          <svg viewBox="0 0 240 240" role="img" aria-label="30畦结构环形图">
-            <circle cx="120" cy="120" r="104" fill="none" stroke="#DCE9D2" stroke-width="2" stroke-dasharray="6 7"/>
-            <path d="M120,25 A95,95 0 1 1 37.73,167.5 L69.77,149 A58,58 0 1 0 120,62 Z" fill="#95D5B2" stroke="#fff" stroke-width="3"/>
-            <path d="M37.73,167.5 A95,95 0 0 1 37.73,72.5 L69.77,91 A58,58 0 0 0 69.77,149 Z" fill="#F4A261" stroke="#fff" stroke-width="3"/>
-            <path d="M37.73,72.5 A95,95 0 0 1 100.25,27.08 L107.94,63.27 A58,58 0 0 0 69.77,91 Z" fill="#5FA8D3" stroke="#fff" stroke-width="3"/>
-            <path d="M100.25,27.08 A95,95 0 0 1 120,25 L120,62 A58,58 0 0 0 107.94,63.27 Z" fill="#FFC93C" stroke="#fff" stroke-width="3"/>
-            <text x="120" y="116" text-anchor="middle" font-size="24" font-weight="900" fill="#33422B">30畦</text>
-            <text x="120" y="138" text-anchor="middle" font-size="12" fill="#6B8064">总数</text>
-          </svg>
-          <div class="legend">
-            <div class="li">
-              <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 4C7 8 6 13 12 20C18 13 17 8 12 4Z" fill="#95D5B2"/></svg>
+</h3>
+<div class="donut-wrap">
+<svg aria-label="30畦结构环形图" role="img" viewbox="0 0 240 240">
+<circle cx="120" cy="120" fill="none" r="104" stroke="#DCE9D2" stroke-dasharray="6 7" stroke-width="2"></circle>
+<path d="M120,25 A95,95 0 1 1 37.73,167.5 L69.77,149 A58,58 0 1 0 120,62 Z" fill="#95D5B2" stroke="#fff" stroke-width="3"></path>
+<path d="M37.73,167.5 A95,95 0 0 1 37.73,72.5 L69.77,91 A58,58 0 0 0 69.77,149 Z" fill="#F4A261" stroke="#fff" stroke-width="3"></path>
+<path d="M37.73,72.5 A95,95 0 0 1 100.25,27.08 L107.94,63.27 A58,58 0 0 0 69.77,91 Z" fill="#5FA8D3" stroke="#fff" stroke-width="3"></path>
+<path d="M100.25,27.08 A95,95 0 0 1 120,25 L120,62 A58,58 0 0 0 107.94,63.27 Z" fill="#FFC93C" stroke="#fff" stroke-width="3"></path>
+<text fill="#33422B" font-size="24" font-weight="900" text-anchor="middle" x="120" y="116">30畦</text>
+<text fill="#6B8064" font-size="12" text-anchor="middle" x="120" y="138">总数</text>
+</svg>
+<div class="legend">
+<div class="li">
+<img alt="快生叶菜 20 畦 66.7%" class="pic" src="assets/youcai.png"/>
               快生叶菜 <b>20 畦</b><span>66.7%</span>
-            </div>
-            <div class="li">
-              <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 8C9 11 8 16 12 20C16 16 15 11 12 8Z" fill="#F4A261"/><path d="M12 8C11 5 9 4 7 4M12 8C13 5 15 4 17 4" stroke="#95D5B2" stroke-width="1.6" stroke-linecap="round"/></svg>
+</div>
+<div class="li">
+<img alt="根茎/耐寒 5 畦 16.7%" class="pic" src="assets/huluobo.png"/>
               根茎/耐寒 <b>5 畦</b><span>16.7%</span>
-            </div>
-            <div class="li">
-              <svg class="pic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="6" fill="#5FA8D3"/><path d="M12 7C10 5 8 5 7 6C9 7 10 7.5 12 8C14 7.5 15 7 17 6C16 5 14 5 12 7Z" fill="#4CAF50"/></svg>
+</div>
+<div class="li">
+<img alt="喜温果菜 4 畦 13.3%" class="pic" src="assets/xihongshi.png"/>
               喜温果菜 <b>4 畦</b><span>13.3%</span>
-            </div>
-            <div class="li">
-              <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M9 20V11C9 8 10 6 12 5C14 6 15 8 15 11V20Z" fill="#FFC93C"/><path d="M12 5V3" stroke="#D99A1F" stroke-width="1.6" stroke-linecap="round"/></svg>
+</div>
+<div class="li">
+<img alt="育苗 1 畦 3.3%" class="pic" src="assets/kuaicai.png"/>
               育苗 <b>1 畦</b><span>3.3%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 中：分月分作物产量（双列） -->
-    <div class="col">
-      <div class="card" style="--c:#7CC47F">
-        <svg class="corner tl" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#FFC93C"/><circle cx="6" cy="12" r="3" fill="#F8A5A5"/><circle cx="18" cy="12" r="3" fill="#95D5B2"/><circle cx="9" cy="7" r="3" fill="#B79CED"/><circle cx="15" cy="7" r="3" fill="#5FA8D3"/></svg>
-        <h3>
-          <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M6 19V11M12 19V5M18 19v-7" stroke="#4CAF50" stroke-width="2.6" stroke-linecap="round"/></svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 中：分月分作物产量（双列） -->
+<div class="col">
+<div class="card" style="--c:#7CC47F">
+<svg class="corner tl" fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#FFC93C" r="3"></circle><circle cx="6" cy="12" fill="#F8A5A5" r="3"></circle><circle cx="18" cy="12" fill="#95D5B2" r="3"></circle><circle cx="9" cy="7" fill="#B79CED" r="3"></circle><circle cx="15" cy="7" fill="#5FA8D3" r="3"></circle></svg>
+<h3>
+<svg class="ico" fill="none" viewbox="0 0 24 24"><path d="M6 19V11M12 19V5M18 19v-7" stroke="#4CAF50" stroke-linecap="round" stroke-width="2.6"></path></svg>
           分月作物产量
           <span class="tag">实测明细</span>
-        </h3>
-        <div class="twocol">
-          <div class="mcol" style="--c:#7CC47F">
-            <div class="chead">
-              <span class="ct">10 月</span><span class="tag">69 kg</span>
-              <div class="csum">价值 <b>45.6 万蒙图</b> · 8 个品种</div>
-            </div>
-            <div class="mlist">
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7" fill="#EF6C57"/><path d="M12 7C10 5 8 5 7 6C9 7 10 7.5 12 8C14 7.5 15 7 17 6C16 5 14 5 12 7Z" fill="#4CAF50"/><circle cx="9.6" cy="13" r="1" fill="#3A3A3A"/><circle cx="14.4" cy="13" r="1" fill="#3A3A3A"/></svg>
-                <span class="mn">西红柿</span><span class="mv">18.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="15" r="5" fill="#95D5B2"/><circle cx="16" cy="14" r="5" fill="#74C69D"/><circle cx="12" cy="11" r="5" fill="#B7E4C7"/></svg>
-                <span class="mn">空心菜</span><span class="mv">18<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="13" rx="4.5" ry="8.5" fill="#74C69D"/><circle cx="11" cy="9" r=".8" fill="#3D8B50"/><circle cx="13" cy="15" r=".8" fill="#3D8B50"/><circle cx="10.2" cy="12.5" r="1" fill="#3A3A3A"/><circle cx="13.8" cy="12.5" r="1" fill="#3A3A3A"/></svg>
-                <span class="mn">水果黄瓜</span><span class="mv">15<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M8 20C8 13 9 8 11 5M12 20V4M16 20C16 13 15 8 13 5" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"/><circle cx="10.5" cy="18" r="1" fill="#3A3A3A"/><circle cx="13.5" cy="18" r="1" fill="#3A3A3A"/></svg>
-                <span class="mn">韭菜</span><span class="mv">5.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 5C7.5 9 6.5 14 12 20C17.5 14 16.5 9 12 5Z" fill="#74C69D"/></svg>
-                <span class="mn">茼蒿</span><span class="mv">4.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 5C7.5 9 6.5 14 12 20C17.5 14 16.5 9 12 5Z" fill="#5FA87A"/></svg>
-                <span class="mn">菠菜</span><span class="mv">3.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M10 20V10M14 20V9M12 20V7" stroke="#74C69D" stroke-width="2.2" stroke-linecap="round"/><rect x="8.5" y="16.5" width="7" height="4.5" rx="2.2" fill="#FFF6DD"/></svg>
-                <span class="mn">香菜</span><span class="mv">2.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M10 20V10M14 20V9M12 20V7" stroke="#4CAF50" stroke-width="2.2" stroke-linecap="round"/><rect x="8.5" y="16.5" width="7" height="4.5" rx="2.2" fill="#FFF6DD"/></svg>
-                <span class="mn">小葱</span><span class="mv">1.5<small>kg</small></span>
-              </div>
-            </div>
-          </div>
-          <div class="mcol" style="--c:#7FB8D9">
-            <div class="chead">
-              <span class="ct">11 月</span><span class="tag">102.5 kg</span>
-              <div class="csum">价值 <b>54.8 万蒙图</b> · 10 个品种</div>
-            </div>
-            <div class="mlist">
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="15" r="5" fill="#95D5B2"/><circle cx="16" cy="14" r="5" fill="#74C69D"/><circle cx="12" cy="11" r="5" fill="#B7E4C7"/></svg>
-                <span class="mn">油麦菜</span><span class="mv">26<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 5C7.5 9 6.5 14 12 20C17.5 14 16.5 9 12 5Z" fill="#5FA87A"/></svg>
-                <span class="mn">菠菜</span><span class="mv">23.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 5C7.5 9 6.5 14 12 20C17.5 14 16.5 9 12 5Z" fill="#74C69D"/></svg>
-                <span class="mn">油菜</span><span class="mv">13.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="15" r="5" fill="#B7E4C7"/><circle cx="16" cy="14" r="5" fill="#95D5B2"/><circle cx="12" cy="11" r="5" fill="#D8F3DC"/></svg>
-                <span class="mn">生菜</span><span class="mv">11<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7" fill="#EF6C57"/><path d="M12 7C10 5 8 5 7 6C9 7 10 7.5 12 8C14 7.5 15 7 17 6C16 5 14 5 12 7Z" fill="#4CAF50"/><circle cx="9.6" cy="13" r="1" fill="#3A3A3A"/><circle cx="14.4" cy="13" r="1" fill="#3A3A3A"/></svg>
-                <span class="mn">西红柿</span><span class="mv">7.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 5C7.5 9 6.5 14 12 20C17.5 14 16.5 9 12 5Z" fill="#8FCB9B"/></svg>
-                <span class="mn">奶油快菜</span><span class="mv">6<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M10 20V10M14 20V9M12 20V7" stroke="#74C69D" stroke-width="2.2" stroke-linecap="round"/><rect x="8.5" y="16.5" width="7" height="4.5" rx="2.2" fill="#FFF6DD"/></svg>
-                <span class="mn">香菜</span><span class="mv">5.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M8 20C8 13 9 8 11 5M12 20V4M16 20C16 13 15 8 13 5" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"/><circle cx="10.5" cy="18" r="1" fill="#3A3A3A"/><circle cx="13.5" cy="18" r="1" fill="#3A3A3A"/></svg>
-                <span class="mn">韭菜</span><span class="mv">3.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 8C9 11 8 16 12 20C16 16 15 11 12 8Z" fill="#F4A261"/><path d="M12 8C11 5 9 4 7 4M12 8C13 5 15 4 17 4" stroke="#95D5B2" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span class="mn">红萝卜</span><span class="mv">3.5<small>kg</small></span>
-              </div>
-              <div class="mrow">
-                <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M10 20V10M14 20V9M12 20V7" stroke="#4CAF50" stroke-width="2.2" stroke-linecap="round"/><rect x="8.5" y="16.5" width="7" height="4.5" rx="2.2" fill="#FFF6DD"/></svg>
-                <span class="mn">小葱</span><span class="mv">2.5<small>kg</small></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 右：品种年度价值排行 -->
-    <div class="col">
-      <div class="card" style="--c:#F4B860;flex:1">
-        <svg class="corner tl" viewBox="0 0 24 24" fill="none"><path d="M12 3C7 7 5 12 12 21C19 12 17 7 12 3Z" fill="#74C69D"/></svg>
-        <h3>
-          <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 3C7 7 5 12 12 21C19 12 17 7 12 3Z" fill="#95D5B2"/></svg>
+</h3>
+<div class="twocol">
+<div class="mcol" style="--c:#7CC47F">
+<div class="chead">
+<span class="ct">10 月</span><span class="tag">69 kg</span>
+<div class="csum">价值 <b>45.6 万蒙图</b> · 8 个品种</div>
+</div>
+<div class="mlist">
+<div class="mrow">
+<img alt="西红柿" class="pic" src="assets/xihongshi.png"/>
+<span class="mn">西红柿</span><span class="mv">18.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="空心菜" class="pic" src="assets/kongxincai.png"/>
+<span class="mn">空心菜</span><span class="mv">18<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="水果黄瓜" class="pic" src="assets/huanggua.png"/>
+<span class="mn">水果黄瓜</span><span class="mv">15<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="韭菜" class="pic" src="assets/jiucai.png"/>
+<span class="mn">韭菜</span><span class="mv">5.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="茼蒿" class="pic" src="assets/tonghao.png"/>
+<span class="mn">茼蒿</span><span class="mv">4.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="菠菜" class="pic" src="assets/bocai.png"/>
+<span class="mn">菠菜</span><span class="mv">3.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="香菜" class="pic" src="assets/xiangcai.png"/>
+<span class="mn">香菜</span><span class="mv">2.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="小葱" class="pic" src="assets/xiaocong.png"/>
+<span class="mn">小葱</span><span class="mv">1.5<small>kg</small></span>
+</div>
+</div>
+</div>
+<div class="mcol" style="--c:#7FB8D9">
+<div class="chead">
+<span class="ct">11 月</span><span class="tag">102.5 kg</span>
+<div class="csum">价值 <b>54.8 万蒙图</b> · 10 个品种</div>
+</div>
+<div class="mlist">
+<div class="mrow">
+<img alt="油麦菜" class="pic" src="assets/youmaicai.png"/>
+<span class="mn">油麦菜</span><span class="mv">26<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="菠菜" class="pic" src="assets/bocai.png"/>
+<span class="mn">菠菜</span><span class="mv">23.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="油菜" class="pic" src="assets/youcai.png"/>
+<span class="mn">油菜</span><span class="mv">13.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="生菜" class="pic" src="assets/shengcai.png"/>
+<span class="mn">生菜</span><span class="mv">11<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="西红柿" class="pic" src="assets/xihongshi.png"/>
+<span class="mn">西红柿</span><span class="mv">7.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="奶油快菜" class="pic" src="assets/kuaicai.png"/>
+<span class="mn">奶油快菜</span><span class="mv">6<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="香菜" class="pic" src="assets/xiangcai.png"/>
+<span class="mn">香菜</span><span class="mv">5.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="韭菜" class="pic" src="assets/jiucai.png"/>
+<span class="mn">韭菜</span><span class="mv">3.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="红萝卜" class="pic" src="assets/huluobo.png"/>
+<span class="mn">红萝卜</span><span class="mv">3.5<small>kg</small></span>
+</div>
+<div class="mrow">
+<img alt="小葱" class="pic" src="assets/xiaocong.png"/>
+<span class="mn">小葱</span><span class="mv">2.5<small>kg</small></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 右：品种年度价值排行 -->
+<div class="col">
+<div class="card" style="--c:#F4B860;flex:1">
+<svg class="corner tl" fill="none" viewbox="0 0 24 24"><path d="M12 3C7 7 5 12 12 21C19 12 17 7 12 3Z" fill="#74C69D"></path></svg>
+<h3>
+<svg class="ico" fill="none" viewbox="0 0 24 24"><path d="M12 3C7 7 5 12 12 21C19 12 17 7 12 3Z" fill="#95D5B2"></path></svg>
           各品种年度价值（万蒙图）
           <span class="tag">排行</span>
-        </h3>
-        <div class="variety">
-          <div class="vrow">
-            <svg class="pic" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="15" r="5" fill="#95D5B2"/><circle cx="16" cy="14" r="5" fill="#74C69D"/><circle cx="12" cy="11" r="5" fill="#B7E4C7"/><circle cx="10.5" cy="12.5" r="1" fill="#3A3A3A"/><circle cx="13.5" cy="12.5" r="1" fill="#3A3A3A"/><circle cx="9" cy="14.5" r="1.2" fill="#FFB3A0" opacity=".8"/><circle cx="15" cy="14.5" r="1.2" fill="#FFB3A0" opacity=".8"/></svg>
-            <span class="vn">生菜/油麦菜</span><div class="vtrack"><div class="vfill" data-w="100"></div></div><span class="vv">284.4</span>
-          </div>
-          <div class="vrow">
-            <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 5C7.5 9 6.5 14 12 20C17.5 14 16.5 9 12 5Z" fill="#74C69D"/><circle cx="9.8" cy="12.5" r="1" fill="#3A3A3A"/><circle cx="14.2" cy="12.5" r="1" fill="#3A3A3A"/><circle cx="8.5" cy="15" r="1.2" fill="#FFB3A0" opacity=".8"/><circle cx="15.5" cy="15" r="1.2" fill="#FFB3A0" opacity=".8"/></svg>
-            <span class="vn">菠菜/油菜/娃娃菜</span><div class="vtrack"><div class="vfill" data-w="85.4"></div></div><span class="vv">243.0</span>
-          </div>
-          <div class="vrow">
-            <svg class="pic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7" fill="#EF6C57"/><path d="M12 7C10 5 8 5 7 6C9 7 10 7.5 12 8C14 7.5 15 7 17 6C16 5 14 5 12 7Z" fill="#4CAF50"/><circle cx="9.5" cy="13" r="1.1" fill="#3A3A3A"/><circle cx="14.5" cy="13" r="1.1" fill="#3A3A3A"/><circle cx="8" cy="15.5" r="1.3" fill="#FFB3A0" opacity=".8"/><circle cx="16" cy="15.5" r="1.3" fill="#FFB3A0" opacity=".8"/></svg>
-            <span class="vn">西红柿</span><div class="vtrack"><div class="vfill" data-w="47.5"></div></div><span class="vv">135.0</span>
-          </div>
-          <div class="vrow">
-            <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M10 20V10M14 20V9M12 20V7" stroke="#74C69D" stroke-width="2.2" stroke-linecap="round"/><rect x="8.5" y="16.5" width="7" height="4.5" rx="2.2" fill="#FFF6DD"/><circle cx="10.3" cy="18.7" r="1" fill="#3A3A3A"/><circle cx="13.7" cy="18.7" r="1" fill="#3A3A3A"/></svg>
-            <span class="vn">小葱/蒜苗</span><div class="vtrack"><div class="vfill" data-w="31.8"></div></div><span class="vv">90.4</span>
-          </div>
-          <div class="vrow">
-            <svg class="pic" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="13" rx="4.5" ry="8.5" fill="#74C69D"/><circle cx="11" cy="9" r=".8" fill="#3D8B50"/><circle cx="13" cy="15" r=".8" fill="#3D8B50"/><circle cx="10.2" cy="12.5" r="1" fill="#3A3A3A"/><circle cx="13.8" cy="12.5" r="1" fill="#3A3A3A"/><circle cx="9" cy="15" r="1.2" fill="#FFB3A0" opacity=".8"/><circle cx="15" cy="15" r="1.2" fill="#FFB3A0" opacity=".8"/></svg>
-            <span class="vn">黄瓜</span><div class="vtrack"><div class="vfill" data-w="29.9"></div></div><span class="vv">85.0</span>
-          </div>
-          <div class="vrow">
-            <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 8C9 11 8 16 12 20C16 16 15 11 12 8Z" fill="#F4A261"/><path d="M12 8C11 5 9 4 7 4M12 8C13 5 15 4 17 4" stroke="#95D5B2" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14" r="1" fill="#3A3A3A"/><circle cx="14" cy="14" r="1" fill="#3A3A3A"/><circle cx="8.8" cy="16" r="1.2" fill="#FFB3A0" opacity=".8"/><circle cx="15.2" cy="16" r="1.2" fill="#FFB3A0" opacity=".8"/></svg>
-            <span class="vn">红萝卜/黄心菜</span><div class="vtrack"><div class="vfill" data-w="24.6"></div></div><span class="vv">70.0</span>
-          </div>
-          <div class="vrow">
-            <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M8 20C8 13 9 8 11 5M12 20V4M16 20C16 13 15 8 13 5" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"/><circle cx="10.5" cy="18" r="1" fill="#3A3A3A"/><circle cx="13.5" cy="18" r="1" fill="#3A3A3A"/></svg>
-            <span class="vn">韭菜</span><div class="vtrack"><div class="vfill" data-w="19.9"></div></div><span class="vv">56.5</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- 底部：全年责任目标横排 -->
-  <section class="goal" style="--c:#7CC47F">
-    <div class="ghead">
-      <svg class="ico" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" fill="#EAF7EC"/><circle cx="12" cy="12" r="4" fill="#4CAF50"/><circle cx="12" cy="12" r="1.2" fill="#fff"/></svg>
-      <div class="t">全年责任目标</div>
-      <div class="s">年度测算口径</div>
-    </div>
-    <div class="kpi g">
-      <div class="n"><span data-count="964">0</span><small>万蒙图</small></div>
-      <div class="l">年度测算价值</div>
-    </div>
-    <div class="kpi y">
-      <div class="n"><span data-count="2.05" data-decimal="2">0</span><small>万元</small></div>
-      <div class="l">折合人民币</div>
-    </div>
-    <div class="kpi p">
-      <div class="n"><span data-count="171.5" data-decimal="1">0</span><small>kg</small></div>
-      <div class="l">累计已采收（10–11月）</div>
-    </div>
-    <div class="kpi b">
-      <div class="n"><span data-count="100.3" data-decimal="1">0</span><small>万蒙图</small></div>
-      <div class="l">累计产出价值</div>
-    </div>
-    <div class="pace g">
-      <svg class="pic" viewBox="0 0 48 48" fill="none">
-        <circle cx="24" cy="24" r="9" fill="#FFC93C"/><g stroke="#FFC93C" stroke-width="2.4" stroke-linecap="round"><path d="M24 8v4M24 36v4M8 24h4M36 24h4M13 13l3 3M32 32l3 3M35 13l-3 3M16 32l-3 3"/></g>
-      </svg>
-      <div><div class="t">满产 4—10月</div><div class="v">113<small> 万蒙图/月</small></div></div>
-    </div>
-    <div class="pace y">
-      <svg class="pic" viewBox="0 0 48 48" fill="none">
-        <path d="M30 12A15 15 0 1 0 36 30A12 12 0 0 1 30 12Z" fill="#D99A1F"/>
-      </svg>
-      <div><div class="t">低产 11—3月</div><div class="v">34<small> 万蒙图/月</small></div></div>
-    </div>
-  </section>
+</h3>
+<div class="variety">
+<div class="vrow">
+<img alt="生菜/油麦菜" class="pic" src="assets/shengcai.png"/>
+<span class="vn">生菜/油麦菜</span><div class="vtrack"><div class="vfill" data-w="100"></div></div><span class="vv">284.4</span>
 </div>
-
+<div class="vrow">
+<img alt="菠菜/油菜/娃娃菜" class="pic" src="assets/bocai.png"/>
+<span class="vn">菠菜/油菜/娃娃菜</span><div class="vtrack"><div class="vfill" data-w="85.4"></div></div><span class="vv">243.0</span>
+</div>
+<div class="vrow">
+<img alt="西红柿" class="pic" src="assets/xihongshi.png"/>
+<span class="vn">西红柿</span><div class="vtrack"><div class="vfill" data-w="47.5"></div></div><span class="vv">135.0</span>
+</div>
+<div class="vrow">
+<img alt="小葱/蒜苗" class="pic" src="assets/xiaocong.png"/>
+<span class="vn">小葱/蒜苗</span><div class="vtrack"><div class="vfill" data-w="31.8"></div></div><span class="vv">90.4</span>
+</div>
+<div class="vrow">
+<img alt="黄瓜" class="pic" src="assets/huanggua.png"/>
+<span class="vn">黄瓜</span><div class="vtrack"><div class="vfill" data-w="29.9"></div></div><span class="vv">85.0</span>
+</div>
+<div class="vrow">
+<img alt="红萝卜/黄心菜" class="pic" src="assets/huluobo.png"/>
+<span class="vn">红萝卜/黄心菜</span><div class="vtrack"><div class="vfill" data-w="24.6"></div></div><span class="vv">70.0</span>
+</div>
+<div class="vrow">
+<img alt="韭菜" class="pic" src="assets/jiucai.png"/>
+<span class="vn">韭菜</span><div class="vtrack"><div class="vfill" data-w="19.9"></div></div><span class="vv">56.5</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- 底部：全年责任目标横排 -->
+<section class="goal" style="--c:#7CC47F">
+<div class="ghead">
+<svg class="ico" fill="none" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="#EAF7EC" r="8"></circle><circle cx="12" cy="12" fill="#4CAF50" r="4"></circle><circle cx="12" cy="12" fill="#fff" r="1.2"></circle></svg>
+<div class="t">全年责任目标</div>
+<div class="s">年度测算口径</div>
+</div>
+<div class="kpi g">
+<div class="n"><span data-count="964">0</span><small>万蒙图</small></div>
+<div class="l">年度测算价值</div>
+</div>
+<div class="kpi y">
+<div class="n"><span data-count="2.05" data-decimal="2">0</span><small>万元</small></div>
+<div class="l">折合人民币</div>
+</div>
+<div class="kpi p">
+<div class="n"><span data-count="171.5" data-decimal="1">0</span><small>kg</small></div>
+<div class="l">累计已采收（10–11月）</div>
+</div>
+<div class="kpi b">
+<div class="n"><span data-count="100.3" data-decimal="1">0</span><small>万蒙图</small></div>
+<div class="l">累计产出价值</div>
+</div>
+<div class="pace g">
+<svg class="pic" fill="none" viewbox="0 0 48 48">
+<circle cx="24" cy="24" fill="#FFC93C" r="9"></circle><g stroke="#FFC93C" stroke-linecap="round" stroke-width="2.4"><path d="M24 8v4M24 36v4M8 24h4M36 24h4M13 13l3 3M32 32l3 3M35 13l-3 3M16 32l-3 3"></path></g>
+</svg>
+<div><div class="t">满产 4—10月</div><div class="v">113<small> 万蒙图/月</small></div></div>
+</div>
+<div class="pace y">
+<svg class="pic" fill="none" viewbox="0 0 48 48">
+<path d="M30 12A15 15 0 1 0 36 30A12 12 0 0 1 30 12Z" fill="#D99A1F"></path>
+</svg>
+<div><div class="t">低产 11—3月</div><div class="v">34<small> 万蒙图/月</small></div></div>
+</div>
+</section>
+</div>
 <script>
 function countUp(el){
   const target=parseFloat(el.dataset.count);
