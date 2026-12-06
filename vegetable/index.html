@@ -47,9 +47,6 @@ header h1{font-size:clamp(20px,2.3vw,32px);font-weight:900;letter-spacing:.05em;
 /* ===== 主体三栏 ===== */
 main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(10px,1vw,16px);min-height:0}
 .col{display:flex;flex-direction:column;gap:clamp(10px,1vw,16px);min-height:0;min-width:0}
-.col:nth-child(1){order:2}
-.col:nth-child(2){order:1}
-.col:nth-child(3){order:3}
 .card{
   background:#fff;border:3px solid var(--c);border-radius:22px;position:relative;
   padding:clamp(10px,1.1vw,16px) clamp(14px,1.4vw,20px);display:flex;flex-direction:column;gap:clamp(7px,.8vw,11px);
@@ -89,7 +86,7 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(10px,1
 
 /* 品种条形 */
 .variety{display:flex;flex-direction:column;gap:clamp(10px,1vw,16px);flex:1;justify-content:space-between}
-.vrow{display:grid;grid-template-columns:clamp(28px,2.4vw,38px) clamp(96px,11vw,132px) 1fr clamp(50px,5vw,66px);align-items:center;gap:clamp(8px,1vw,14px);font-size:clamp(12px,1.1vw,14.5px)}
+.vrow{flex:1 1 auto;display:grid;grid-template-columns:clamp(28px,2.4vw,38px) clamp(96px,11vw,132px) 1fr clamp(50px,5vw,66px);align-items:center;gap:clamp(8px,1vw,14px);font-size:clamp(12px,1.1vw,14.5px)}
 .vrow .pic{width:clamp(26px,2.6vw,34px);height:clamp(26px,2.6vw,34px)}
 .vrow .vn{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 .vtrack{height:clamp(13px,1.5vw,18px);background:#F1F6EC;border:2px dashed #C9DFBC;border-radius:10px;overflow:hidden}
@@ -125,6 +122,13 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(10px,1
 .pace .v{font-size:clamp(17px,2vw,24px);font-weight:900;margin-top:2px;color:var(--green-d);white-space:nowrap}
 .pace.y .v{color:#D99A1F}
 .pace .v small{font-size:clamp(10px,.9vw,12.5px);color:var(--sub);font-weight:600}
+
+/* 窄窗口：三栏自动堆叠为上下排列，不再挤成窄条 */
+@media (max-width:900px){
+  main{grid-template-columns:1fr;}
+  .goal{grid-template-columns:1fr 1fr;}
+  .pace{flex-direction:column;align-items:flex-start;}
+}
 </style>
 </head>
 <body>
@@ -173,7 +177,48 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(10px,1
   </header>
 
   <main>
-    <!-- 左：分月分作物产量（双列） -->
+    <!-- 左：30畦种植结构 -->
+    <div class="col">
+      <div class="card" style="--c:#7FB8D9;flex:1">
+        <svg class="corner tl" viewBox="0 0 24 24" fill="none"><path d="M12 4C7 8 6 13 12 20C18 13 17 8 12 4Z" fill="#95D5B2"/></svg>
+        <h3>
+          <svg class="ico" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#EAF7EC"/><path d="M12 3A9 9 0 0 1 21 12H12Z" fill="#4CAF50"/></svg>
+          30 畦种植结构
+          <span class="tag">布局</span>
+        </h3>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 240 240" role="img" aria-label="30畦结构环形图">
+            <circle cx="120" cy="120" r="104" fill="none" stroke="#DCE9D2" stroke-width="2" stroke-dasharray="6 7"/>
+            <path d="M120,25 A95,95 0 1 1 37.73,167.5 L69.77,149 A58,58 0 1 0 120,62 Z" fill="#95D5B2" stroke="#fff" stroke-width="3"/>
+            <path d="M37.73,167.5 A95,95 0 0 1 37.73,72.5 L69.77,91 A58,58 0 0 0 69.77,149 Z" fill="#F4A261" stroke="#fff" stroke-width="3"/>
+            <path d="M37.73,72.5 A95,95 0 0 1 100.25,27.08 L107.94,63.27 A58,58 0 0 0 69.77,91 Z" fill="#5FA8D3" stroke="#fff" stroke-width="3"/>
+            <path d="M100.25,27.08 A95,95 0 0 1 120,25 L120,62 A58,58 0 0 0 107.94,63.27 Z" fill="#FFC93C" stroke="#fff" stroke-width="3"/>
+            <text x="120" y="116" text-anchor="middle" font-size="24" font-weight="900" fill="#33422B">30畦</text>
+            <text x="120" y="138" text-anchor="middle" font-size="12" fill="#6B8064">总数</text>
+          </svg>
+          <div class="legend">
+            <div class="li">
+              <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 4C7 8 6 13 12 20C18 13 17 8 12 4Z" fill="#95D5B2"/></svg>
+              快生叶菜 <b>20 畦</b><span>66.7%</span>
+            </div>
+            <div class="li">
+              <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 8C9 11 8 16 12 20C16 16 15 11 12 8Z" fill="#F4A261"/><path d="M12 8C11 5 9 4 7 4M12 8C13 5 15 4 17 4" stroke="#95D5B2" stroke-width="1.6" stroke-linecap="round"/></svg>
+              根茎/耐寒 <b>5 畦</b><span>16.7%</span>
+            </div>
+            <div class="li">
+              <svg class="pic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="6" fill="#5FA8D3"/><path d="M12 7C10 5 8 5 7 6C9 7 10 7.5 12 8C14 7.5 15 7 17 6C16 5 14 5 12 7Z" fill="#4CAF50"/></svg>
+              喜温果菜 <b>4 畦</b><span>13.3%</span>
+            </div>
+            <div class="li">
+              <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M9 20V11C9 8 10 6 12 5C14 6 15 8 15 11V20Z" fill="#FFC93C"/><path d="M12 5V3" stroke="#D99A1F" stroke-width="1.6" stroke-linecap="round"/></svg>
+              育苗 <b>1 畦</b><span>3.3%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中：分月分作物产量（双列） -->
     <div class="col">
       <div class="card" style="--c:#7CC47F">
         <svg class="corner tl" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#FFC93C"/><circle cx="6" cy="12" r="3" fill="#F8A5A5"/><circle cx="18" cy="12" r="3" fill="#95D5B2"/><circle cx="9" cy="7" r="3" fill="#B79CED"/><circle cx="15" cy="7" r="3" fill="#5FA8D3"/></svg>
@@ -275,48 +320,7 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(10px,1
       </div>
     </div>
 
-    <!-- 中：种植结构 -->
-    <div class="col">
-      <div class="card" style="--c:#7FB8D9;flex:1">
-        <svg class="corner tl" viewBox="0 0 24 24" fill="none"><path d="M12 4C7 8 6 13 12 20C18 13 17 8 12 4Z" fill="#95D5B2"/></svg>
-        <h3>
-          <svg class="ico" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#EAF7EC"/><path d="M12 3A9 9 0 0 1 21 12H12Z" fill="#4CAF50"/></svg>
-          30 畦种植结构
-          <span class="tag">布局</span>
-        </h3>
-        <div class="donut-wrap">
-          <svg viewBox="0 0 240 240" role="img" aria-label="30畦结构环形图">
-            <circle cx="120" cy="120" r="104" fill="none" stroke="#DCE9D2" stroke-width="2" stroke-dasharray="6 7"/>
-            <path d="M120,25 A95,95 0 1 1 37.73,167.5 L69.77,149 A58,58 0 1 0 120,62 Z" fill="#95D5B2" stroke="#fff" stroke-width="3"/>
-            <path d="M37.73,167.5 A95,95 0 0 1 37.73,72.5 L69.77,91 A58,58 0 0 0 69.77,149 Z" fill="#F4A261" stroke="#fff" stroke-width="3"/>
-            <path d="M37.73,72.5 A95,95 0 0 1 100.25,27.08 L107.94,63.27 A58,58 0 0 0 69.77,91 Z" fill="#5FA8D3" stroke="#fff" stroke-width="3"/>
-            <path d="M100.25,27.08 A95,95 0 0 1 120,25 L120,62 A58,58 0 0 0 107.94,63.27 Z" fill="#FFC93C" stroke="#fff" stroke-width="3"/>
-            <text x="120" y="116" text-anchor="middle" font-size="24" font-weight="900" fill="#33422B">30畦</text>
-            <text x="120" y="138" text-anchor="middle" font-size="12" fill="#6B8064">总数</text>
-          </svg>
-          <div class="legend">
-            <div class="li">
-              <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 4C7 8 6 13 12 20C18 13 17 8 12 4Z" fill="#95D5B2"/></svg>
-              快生叶菜 <b>20 畦</b><span>66.7%</span>
-            </div>
-            <div class="li">
-              <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M12 8C9 11 8 16 12 20C16 16 15 11 12 8Z" fill="#F4A261"/><path d="M12 8C11 5 9 4 7 4M12 8C13 5 15 4 17 4" stroke="#95D5B2" stroke-width="1.6" stroke-linecap="round"/></svg>
-              根茎/耐寒 <b>5 畦</b><span>16.7%</span>
-            </div>
-            <div class="li">
-              <svg class="pic" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="6" fill="#5FA8D3"/><path d="M12 7C10 5 8 5 7 6C9 7 10 7.5 12 8C14 7.5 15 7 17 6C16 5 14 5 12 7Z" fill="#4CAF50"/></svg>
-              喜温果菜 <b>4 畦</b><span>13.3%</span>
-            </div>
-            <div class="li">
-              <svg class="pic" viewBox="0 0 24 24" fill="none"><path d="M9 20V11C9 8 10 6 12 5C14 6 15 8 15 11V20Z" fill="#FFC93C"/><path d="M12 5V3" stroke="#D99A1F" stroke-width="1.6" stroke-linecap="round"/></svg>
-              育苗 <b>1 畦</b><span>3.3%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 右：品种价值 -->
+    <!-- 右：品种年度价值排行 -->
     <div class="col">
       <div class="card" style="--c:#F4B860;flex:1">
         <svg class="corner tl" viewBox="0 0 24 24" fill="none"><path d="M12 3C7 7 5 12 12 21C19 12 17 7 12 3Z" fill="#74C69D"/></svg>
