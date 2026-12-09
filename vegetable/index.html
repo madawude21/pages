@@ -126,10 +126,11 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 @media print{
   @page{size:A4 landscape;margin:6mm}
   html,body{height:auto;background:#fff;overflow:visible}
-  .wrap{min-height:auto;gap:6px;padding:0}
+  .wrap{min-height:100vh;gap:8px;padding:0}
   .bg{display:none}
   .card,.goal{box-shadow:none;break-inside:avoid}
   main{gap:10px;min-height:0}
+  .col .card{flex:1}
   .kpi,.pace{break-inside:avoid}
   header{gap:10px}
   .card{padding:8px 10px;gap:6px}
