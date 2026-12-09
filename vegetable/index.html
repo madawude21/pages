@@ -86,41 +86,40 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 /* ===== 底部全年计划横条 ===== */
 .goal{
   background:#fff;border:1.5px solid var(--line);border-radius:22px;position:relative;
-  box-shadow:0 10px 28px rgba(58,96,52,.10);padding:clamp(12px,1.3vw,16px) clamp(14px,1.4vw,22px);display:grid;
-  grid-template-columns:clamp(120px,13vw,170px) 1.1fr 2.6fr;gap:clamp(10px,1vw,14px);align-items:center;
+  box-shadow:0 10px 28px rgba(58,96,52,.10);padding:clamp(10px,1.1vw,14px) clamp(12px,1.3vw,18px);
+  display:flex;flex-direction:column;gap:clamp(8px,.9vw,12px);
 }
-.goal .group{display:flex;flex-direction:column;gap:8px;min-width:0}
-.goal .group .glabel{font-size:clamp(10px,.85vw,12px);font-weight:800;letter-spacing:.08em;color:var(--sub)}
-.goal .group .items{display:flex;gap:clamp(10px,1vw,14px);flex:1}
-.goal .group .items>*{flex:1 1 0;min-width:0}
-.goal .ghead{display:flex;flex-direction:column;gap:6px;min-width:0}
-.goal .ghead .t{font-size:clamp(15px,1.4vw,20px);font-weight:900;color:var(--ink)}
-.goal .ghead .s{font-size:clamp(11px,1vw,13px);color:var(--sub)}
-.kpi{border:1.5px solid var(--line);border-radius:18px;padding:clamp(12px,1.3vw,18px);display:flex;flex-direction:column;gap:8px;min-width:0}
+.goal .ghead{display:flex;flex-direction:column;gap:4px;min-width:0}
+.goal .ghead .t{font-size:clamp(14px,1.3vw,18px);font-weight:900;color:var(--ink)}
+.goal .row{display:flex;gap:clamp(10px,1vw,14px);align-items:stretch}
+.goal .rowlabel{flex:0 0 clamp(92px,10vw,130px);display:flex;align-items:center;font-size:clamp(10px,.85vw,12.5px);font-weight:800;color:var(--sub);letter-spacing:.06em}
+.goal .row .items{display:flex;gap:clamp(10px,1vw,14px);flex:1}
+.goal .row .items>*{flex:1 1 0;min-width:0}
+.kpi{border:1.5px solid var(--line);border-radius:16px;padding:clamp(9px,1vw,13px);display:flex;flex-direction:column;gap:6px;min-width:0}
 .kpi.g{background:var(--green-soft)}
 .kpi.y{background:var(--yellow-soft);border-color:#F2DFA0}
 .kpi.p{background:var(--pink-soft);border-color:#F3C2C2}
 .kpi.b{background:var(--blue-soft);border-color:#BFDDEF}
-.kpi .n{font-size:clamp(22px,2.6vw,34px);font-weight:900;color:var(--green-d);font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.kpi .n{font-size:clamp(18px,2vw,26px);font-weight:900;color:var(--green-d);font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
 .kpi.y .n{color:#D99A1F}
 .kpi.p .n{color:#D96A6A}
 .kpi.b .n{color:#3E7FA6}
-.kpi .n small{font-size:clamp(12px,1.1vw,15px);font-weight:700;color:var(--sub);margin-left:4px}
-.kpi .l{font-size:clamp(11px,1vw,13px);color:var(--sub);white-space:nowrap}
-.pace{border:1.5px solid var(--line);border-radius:18px;padding:clamp(12px,1.3vw,16px) clamp(12px,1.3vw,18px);display:flex;align-items:center;gap:clamp(8px,1vw,14px);min-width:0}
+.kpi .n small{font-size:clamp(11px,.95vw,13.5px);font-weight:700;color:var(--sub);margin-left:4px}
+.kpi .l{font-size:clamp(10px,.85vw,12px);color:var(--sub);white-space:nowrap}
+.pace{border:1.5px solid var(--line);border-radius:16px;padding:clamp(9px,1vw,12px) clamp(10px,1vw,14px);display:flex;align-items:center;gap:clamp(8px,1vw,12px);min-width:0}
 .pace.g{background:var(--green-soft)}
 .pace.y{background:var(--yellow-soft);border-color:#F2DFA0}
-.pace .pic{width:clamp(34px,3.4vw,46px);height:clamp(34px,3.4vw,46px);flex:0 0 auto}
-.pace .t{font-size:clamp(11px,1vw,13px);color:var(--sub);white-space:nowrap}
-.pace .v{font-size:clamp(17px,2vw,24px);font-weight:900;margin-top:2px;color:var(--green-d);white-space:nowrap}
+.pace .pic{width:clamp(28px,2.6vw,36px);height:clamp(28px,2.6vw,36px);flex:0 0 auto}
+.pace .t{font-size:clamp(10px,.85vw,12px);color:var(--sub);white-space:nowrap}
+.pace .v{font-size:clamp(15px,1.7vw,20px);font-weight:900;margin-top:2px;color:var(--green-d);white-space:nowrap}
 .pace.y .v{color:#D99A1F}
-.pace .v small{font-size:clamp(10px,.9vw,12.5px);color:var(--sub);font-weight:600}
+.pace .v small{font-size:clamp(9.5px,.85vw,11.5px);color:var(--sub);font-weight:600}
 
 /* 窄窗口：三栏自动堆叠 */
 @media (max-width:900px){
   main{grid-template-columns:1fr;}
-  .goal{grid-template-columns:1fr;}
-  .goal .group .items{flex-wrap:wrap;}
+  .goal .row{flex-direction:column;}
+  .goal .row .items{flex-wrap:wrap;}
   .pace{flex-direction:column;align-items:flex-start;}
 }
 </style>
@@ -319,8 +318,8 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 <div class="ghead">
 <div class="t">全年生产计划</div>
 </div>
-<div class="group">
-<div class="glabel">产量（kg）</div>
+<div class="row">
+<div class="rowlabel">产量（kg）</div>
 <div class="items">
 <div class="kpi g">
 <div class="n"><span data-count="1803">0</span><small>kg</small></div>
@@ -332,8 +331,8 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 </div>
 </div>
 </div>
-<div class="group">
-<div class="glabel">年度产值</div>
+<div class="row">
+<div class="rowlabel">年度产值</div>
 <div class="items">
 <div class="kpi b">
 <div class="n"><span data-count="964">0</span><small>万蒙图</small></div>
