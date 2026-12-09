@@ -81,13 +81,18 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 .vtrack{height:clamp(13px,1.5vw,18px);background:#F1F6EC;border:1.5px solid #E2EEDD;border-radius:10px;overflow:hidden}
 .vfill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--green),var(--green-l));width:0;transition:width 1.3s cubic-bezier(.34,1.56,.64,1)}
 .vrow .vv{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.vrow .vv small{color:var(--sub);font-weight:600;font-size:.82em;margin-left:2px}
 
 /* ===== 底部全年计划横条 ===== */
 .goal{
   background:#fff;border:1.5px solid var(--line);border-radius:22px;position:relative;
   box-shadow:0 10px 28px rgba(58,96,52,.10);padding:clamp(12px,1.3vw,16px) clamp(14px,1.4vw,22px);display:grid;
-  grid-template-columns:clamp(120px,13vw,170px) 1fr 1fr 1fr 1fr 1.15fr 1.15fr;gap:clamp(10px,1vw,14px);align-items:center;
+  grid-template-columns:clamp(120px,13vw,170px) 1.1fr 2.6fr;gap:clamp(10px,1vw,14px);align-items:center;
 }
+.goal .group{display:flex;flex-direction:column;gap:8px;min-width:0}
+.goal .group .glabel{font-size:clamp(10px,.85vw,12px);font-weight:800;letter-spacing:.08em;color:var(--sub)}
+.goal .group .items{display:flex;gap:clamp(10px,1vw,14px);flex:1}
+.goal .group .items>*{flex:1 1 0;min-width:0}
 .goal .ghead{display:flex;flex-direction:column;gap:6px;min-width:0}
 .goal .ghead .t{font-size:clamp(15px,1.4vw,20px);font-weight:900;color:var(--ink)}
 .goal .ghead .s{font-size:clamp(11px,1vw,13px);color:var(--sub)}
@@ -114,7 +119,8 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 /* 窄窗口：三栏自动堆叠 */
 @media (max-width:900px){
   main{grid-template-columns:1fr;}
-  .goal{grid-template-columns:1fr 1fr;}
+  .goal{grid-template-columns:1fr;}
+  .goal .group .items{flex-wrap:wrap;}
   .pace{flex-direction:column;align-items:flex-start;}
 }
 </style>
@@ -183,7 +189,7 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 <div class="mcol" style="--c:#7CC47F">
 <div class="chead">
 <span class="ct">10 月</span><span class="tag">69 kg</span>
-<div class="csum">价值 <b>45.6 万蒙图</b> · 8 个品种</div>
+<div class="csum">8 个品种</div>
 </div>
 <div class="mlist">
 <div class="mrow">
@@ -223,7 +229,7 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 <div class="mcol" style="--c:#7FB8D9">
 <div class="chead">
 <span class="ct">11 月</span><span class="tag">102.5 kg</span>
-<div class="csum">价值 <b>54.8 万蒙图</b> · 10 个品种</div>
+<div class="csum">10 个品种</div>
 </div>
 <div class="mlist">
 <div class="mrow">
@@ -274,35 +280,35 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 <!-- 右：品种年度价值排行 -->
 <div class="col">
 <div class="card" style="--c:#F4B860;flex:1">
-<h3>各品种年度价值（万蒙图）</h3>
+<h3>各品种年产量（kg）<span class="tag">测算</span></h3>
 <div class="variety">
 <div class="vrow">
-<img alt="生菜/油麦菜" class="pic" src="assets/shengcai.png"/>
-<span class="vn">生菜/油麦菜</span><div class="vtrack"><div class="vfill" data-w="100"></div></div><span class="vv">284.4</span>
-</div>
-<div class="vrow">
 <img alt="菠菜/油菜/娃娃菜" class="pic" src="assets/bocai.png"/>
-<span class="vn">菠菜/油菜/娃娃菜</span><div class="vtrack"><div class="vfill" data-w="85.4"></div></div><span class="vv">243.0</span>
+<span class="vn">菠菜/油菜/娃娃菜</span><div class="vtrack"><div class="vfill" data-w="100"></div></div><span class="vv">540<small>kg</small></span>
 </div>
 <div class="vrow">
-<img alt="西红柿" class="pic" src="assets/xihongshi.png"/>
-<span class="vn">西红柿</span><div class="vtrack"><div class="vfill" data-w="47.5"></div></div><span class="vv">135.0</span>
+<img alt="生菜/油麦菜" class="pic" src="assets/shengcai.png"/>
+<span class="vn">生菜/油麦菜</span><div class="vtrack"><div class="vfill" data-w="87.8"></div></div><span class="vv">474<small>kg</small></span>
 </div>
 <div class="vrow">
 <img alt="小葱/蒜苗" class="pic" src="assets/xiaocong.png"/>
-<span class="vn">小葱/蒜苗</span><div class="vtrack"><div class="vfill" data-w="31.8"></div></div><span class="vv">90.4</span>
-</div>
-<div class="vrow">
-<img alt="黄瓜" class="pic" src="assets/huanggua.png"/>
-<span class="vn">黄瓜</span><div class="vtrack"><div class="vfill" data-w="29.9"></div></div><span class="vv">85.0</span>
+<span class="vn">小葱/蒜苗</span><div class="vtrack"><div class="vfill" data-w="41.9"></div></div><span class="vv">226<small>kg</small></span>
 </div>
 <div class="vrow">
 <img alt="红萝卜/黄心菜" class="pic" src="assets/huluobo.png"/>
-<span class="vn">红萝卜/黄心菜</span><div class="vtrack"><div class="vfill" data-w="24.6"></div></div><span class="vv">70.0</span>
+<span class="vn">红萝卜/黄心菜</span><div class="vtrack"><div class="vfill" data-w="37"></div></div><span class="vv">200<small>kg</small></span>
+</div>
+<div class="vrow">
+<img alt="西红柿" class="pic" src="assets/xihongshi.png"/>
+<span class="vn">西红柿</span><div class="vtrack"><div class="vfill" data-w="27.8"></div></div><span class="vv">150<small>kg</small></span>
 </div>
 <div class="vrow">
 <img alt="韭菜" class="pic" src="assets/jiucai.png"/>
-<span class="vn">韭菜</span><div class="vtrack"><div class="vfill" data-w="19.9"></div></div><span class="vv">56.5</span>
+<span class="vn">韭菜</span><div class="vtrack"><div class="vfill" data-w="20.9"></div></div><span class="vv">113<small>kg</small></span>
+</div>
+<div class="vrow">
+<img alt="黄瓜" class="pic" src="assets/huanggua.png"/>
+<span class="vn">黄瓜</span><div class="vtrack"><div class="vfill" data-w="18.5"></div></div><span class="vv">100<small>kg</small></span>
 </div>
 </div>
 </div>
@@ -313,17 +319,25 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 <div class="ghead">
 <div class="t">全年生产计划</div>
 </div>
+<div class="group">
+<div class="glabel">累计产量</div>
+<div class="items">
 <div class="kpi g">
+<div class="n"><span data-count="171.5" data-decimal="1">0</span><small>kg</small></div>
+<div class="l">累计已采收（10–11月）</div>
+</div>
+</div>
+</div>
+<div class="group">
+<div class="glabel">年度产值</div>
+<div class="items">
+<div class="kpi b">
 <div class="n"><span data-count="964">0</span><small>万蒙图</small></div>
 <div class="l">年度测算价值</div>
 </div>
 <div class="kpi y">
 <div class="n"><span data-count="2.05" data-decimal="2">0</span><small>万元</small></div>
 <div class="l">折合人民币</div>
-</div>
-<div class="kpi p">
-<div class="n"><span data-count="171.5" data-decimal="1">0</span><small>kg</small></div>
-<div class="l">累计已采收（10–11月）</div>
 </div>
 <div class="kpi b">
 <div class="n"><span data-count="100.3" data-decimal="1">0</span><small>万蒙图</small></div>
@@ -340,6 +354,8 @@ main{flex:1;display:grid;grid-template-columns:1fr 1.32fr 1.1fr;gap:clamp(12px,1
 <path d="M30 12A15 15 0 1 0 36 30A12 12 0 0 1 30 12Z" fill="#D99A1F"></path>
 </svg>
 <div><div class="t">低产 11—3月</div><div class="v">34<small> 万蒙图/月</small></div></div>
+</div>
+</div>
 </div>
 </section>
 </div>
