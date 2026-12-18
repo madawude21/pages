@@ -16,8 +16,14 @@
   }
   /* 舞台铺满可视区，不写死 1920×1080，避免小屏/非 16:9 被裁 */
   .stage{position:absolute;inset:0;overflow:hidden;}
-  /* 湖景照片底图：cover 铺满，中心对齐 */
-  .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+  /* 风光照片底图：多层堆叠，定时交叉淡入轮播；cover 铺满，中心对齐 */
+  .bg-stack{position:absolute;inset:0;}
+  .bg-stack img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+    opacity:0;transform:scale(1.05);
+    transition:opacity 1.8s ease,transform 7s ease;
+  }
+  .bg-stack img.active{opacity:1;transform:scale(1);}
   /* 半透明压暗层：上下加深，中间透出湖景 */
   .overlay{
     position:absolute;inset:0;
@@ -59,7 +65,15 @@
 </head>
 <body>
 <div class="stage" id="stage">
-  <img class="bg" src="assets/khuvsgul.jpg" alt="Khuvsgul Lake winter">
+  <div class="bg-stack" id="bgStack">
+    <img class="active" src="assets/khuvsgul.jpg" alt="Khuvsgul Lake winter">
+    <img src="assets/scenes/scene3_altai.jpg" alt="Altai snow mountains">
+    <img src="assets/scenes/scene2_horses.jpg" alt="Herd of horses on snowy steppe">
+    <img src="assets/scenes/scene7_sheep.jpg" alt="Sheep flock under snowy peaks">
+    <img src="assets/scenes/scene6_reindeer.jpg" alt="Reindeer in taiga">
+    <img src="assets/scenes/scene5_eagle.jpg" alt="Eagle hunter with golden eagle">
+    <img src="assets/scenes/scene4_gobi.jpg" alt="Bactrian camel caravan in Gobi dunes">
+  </div>
   <div class="overlay"></div>
   <div class="snow" id="snow"></div>
 
@@ -191,6 +205,18 @@
       f.style.animationDelay=(-Math.random()*12)+'s';
       wrap.appendChild(f);
     }
+  })();
+
+  // 风光底图定时轮播：8 秒切换，交叉淡入
+  (function(){
+    var imgs=document.getElementById('bgStack').querySelectorAll('img');
+    var idx=0, DUR=8000;
+    if(imgs.length<2) return;
+    setInterval(function(){
+      imgs[idx].classList.remove('active');
+      idx=(idx+1)%imgs.length;
+      imgs[idx].classList.add('active');
+    },DUR);
   })();
 </script>
 </body>
