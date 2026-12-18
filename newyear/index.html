@@ -70,12 +70,12 @@
 <div class="stage" id="stage">
   <div class="bg-stack" id="bgStack">
     <img class="active" src="assets/khuvsgul.jpg" alt="Khuvsgul Lake winter">
-    <img src="assets/scenes/scene3_altai.jpg" alt="Altai snow mountains">
-    <img src="assets/scenes/scene2_horses.jpg" alt="Herd of horses on snowy steppe">
-    <img src="assets/scenes/scene7_sheep.jpg" alt="Sheep flock under snowy peaks">
+    <img src="assets/scenes/scene2_steppe_horses.jpg" alt="Horses grazing on green summer steppe">
+    <img src="assets/scenes/scene3_lake_cabin.jpg" alt="Lake shore cabins and forest">
+    <img src="assets/scenes/scene4_forest_stream.jpg" alt="Green forest stream in hills">
+    <img src="assets/scenes/scene5_river.jpg" alt="Winding river across green grassland">
     <img src="assets/scenes/scene6_reindeer.jpg" alt="Reindeer in taiga">
-    <img src="assets/scenes/scene5_eagle.jpg" alt="Eagle hunter with golden eagle">
-    <img src="assets/scenes/scene4_gobi.jpg" alt="Bactrian camel caravan in Gobi dunes">
+    <img src="assets/scenes/scene7_sheep.jpg" alt="Sheep flock under snowy peaks">
   </div>
   <div class="overlay"></div>
   <div class="snow" id="snow"></div>
@@ -219,10 +219,10 @@
       wrap.appendChild(f);
     }
   })();
-  // 风光底图定时轮播：8 秒切换，交叉淡入
+  // 风光底图定时轮播：每 30 分钟切换一次，交叉淡入
   (function(){
     var imgs=document.getElementById('bgStack').querySelectorAll('img');
-    var idx=0, DUR=8000;
+    var idx=0, DUR=30*60*1000;
     if(imgs.length<2) return;
     setInterval(function(){
       imgs[idx].style.opacity='0';
