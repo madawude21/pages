@@ -37,11 +37,6 @@
   }
   svg{position:absolute;inset:0;width:1920px;height:1080px;display:block;}
 
-  /* 飘雪 */
-  .snow{position:absolute;inset:0;pointer-events:none;}
-  .flake{position:absolute;top:-20px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite;}
-  @keyframes fall{0%{transform:translateY(-20px);}100%{transform:translateY(1100px);}}
-
   .greet{
     position:absolute;left:50%;bottom:70px;transform:translateX(-50%);
     text-align:center;z-index:6;
@@ -81,7 +76,6 @@
     <img src="assets/scenes/scene7_sheep.jpg?v=2" alt="Sheep flock under snowy peaks">
   </div>
   <div class="overlay"></div>
-  <div class="snow" id="snow"></div>
 
   <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -207,25 +201,10 @@
     }
     window.addEventListener('resize',fit); fit();
   })();
-  // 飘雪
-  (function(){
-    var wrap=document.getElementById('snow'), n=42;
-    for(var i=0;i<n;i++){
-      var f=document.createElement('div');
-      f.className='flake';
-      var s=Math.random()*7+3;
-      f.style.width=s+'px'; f.style.height=s+'px';
-      f.style.left=(Math.random()*100)+'%';
-      f.style.opacity=(Math.random()*.5+.25).toFixed(2);
-      f.style.animationDuration=(Math.random()*9+8)+'s';
-      f.style.animationDelay=(-Math.random()*12)+'s';
-      wrap.appendChild(f);
-    }
-  })();
-  // 风光底图定时轮播：每 30 分钟切换一次，交叉淡入
+  // 风光底图定时轮播：每 30 秒切换一次（无动画，直接切换）
   (function(){
     var imgs=document.getElementById('bgStack').querySelectorAll('img');
-    var idx=0, DUR=30*60*1000;
+    var idx=0, DUR=30*1000;
     if(imgs.length<2) return;
     setInterval(function(){
       imgs[idx].style.opacity='0';
