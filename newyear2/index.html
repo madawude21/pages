@@ -12,55 +12,50 @@
   html,body{width:100%;height:100%;background:#071c33;overflow:hidden;}
   body{
     font-family:"Noto Sans","Segoe UI",-apple-system,"Microsoft YaHei",sans-serif;
-    display:flex;align-items:center;justify-content:center;
   }
-  .fit{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;}
-  .stage{
-    position:relative;width:1920px;height:1080px;flex:none;overflow:hidden;
-    transform-origin:center center;
-  }
-  /* 单张底图，JS 定时换 src；不再叠多张图，降低老电视负担 */
+  /* 舞台直接铺满可视区，不写死 1920×1080，也不靠 JS 缩放，避免老电视 transform 失效被裁 */
+  .stage{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;}
+  /* 单张底图，JS 定时换 src；同一时刻只加载一张 */
   #bg{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;}
   /* 半透明压暗层：上下加深，中间透出湖景 */
   .overlay{
     position:absolute;top:0;left:0;right:0;bottom:0;
     background:linear-gradient(180deg,rgba(7,28,51,.62) 0%,rgba(18,60,92,.22) 42%,rgba(11,37,57,.74) 100%);
   }
-  svg{position:absolute;top:0;left:0;right:0;bottom:0;width:1920px;height:1080px;display:block;}
+  svg{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;}
 
   .greet{
-    position:absolute;left:50%;bottom:70px;transform:translateX(-50%);
-    text-align:center;z-index:6;
+    position:absolute;left:50%;bottom:5%;transform:translateX(-50%);
+    text-align:center;z-index:6;width:92vw;
   }
   .greet .card{
-    padding:34px 70px 28px;border:1px solid #c9a86a;
+    padding:2.2vw 4vw 1.8vw;border:1px solid #c9a86a;
     background:#0a2740;
     box-shadow:0 0 0 6px rgba(201,168,106,.12),0 18px 50px rgba(0,0,0,.35);
-    position:relative;
+    position:relative;display:inline-block;
   }
   .greet .card::before,.greet .card::after{
-    content:"";position:absolute;left:18px;right:18px;height:1px;
+    content:"";position:absolute;left:1.4vw;right:1.4vw;height:1px;
     background:#e6cf9a;
   }
-  .greet .card::before{top:10px;}
-  .greet .card::after{bottom:10px;}
+  .greet .card::before{top:.8vw;}
+  .greet .card::after{bottom:.8vw;}
   .greet .mn{
-    font-size:60px;font-weight:700;letter-spacing:.06em;color:#f2f6fa;
+    font-size:3.1vw;font-weight:700;letter-spacing:.06em;color:#f2f6fa;
     text-shadow:0 2px 18px rgba(0,0,0,.35);white-space:nowrap;
   }
   .greet .en{
-    margin-top:14px;font-size:24px;font-weight:300;letter-spacing:.34em;color:#d8e4ee;text-transform:uppercase;
+    margin-top:.9vw;font-size:1.2vw;font-weight:300;letter-spacing:.25em;color:#d8e4ee;text-transform:uppercase;
   }
-  .greet .line{width:300px;height:1px;margin:16px auto 0;background:#c9a86a;}
+  .greet .line{width:16vw;height:1px;margin:1vw auto 0;background:#c9a86a;}
 </style>
 </head>
 <body>
-<div class="fit">
 <div class="stage" id="stage">
   <img id="bg" src="assets/khuvsgul.jpg" alt="Khuvsgul Lake winter">
   <div class="overlay"></div>
 
-  <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <g id="flake">
         <g stroke="#eaf2f8" stroke-width="2" stroke-linecap="round">
@@ -172,18 +167,8 @@
     </div>
   </div>
 </div>
-</div>
 
 <script>
-  // 等比缩放适配非 16:9 屏幕
-  (function(){
-    var stage=document.getElementById('stage');
-    function fit(){
-      var s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
-      stage.style.transform='scale('+s+')';
-    }
-    window.addEventListener('resize',fit); fit();
-  })();
   // 风光底图定时轮播：每 30 秒换一张，单图切换
   (function(){
     var paths=[
