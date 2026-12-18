@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>New Year Backdrop</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:100%;height:100%;background:#071c33;overflow:hidden;}
+  body{
+    font-family:"Noto Sans","Segoe UI",-apple-system,"Microsoft YaHei",sans-serif;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .fit{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;}
+  .stage{
+    position:relative;width:1920px;height:1080px;flex:none;overflow:hidden;
+    transform-origin:center center;
+  }
+  /* 单张底图，JS 定时换 src；不再叠多张图，降低老电视负担 */
+  #bg{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;}
+  /* 半透明压暗层：上下加深，中间透出湖景 */
+  .overlay{
+    position:absolute;top:0;left:0;right:0;bottom:0;
+    background:linear-gradient(180deg,rgba(7,28,51,.62) 0%,rgba(18,60,92,.22) 42%,rgba(11,37,57,.74) 100%);
+  }
+  svg{position:absolute;top:0;left:0;right:0;bottom:0;width:1920px;height:1080px;display:block;}
+
+  .greet{
+    position:absolute;left:50%;bottom:70px;transform:translateX(-50%);
+    text-align:center;z-index:6;
+  }
+  .greet .card{
+    padding:34px 70px 28px;border:1px solid #c9a86a;
+    background:#0a2740;
+    box-shadow:0 0 0 6px rgba(201,168,106,.12),0 18px 50px rgba(0,0,0,.35);
+    position:relative;
+  }
+  .greet .card::before,.greet .card::after{
+    content:"";position:absolute;left:18px;right:18px;height:1px;
+    background:#e6cf9a;
+  }
+  .greet .card::before{top:10px;}
+  .greet .card::after{bottom:10px;}
+  .greet .mn{
+    font-size:60px;font-weight:700;letter-spacing:.06em;color:#f2f6fa;
+    text-shadow:0 2px 18px rgba(0,0,0,.35);white-space:nowrap;
+  }
+  .greet .en{
+    margin-top:14px;font-size:24px;font-weight:300;letter-spacing:.34em;color:#d8e4ee;text-transform:uppercase;
+  }
+  .greet .line{width:300px;height:1px;margin:16px auto 0;background:#c9a86a;}
+</style>
+</head>
+<body>
+<div class="fit">
+<div class="stage" id="stage">
+  <img id="bg" src="assets/khuvsgul.jpg" alt="Khuvsgul Lake winter">
+  <div class="overlay"></div>
+
+  <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="flake">
+        <g stroke="#eaf2f8" stroke-width="2" stroke-linecap="round">
+          <line x1="-14" y1="0" x2="14" y2="0"/>
+          <line x1="0" y1="-14" x2="0" y2="14"/>
+          <line x1="-10" y1="-10" x2="10" y2="10"/>
+          <line x1="-10" y1="10" x2="10" y2="-10"/>
+        </g>
+        <circle r="3" fill="#fff"/>
+      </g>
+      <g id="meander" fill="none" stroke="#c9a86a" stroke-width="2">
+        <path d="M0 0 L18 0 L18 12 L6 12 L6 6 L12 6"/>
+      </g>
+    </defs>
+
+    <!-- ===== 顶部回纹边带 ===== -->
+    <line x1="60" y1="70" x2="1860" y2="70" stroke="#c9a86a" stroke-width="1.5" opacity=".7"/>
+    <g>
+      <use href="#meander" x="120" y="58" width="18" height="12"/>
+      <use href="#meander" x="180" y="58" width="18" height="12"/>
+      <use href="#meander" x="240" y="58" width="18" height="12"/>
+      <use href="#meander" x="300" y="58" width="18" height="12"/>
+      <use href="#meander" x="360" y="58" width="18" height="12"/>
+      <use href="#meander" x="420" y="58" width="18" height="12"/>
+      <use href="#meander" x="480" y="58" width="18" height="12"/>
+      <use href="#meander" x="540" y="58" width="18" height="12"/>
+      <use href="#meander" x="600" y="58" width="18" height="12"/>
+      <use href="#meander" x="660" y="58" width="18" height="12"/>
+      <use href="#meander" x="720" y="58" width="18" height="12"/>
+      <use href="#meander" x="780" y="58" width="18" height="12"/>
+      <use href="#meander" x="840" y="58" width="18" height="12"/>
+      <use href="#meander" x="900" y="58" width="18" height="12"/>
+      <use href="#meander" x="960" y="58" width="18" height="12"/>
+      <use href="#meander" x="1020" y="58" width="18" height="12"/>
+      <use href="#meander" x="1080" y="58" width="18" height="12"/>
+      <use href="#meander" x="1140" y="58" width="18" height="12"/>
+      <use href="#meander" x="1200" y="58" width="18" height="12"/>
+      <use href="#meander" x="1260" y="58" width="18" height="12"/>
+      <use href="#meander" x="1320" y="58" width="18" height="12"/>
+      <use href="#meander" x="1380" y="58" width="18" height="12"/>
+      <use href="#meander" x="1440" y="58" width="18" height="12"/>
+      <use href="#meander" x="1500" y="58" width="18" height="12"/>
+      <use href="#meander" x="1560" y="58" width="18" height="12"/>
+      <use href="#meander" x="1620" y="58" width="18" height="12"/>
+      <use href="#meander" x="1680" y="58" width="18" height="12"/>
+      <use href="#meander" x="1740" y="58" width="18" height="12"/>
+    </g>
+
+    <!-- ===== 边框 ===== -->
+    <rect x="30" y="30" width="1860" height="1020" fill="none" stroke="#c9a86a" stroke-width="3"/>
+    <rect x="46" y="46" width="1828" height="988" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+    <g fill="none" stroke="#c9a86a" stroke-width="2.5" stroke-linecap="round">
+      <path d="M70 70 L70 130 M70 70 L130 70 M86 86 L86 114 M86 86 L114 86"/>
+      <path d="M1850 70 L1850 130 M1850 70 L1790 70 M1834 86 L1834 114 M1834 86 L1806 86"/>
+      <path d="M70 1010 L70 950 M70 1010 L130 1010 M86 994 L86 966 M86 994 L114 994"/>
+      <path d="M1850 1010 L1850 950 M1850 1010 L1790 1010 M1834 994 L1834 966 M1834 994 L1806 994"/>
+    </g>
+
+    <!-- ===== 顶部拉旗 ===== -->
+    <path d="M120 108 Q480 182 960 132 Q1440 182 1800 108" fill="none" stroke="#c9d6e2" stroke-width="2"/>
+    <g>
+      <g transform="translate(200,130)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+      <g transform="translate(300,144)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9a86a"/></g>
+      <g transform="translate(400,152)"><path d="M0 0 L34 0 L17 46 Z" fill="#7fa9c4"/></g>
+      <g transform="translate(500,155)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+      <g transform="translate(600,152)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9d6e2"/></g>
+      <g transform="translate(700,144)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9a86a"/></g>
+      <g transform="translate(800,136)"><path d="M0 0 L34 0 L17 46 Z" fill="#7fa9c4"/></g>
+      <g transform="translate(890,132)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+      <g transform="translate(1030,132)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+      <g transform="translate(1120,136)"><path d="M0 0 L34 0 L17 46 Z" fill="#7fa9c4"/></g>
+      <g transform="translate(1220,144)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9a86a"/></g>
+      <g transform="translate(1320,152)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9d6e2"/></g>
+      <g transform="translate(1420,155)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+      <g transform="translate(1520,152)"><path d="M0 0 L34 0 L17 46 Z" fill="#7fa9c4"/></g>
+      <g transform="translate(1620,144)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9a86a"/></g>
+      <g transform="translate(1720,130)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+    </g>
+    <!-- 垂吊雪花 -->
+    <g stroke="#c9d6e2" stroke-width="1.5">
+      <line x1="350" y1="162" x2="350" y2="208"/><line x1="650" y1="162" x2="650" y2="208"/>
+      <line x1="960" y1="142" x2="960" y2="188"/><line x1="1270" y1="162" x2="1270" y2="208"/>
+      <line x1="1570" y1="162" x2="1570" y2="208"/>
+    </g>
+    <use href="#flake" x="350" y="224" width="34" height="34"/>
+    <use href="#flake" x="650" y="224" width="34" height="34"/>
+    <use href="#flake" x="960" y="204" width="34" height="34"/>
+    <use href="#flake" x="1270" y="224" width="34" height="34"/>
+    <use href="#flake" x="1570" y="224" width="34" height="34"/>
+
+    <!-- ===== 散落雪花 ===== -->
+    <g opacity=".85">
+      <use href="#flake" x="120" y="300" width="28" height="28"/>
+      <use href="#flake" x="330" y="310" width="22" height="22"/>
+      <use href="#flake" x="1800" y="300" width="28" height="28"/>
+      <use href="#flake" x="1590" y="310" width="22" height="22"/>
+      <use href="#flake" x="100" y="700" width="24" height="24"/>
+      <use href="#flake" x="1820" y="700" width="24" height="24"/>
+      <use href="#flake" x="400" y="800" width="20" height="20"/>
+      <use href="#flake" x="1500" y="800" width="20" height="20"/>
+    </g>
+  </svg>
+
+  <div class="greet">
+    <div class="card">
+      <div class="mn">Шинэ оны мэнд хүргэе!</div>
+      <div class="line"></div>
+      <div class="en">Happy New Year</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+  // 等比缩放适配非 16:9 屏幕
+  (function(){
+    var stage=document.getElementById('stage');
+    function fit(){
+      var s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
+      stage.style.transform='scale('+s+')';
+    }
+    window.addEventListener('resize',fit); fit();
+  })();
+  // 风光底图定时轮播：每 30 秒换一张，单图切换
+  (function(){
+    var paths=[
+      'assets/khuvsgul.jpg',
+      'assets/scenes/scene2_steppe_horses.jpg',
+      'assets/scenes/scene3_lake_cabin.jpg',
+      'assets/scenes/scene4_forest_stream.jpg',
+      'assets/scenes/scene5_river.jpg',
+      'assets/scenes/scene6_reindeer.jpg',
+      'assets/scenes/scene7_sheep.jpg'
+    ];
+    var img=document.getElementById('bg'), i=0, DUR=30*1000;
+    setInterval(function(){
+      i=(i+1)%paths.length;
+      img.src=paths[i];
+    },DUR);
+  })();
+</script>
+</body>
+</html>
