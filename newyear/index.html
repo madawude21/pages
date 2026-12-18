@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Backdrop</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans:wght@300;400;600;700&display=swap">
+<style>
+  :root{
+    --sea-deep:#0b2a4a; --sea:#14486e; --sea-light:#1d5f8a;
+    --silver:#e8eef4; --silver-dim:#c9d6e2; --gold:#c9a86a; --gold-light:#e6cf9a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:100%;height:100%;background:var(--sea-deep);overflow:hidden;}
+  body{
+    font-family:"Noto Sans","Segoe UI",-apple-system,"Microsoft YaHei",sans-serif;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stage{
+    position:relative;width:1920px;height:1080px;flex:none;
+    background:linear-gradient(180deg,#0a2542 0%,#14486e 46%,#1d5f8a 100%);
+    transform-origin:center center;
+  }
+  /* 等比缩放适配非 1920×1080 屏幕 */
+  .fit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .stage::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse 60% 55% at 50% 42%,rgba(255,255,255,.08),rgba(255,255,255,0) 70%);
+  }
+  svg{position:absolute;inset:0;width:1920px;height:1080px;display:block;}
+
+  /* 飘雪 */
+  .snow{position:absolute;inset:0;pointer-events:none;}
+  .flake{position:absolute;top:-20px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite;}
+  @keyframes fall{
+    0%{transform:translateY(-20px);}
+    100%{transform:translateY(1100px);}
+  }
+
+  .greet{
+    position:absolute;left:50%;bottom:88px;transform:translateX(-50%);
+    text-align:center;z-index:5;
+  }
+  .greet .mn{
+    font-size:64px;font-weight:700;letter-spacing:.06em;color:#f2f6fa;
+    text-shadow:0 2px 18px rgba(0,0,0,.35);
+  }
+  .greet .en{
+    margin-top:14px;font-size:26px;font-weight:300;letter-spacing:.32em;color:#d8e4ee;text-transform:uppercase;
+  }
+  .greet .line{
+    width:340px;height:1px;margin:18px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+</style>
+</head>
+<body>
+<div class="fit">
+<div class="stage" id="stage">
+  <div class="snow" id="snow"></div>
+
+  <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- 雪花符号 -->
+      <g id="flake">
+        <g stroke="#eaf2f8" stroke-width="2" stroke-linecap="round">
+          <line x1="-14" y1="0" x2="14" y2="0"/>
+          <line x1="0" y1="-14" x2="0" y2="14"/>
+          <line x1="-10" y1="-10" x2="10" y2="10"/>
+          <line x1="-10" y1="10" x2="10" y2="-10"/>
+        </g>
+        <circle r="3" fill="#fff"/>
+      </g>
+      <!-- 装饰球 -->
+      <radialGradient id="ballSilver" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#f4f8fb"/><stop offset="60%" stop-color="#c9d6e2"/><stop offset="100%" stop-color="#9fb4c6"/>
+      </radialGradient>
+      <radialGradient id="ballGold" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#f3dfa8"/><stop offset="60%" stop-color="#d8b878"/><stop offset="100%" stop-color="#a9874a"/>
+      </radialGradient>
+      <radialGradient id="ballBlue" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#bcd9ea"/><stop offset="60%" stop-color="#6f9fbe"/><stop offset="100%" stop-color="#4a7896"/>
+      </radialGradient>
+      <linearGradient id="tree" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1d5570"/><stop offset="100%" stop-color="#13384f"/>
+      </linearGradient>
+    </defs>
+
+    <!-- ===== 边框 ===== -->
+    <rect x="30" y="30" width="1860" height="1020" fill="none" stroke="#c9a86a" stroke-width="3"/>
+    <rect x="46" y="46" width="1828" height="988" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+
+    <!-- 四角回纹 -->
+    <g fill="none" stroke="#c9a86a" stroke-width="2.5" stroke-linecap="round">
+      <path d="M70 70 L70 130 M70 70 L130 70 M86 86 L86 114 M86 86 L114 86"/>
+      <path d="M1850 70 L1850 130 M1850 70 L1790 70 M1834 86 L1834 114 M1834 86 L1806 86"/>
+      <path d="M70 1010 L70 950 M70 1010 L130 1010 M86 994 L86 966 M86 994 L114 994"/>
+      <path d="M1850 1010 L1850 950 M1850 1010 L1790 1010 M1834 994 L1834 966 M1834 994 L1806 994"/>
+    </g>
+    <g fill="#c9a86a">
+      <circle cx="100" cy="100" r="4"/><circle cx="1820" cy="100" r="4"/>
+      <circle cx="100" cy="980" r="4"/><circle cx="1820" cy="980" r="4"/>
+    </g>
+
+    <!-- ===== 顶部拉旗 ===== -->
+    <g>
+      <path d="M120 96 Q480 170 960 120 Q1440 170 1800 96" fill="none" stroke="#c9d6e2" stroke-width="2"/>
+      <!-- 三角旗 -->
+      <g>
+        <g transform="translate(200,118)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+        <g transform="translate(300,132)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9a86a"/></g>
+        <g transform="translate(400,140)"><path d="M0 0 L34 0 L17 46 Z" fill="#7fa9c4"/></g>
+        <g transform="translate(500,143)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+        <g transform="translate(600,140)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9d6e2"/></g>
+        <g transform="translate(700,132)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9a86a"/></g>
+        <g transform="translate(800,124)"><path d="M0 0 L34 0 L17 46 Z" fill="#7fa9c4"/></g>
+        <g transform="translate(890,120)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+        <g transform="translate(1030,120)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+        <g transform="translate(1120,124)"><path d="M0 0 L34 0 L17 46 Z" fill="#7fa9c4"/></g>
+        <g transform="translate(1220,132)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9a86a"/></g>
+        <g transform="translate(1320,140)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9d6e2"/></g>
+        <g transform="translate(1420,143)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+        <g transform="translate(1520,140)"><path d="M0 0 L34 0 L17 46 Z" fill="#7fa9c4"/></g>
+        <g transform="translate(1620,132)"><path d="M0 0 L34 0 L17 46 Z" fill="#c9a86a"/></g>
+        <g transform="translate(1720,118)"><path d="M0 0 L34 0 L17 46 Z" fill="#e8eef4"/></g>
+      </g>
+      <!-- 垂吊雪花挂件 -->
+      <g stroke="#c9d6e2" stroke-width="1.5">
+        <line x1="350" y1="150" x2="350" y2="196"/>
+        <line x1="650" y1="150" x2="650" y2="196"/>
+        <line x1="960" y1="130" x2="960" y2="176"/>
+        <line x1="1270" y1="150" x2="1270" y2="196"/>
+        <line x1="1570" y1="150" x2="1570" y2="196"/>
+      </g>
+      <use href="#flake" x="350" y="212" width="34" height="34"/>
+      <use href="#flake" x="650" y="212" width="34" height="34"/>
+      <use href="#flake" x="960" y="192" width="34" height="34"/>
+      <use href="#flake" x="1270" y="212" width="34" height="34"/>
+      <use href="#flake" x="1570" y="212" width="34" height="34"/>
+    </g>
+
+    <!-- ===== 两侧彩条（金/银/蓝） ===== -->
+    <g fill="none" stroke-linecap="round" stroke-width="2">
+      <path d="M130 108 C142 160,118 220,134 286" stroke="#c9a86a"/>
+      <path d="M150 112 C160 165,140 225,154 292" stroke="#c9d6e2"/>
+      <path d="M112 114 C120 170,104 230,118 288" stroke="#7fa9c4"/>
+      <path d="M1790 108 C1778 160,1802 220,1786 286" stroke="#c9a86a"/>
+      <path d="M1770 112 C1760 165,1780 225,1766 292" stroke="#c9d6e2"/>
+      <path d="M1808 114 C1800 170,1816 230,1802 288" stroke="#7fa9c4"/>
+    </g>
+
+    <!-- ===== 左侧新年树 ===== -->
+    <g transform="translate(255,0)">
+      <g fill="url(#tree)">
+        <path d="M0 300 L-120 520 L120 520 Z"/>
+        <path d="M0 430 L-140 650 L140 650 Z"/>
+        <path d="M0 560 L-155 790 L155 790 Z"/>
+      </g>
+      <!-- 装饰球 -->
+      <circle cx="-55" cy="470" r="17" fill="url(#ballSilver)"/>
+      <circle cx="48" cy="500" r="15" fill="url(#ballGold)"/>
+      <circle cx="-70" cy="600" r="18" fill="url(#ballBlue)"/>
+      <circle cx="60" cy="630" r="16" fill="url(#ballSilver)"/>
+      <circle cx="-30" cy="710" r="17" fill="url(#ballGold)"/>
+      <circle cx="40" cy="745" r="15" fill="url(#ballBlue)"/>
+      <!-- 彩灯微光 -->
+      <g fill="#f3dfa8">
+        <circle cx="10" cy="360" r="5"/><circle cx="-90" cy="540" r="5"/><circle cx="95" cy="575" r="5"/>
+        <circle cx="-105" cy="690" r="5"/><circle cx="105" cy="710" r="5"/><circle cx="0" cy="800" r="5"/>
+      </g>
+      <!-- 树顶星 -->
+      <path d="M0 258 L8 278 L29 278 L12 291 L19 312 L0 299 L-19 312 L-12 291 L-29 278 L-8 278 Z" fill="#e6cf9a"/>
+    </g>
+
+    <!-- ===== 右侧新年树 ===== -->
+    <g transform="translate(1665,0)">
+      <g fill="url(#tree)">
+        <path d="M0 300 L-120 520 L120 520 Z"/>
+        <path d="M0 430 L-140 650 L140 650 Z"/>
+        <path d="M0 560 L-155 790 L155 790 Z"/>
+      </g>
+      <circle cx="55" cy="470" r="17" fill="url(#ballSilver)"/>
+      <circle cx="-48" cy="500" r="15" fill="url(#ballGold)"/>
+      <circle cx="70" cy="600" r="18" fill="url(#ballBlue)"/>
+      <circle cx="-60" cy="630" r="16" fill="url(#ballSilver)"/>
+      <circle cx="30" cy="710" r="17" fill="url(#ballGold)"/>
+      <circle cx="-40" cy="745" r="15" fill="url(#ballBlue)"/>
+      <g fill="#f3dfa8">
+        <circle cx="-10" cy="360" r="5"/><circle cx="90" cy="540" r="5"/><circle cx="-95" cy="575" r="5"/>
+        <circle cx="105" cy="690" r="5"/><circle cx="-105" cy="710" r="5"/><circle cx="0" cy="800" r="5"/>
+      </g>
+      <path d="M0 258 L8 278 L29 278 L12 291 L19 312 L0 299 L-19 312 L-12 291 L-29 278 L-8 278 Z" fill="#e6cf9a"/>
+    </g>
+
+    <!-- ===== 两侧气球束 ===== -->
+    <g>
+      <!-- 左 -->
+      <path d="M170 470 Q185 560 150 660" fill="none" stroke="#c9d6e2" stroke-width="1.5"/>
+      <path d="M230 460 Q220 560 185 660" fill="none" stroke="#c9d6e2" stroke-width="1.5"/>
+      <path d="M120 490 Q140 570 135 660" fill="none" stroke="#c9d6e2" stroke-width="1.5"/>
+      <ellipse cx="170" cy="420" rx="42" ry="52" fill="url(#ballSilver)"/>
+      <ellipse cx="232" cy="410" rx="38" ry="48" fill="url(#ballBlue)"/>
+      <ellipse cx="118" cy="445" rx="36" ry="45" fill="url(#ballGold)"/>
+      <!-- 右 -->
+      <path d="M1750 470 Q1735 560 1770 660" fill="none" stroke="#c9d6e2" stroke-width="1.5"/>
+      <path d="M1690 460 Q1700 560 1735 660" fill="none" stroke="#c9d6e2" stroke-width="1.5"/>
+      <path d="M1800 490 Q1780 570 1785 660" fill="none" stroke="#c9d6e2" stroke-width="1.5"/>
+      <ellipse cx="1750" cy="420" rx="42" ry="52" fill="url(#ballSilver)"/>
+      <ellipse cx="1688" cy="410" rx="38" ry="48" fill="url(#ballBlue)"/>
+      <ellipse cx="1802" cy="445" rx="36" ry="45" fill="url(#ballGold)"/>
+    </g>
+
+    <!-- ===== 礼物盒 ===== -->
+    <g>
+      <g transform="translate(120,860)">
+        <rect x="0" y="0" width="96" height="72" rx="6" fill="#3a6f8f"/>
+        <rect x="40" y="0" width="16" height="72" fill="#c9a86a"/>
+        <rect x="0" y="28" width="96" height="16" fill="#c9a86a"/>
+        <path d="M48 0 Q30 -18 16 0 Q30 8 48 0 Q66 8 80 0 Q66 -18 48 0" fill="#e6cf9a"/>
+      </g>
+      <g transform="translate(1704,860)">
+        <rect x="0" y="0" width="96" height="72" rx="6" fill="#3a6f8f"/>
+        <rect x="40" y="0" width="16" height="72" fill="#c9a86a"/>
+        <rect x="0" y="28" width="96" height="16" fill="#c9a86a"/>
+        <path d="M48 0 Q30 -18 16 0 Q30 8 48 0 Q66 8 80 0 Q66 -18 48 0" fill="#e6cf9a"/>
+      </g>
+    </g>
+
+    <!-- ===== 散落雪花 ===== -->
+    <g opacity=".85">
+      <use href="#flake" x="150" y="240" width="28" height="28"/>
+      <use href="#flake" x="360" y="250" width="22" height="22"/>
+      <use href="#flake" x="1770" y="240" width="28" height="28"/>
+      <use href="#flake" x="1560" y="250" width="22" height="22"/>
+      <use href="#flake" x="120" y="720" width="24" height="24"/>
+      <use href="#flake" x="1800" y="720" width="24" height="24"/>
+      <use href="#flake" x="430" y="830" width="20" height="20"/>
+      <use href="#flake" x="1470" y="830" width="20" height="20"/>
+    </g>
+  </svg>
+
+  <div class="greet">
+    <div class="mn">Сайн баярт жилдээ!</div>
+    <div class="line"></div>
+    <div class="en">Happy New Year</div>
+  </div>
+</div>
+</div>
+
+<script>
+  // 等比缩放适配非 16:9 屏幕
+  (function(){
+    var stage=document.getElementById('stage');
+    function fit(){
+      var s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
+      stage.style.transform='scale('+s+')';
+    }
+    window.addEventListener('resize',fit); fit();
+  })();
+  // 飘雪数量与位置（静态背景不影响主视觉）
+  (function(){
+    var wrap=document.getElementById('snow'), n=42;
+    for(var i=0;i<n;i++){
+      var f=document.createElement('div');
+      f.className='flake';
+      var s=Math.random()*7+3;
+      f.style.width=s+'px'; f.style.height=s+'px';
+      f.style.left=(Math.random()*100)+'%';
+      f.style.opacity=(Math.random()*.5+.25).toFixed(2);
+      f.style.animationDuration=(Math.random()*9+8)+'s';
+      f.style.animationDelay=(-Math.random()*12)+'s';
+      wrap.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>
